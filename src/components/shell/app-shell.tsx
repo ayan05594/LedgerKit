@@ -34,9 +34,9 @@ const NAV = [
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
-/** The four that earn a permanent slot on a phone; the rest live under More. */
-const PHONE_TABS = [NAV[0], NAV[1], NAV[2], NAV[5]];
-const MORE_LINKS = [NAV[3], NAV[4], NAV[6]];
+/** The most common phone destinations; secondary setup pages live under More. */
+const PHONE_TABS = [NAV[0], NAV[1], NAV[5]];
+const MORE_LINKS = [NAV[2], NAV[3], NAV[4], NAV[6]];
 
 function isActive(href: string, pathname: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -270,7 +270,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
           </div>
 
-          <TabLink {...PHONE_TABS[2]} shortLabel="Cards" pathname={pathname} />
+          <TabLink {...PHONE_TABS[2]} shortLabel="Owed" pathname={pathname} />
           <TabButton
             label="More"
             icon={MoreHorizontal}

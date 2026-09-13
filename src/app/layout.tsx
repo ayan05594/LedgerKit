@@ -9,6 +9,13 @@ export const metadata: Metadata = {
   title: "LedgerKit — spend and rewards",
   description:
     "Track spending across your Indian credit cards, see what each one actually earned after caps, and chase down every refund and reimbursement.",
+  applicationName: "LedgerKit",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "LedgerKit",
+    statusBarStyle: "default",
+  },
 };
 
 export const viewport: Viewport = {
