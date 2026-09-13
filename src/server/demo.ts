@@ -178,7 +178,12 @@ export async function loadDemoData(): Promise<{ created: number }> {
     reimbursementDueDate: daysAgo(-5),
     reimbursementNote: "Split six ways, my share is ₹1,600",
   });
-  await recordReimbursement(teamDinner, R(3100), "Rohan and Ananya settled");
+  await recordReimbursement(teamDinner, {
+    amountPaise: R(3100),
+    accountId: "acct-hdfc",
+    receivedAt: daysAgo(5),
+    note: "Rohan and Ananya settled",
+  });
 
   const clientTravel = await createExpense({
     occurredAt: daysAgo(20),

@@ -519,6 +519,32 @@ export const refunds = pgTable(
   ],
 ).enableRLS();
 
+/* ----------------------------------------- expense reimbursement receipts */
+
+export const expenseReimbursementReceipts = pgTable(
+  "expense_reimbursement_receipts",
+  {
+    id: text("id").primaryKey(),
+    userId: text("user_id").notNull(),
+    expenseId: text("expense_id")
+      .notNull()
+      .references(() => expenses.id, { onDelete: "cascade" }),
+    accountId: text("account_id").references(() => accounts.id, {
+      onDelete: "set null",
+    }),
+    amountPaise: integer("amount_paise").notNull(),
+    receivedAt: text("received_at").notNull(),
+    note: text("note").notNull().default(""),
+    createdAt: text("created_at").notNull().default(now),
+  },
+  (t) => [
+    index("expense_reimbursement_receipt_user_idx").on(t.userId),
+    index("expense_reimbursement_receipt_expense_idx").on(t.expenseId),
+    index("expense_reimbursement_receipt_account_idx").on(t.accountId),
+    check("expense_reimbursement_receipt_amount_positive", sql`${t.amountPaise} > 0`),
+  ],
+).enableRLS();
+
 /* ----------------------------------------------- standalone reimbursements */
 /**
  * Money expected back that is not tied to a LedgerKit expense, such as a
@@ -570,6 +596,9 @@ export const standaloneReimbursementReceipts = pgTable(
     reimbursementId: text("reimbursement_id")
       .notNull()
       .references(() => standaloneReimbursements.id, { onDelete: "cascade" }),
+    accountId: text("account_id").references(() => accounts.id, {
+      onDelete: "set null",
+    }),
     amountPaise: integer("amount_paise").notNull(),
     receivedAt: text("received_at").notNull(),
     note: text("note").notNull().default(""),
@@ -578,6 +607,7 @@ export const standaloneReimbursementReceipts = pgTable(
   (t) => [
     index("standalone_receipt_user_idx").on(t.userId),
     index("standalone_receipt_reimbursement_idx").on(t.reimbursementId),
+    index("standalone_receipt_account_idx").on(t.accountId),
     check("standalone_receipt_amount_positive", sql`${t.amountPaise} > 0`),
   ],
 ).enableRLS();
@@ -672,6 +702,8 @@ export type PaymentApp = typeof paymentApps.$inferSelect;
 export type Expense = typeof expenses.$inferSelect;
 export type Adjustment = typeof adjustments.$inferSelect;
 export type Refund = typeof refunds.$inferSelect;
+export type ExpenseReimbursementReceipt =
+  typeof expenseReimbursementReceipts.$inferSelect;
 export type StandaloneReimbursement =
   typeof standaloneReimbursements.$inferSelect;
 export type StandaloneReimbursementReceipt =

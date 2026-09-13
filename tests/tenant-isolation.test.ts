@@ -92,7 +92,7 @@ assert.match(
 
 assert.equal(
   (schema.match(/\.enableRLS\(\)/g) ?? []).length,
-  17,
+  18,
   "every application table must keep RLS enabled in Drizzle metadata",
 );
 

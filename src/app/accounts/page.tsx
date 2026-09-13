@@ -152,6 +152,7 @@ export default function AccountsPage() {
                 <Row label="Opening" value={formatMoney(row.account.openingBalancePaise)} />
                 <Row label="Spent" value={`−${formatMoney(row.spentPaise)}`} />
                 <Row label="Refunds in" value={`+${formatMoney(row.refundedPaise)}`} />
+                <Row label="Reimbursements" value={`+${formatMoney(row.reimbursementsPaise)}`} />
                 <Row label="Sent to people" value={`−${formatMoney(row.sentPaise)}`} />
                 <Row label="Received" value={`+${formatMoney(row.receivedPaise)}`} />
                 <Row label="Card payments" value={`−${formatMoney(row.cardPaymentsPaise)}`} />

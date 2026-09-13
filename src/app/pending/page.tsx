@@ -15,6 +15,7 @@ import {
   useCreateStandaloneReimbursement,
   useDeleteStandaloneReimbursement,
   usePending,
+  useReference,
   useRecordReimbursement,
   useRecordStandaloneReimbursementReceipt,
   useUpdateStandaloneReimbursement,
@@ -712,16 +713,20 @@ function StandaloneReceiptDialog({
   onClose: () => void;
 }) {
   const recordReceipt = useRecordStandaloneReimbursementReceipt();
+  const { data: reference } = useReference();
   const [amount, setAmount] = React.useState("");
   const [receivedAt, setReceivedAt] = React.useState(todayISO());
+  const [accountId, setAccountId] = React.useState("");
   const [note, setNote] = React.useState("");
+  const accounts = reference?.accounts ?? [];
 
   React.useEffect(() => {
     if (!row) return;
     setAmount(String(row.outstandingPaise / 100));
     setReceivedAt(todayISO());
+    setAccountId(accounts[0]?.id ?? "");
     setNote("");
-  }, [row]);
+  }, [row, accounts]);
 
   if (!row) return null;
 
@@ -743,13 +748,14 @@ function StandaloneReceiptDialog({
           <Button
             variant="primary"
             loading={recordReceipt.isPending}
-            disabled={amountPaise <= 0 || tooMuch || !receivedAt}
+            disabled={amountPaise <= 0 || tooMuch || !receivedAt || !accountId}
             onClick={() =>
               recordReceipt.mutate(
                 {
                   id: row.reimbursement.id,
                   amountPaise,
                   receivedAt,
+                  accountId,
                   note: note.trim(),
                 },
                 { onSuccess: onClose },
@@ -806,6 +812,28 @@ function StandaloneReceiptDialog({
           </Field>
         </div>
 
+        <Field
+          label="Received in"
+          required
+          error={
+            !accountId
+              ? accounts.length
+                ? "Choose the account where this payment arrived"
+                : "Add a bank account before recording this payment"
+              : undefined
+          }
+          hint="This increases the selected account balance"
+        >
+          <Select value={accountId} onChange={(event) => setAccountId(event.target.value)}>
+            <option value="">Choose an account</option>
+            {accounts.map((account) => (
+              <option key={account.id} value={account.id}>
+                {account.name}{account.bank ? ` Â· ${account.bank}` : ""}
+              </option>
+            ))}
+          </Select>
+        </Field>
+
         <Field label="Note" hint="Optional reference or payment details">
           <Input
             value={note}
@@ -827,11 +855,20 @@ function SettleDialog({
   onClose: () => void;
 }) {
   const recordReimbursement = useRecordReimbursement();
+  const { data: reference } = useReference();
   const [amount, setAmount] = React.useState("");
+  const [receivedAt, setReceivedAt] = React.useState(todayISO());
+  const [accountId, setAccountId] = React.useState("");
+  const [note, setNote] = React.useState("");
+  const accounts = reference?.accounts ?? [];
 
   React.useEffect(() => {
-    if (row) setAmount(String(row.math.reimbursementOutstandingPaise / 100));
-  }, [row]);
+    if (!row) return;
+    setAmount(String(row.math.reimbursementOutstandingPaise / 100));
+    setReceivedAt(todayISO());
+    setAccountId(accounts[0]?.id ?? "");
+    setNote("");
+  }, [row, accounts]);
 
   if (!row) return null;
 
@@ -849,13 +886,16 @@ function SettleDialog({
           <Button
             variant="primary"
             loading={recordReimbursement.isPending}
-            disabled={toPaise(amount) <= 0}
+            disabled={toPaise(amount) <= 0 || !receivedAt || !accountId}
             onClick={() => {
               recordReimbursement.mutate(
                 {
                   id: row.expense.id,
                   action: "record",
                   amountPaise: toPaise(amount),
+                  receivedAt,
+                  accountId,
+                  note: note.trim(),
                 },
                 { onSuccess: onClose },
               );
@@ -873,6 +913,44 @@ function SettleDialog({
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
           className="tnum"
+        />
+      </Field>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <Field label="Received on" required>
+          <Input
+            type="date"
+            value={receivedAt}
+            onChange={(event) => setReceivedAt(event.target.value)}
+          />
+        </Field>
+        <Field
+          label="Received in"
+          required
+          error={
+            !accountId
+              ? accounts.length
+                ? "Choose the account where this payment arrived"
+                : "Add a bank account before recording this payment"
+              : undefined
+          }
+          hint="This increases the selected account balance"
+        >
+          <Select value={accountId} onChange={(event) => setAccountId(event.target.value)}>
+            <option value="">Choose an account</option>
+            {accounts.map((account) => (
+              <option key={account.id} value={account.id}>
+                {account.name}{account.bank ? ` Â· ${account.bank}` : ""}
+              </option>
+            ))}
+          </Select>
+        </Field>
+      </div>
+      <Field label="Note" hint="Optional reference or payment details" className="mt-3">
+        <Input
+          value={note}
+          onChange={(event) => setNote(event.target.value)}
+          placeholder="Bank reference, payroll noteâ€¦"
+          maxLength={300}
         />
       </Field>
       <p className="hint mt-2">

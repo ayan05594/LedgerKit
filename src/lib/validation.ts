@@ -75,8 +75,11 @@ export const standaloneReimbursementReceiptSchema = z.object({
     .int("Amount must be a whole number of paise")
     .positive("Amount has to be more than zero"),
   receivedAt: isoDate,
+  accountId: z.string().trim().min(1, "Choose the account that received this payment"),
   note: z.string().trim().max(300).optional(),
 });
+
+export const expenseReimbursementReceiptSchema = standaloneReimbursementReceiptSchema;
 
 export const adjustmentSchema = z.object({
   label: z.string().min(1, "Give this discount a name").max(120),

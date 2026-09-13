@@ -115,6 +115,7 @@ export interface AccountBalance {
   balancePaise: number;
   spentPaise: number;
   refundedPaise: number;
+  reimbursementsPaise: number;
   sentPaise: number;
   receivedPaise: number;
   cardPaymentsPaise: number;

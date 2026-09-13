@@ -15,6 +15,7 @@ for (const table of [
   "expenses",
   "adjustments",
   "refunds",
+  "expense_reimbursement_receipts",
   "standalone_reimbursements",
   "standalone_reimbursement_receipts",
   "instruments",

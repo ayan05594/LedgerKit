@@ -5,6 +5,7 @@ import type {
   Adjustment,
   CardPayment,
   Expense,
+  ExpenseReimbursementReceipt,
   Refund,
   RewardRule,
   StandaloneReimbursement,
@@ -625,46 +626,45 @@ export async function deleteRefund(rowId: string) {
 
 /* -------------------------------------------------------- reimbursements */
 
+export interface ReimbursementReceiptInput {
+  amountPaise: number;
+  receivedAt: string;
+  accountId: string;
+  note?: string;
+}
+
 export async function recordReimbursement(
   expenseId: string,
-  amountPaise: number,
-  note?: string,
+  input: ReimbursementReceiptInput,
 ) {
   const userId = await requireUserId();
-  const admin = createSupabaseAdminClient();
-  const existingResult = await admin
-    .from("expenses")
-    .select("*")
-    .eq("id", expenseId)
-    .eq("user_id", userId)
-    .maybeSingle();
-  if (existingResult.error) throw existingResult.error;
-  const [existing] = fromSupabaseRows<Expense>(
-    existingResult.data ? [existingResult.data] : [],
+  await requireOwnedAccount(userId, input.accountId);
+  const result = await createSupabaseAdminClient().rpc(
+    "ledgerkit_record_expense_reimbursement_receipt",
+    {
+      p_user_id: userId,
+      p_expense_id: expenseId,
+      p_receipt_id: id("err"),
+      p_amount_paise: input.amountPaise,
+      p_account_id: input.accountId,
+      p_received_at: input.receivedAt,
+      p_note: input.note ?? "",
+      p_created_at: stamp(),
+    },
   );
-  if (!existing) return false;
-  const received = Math.max(
-    0,
-    Math.min(
-      existing.reimbursementExpectedPaise,
-      existing.reimbursementReceivedPaise + amountPaise,
-    ),
-  );
-  const result = await admin
-    .from("expenses")
-    .update(toSupabaseRow({
-      reimbursementReceivedPaise: received,
-      reimbursementStatus: reimbursementStatusFor(
-        existing.reimbursable,
-        existing.reimbursementExpectedPaise,
-        received,
-      ),
-      reimbursementNote: note ?? existing.reimbursementNote,
-      updatedAt: stamp(),
-    }))
-    .eq("id", expenseId)
-    .eq("user_id", userId);
-  if (result.error) throw result.error;
+  if (result.error) {
+    if (result.error.message.includes("not found")) return false;
+    if (result.error.message.includes("not reimbursable")) {
+      throw new ApiError("This expense cannot receive a reimbursement payment.", 409);
+    }
+    if (result.error.message.includes("outstanding")) {
+      throw new ApiError(
+        "Payment cannot exceed the outstanding reimbursement amount.",
+        422,
+      );
+    }
+    throw result.error;
+  }
   return true;
 }
 
@@ -698,11 +698,7 @@ export interface StandaloneReimbursementInput {
   notes?: string;
 }
 
-export interface StandaloneReimbursementReceiptInput {
-  amountPaise: number;
-  receivedAt: string;
-  note?: string;
-}
+export interface StandaloneReimbursementReceiptInput extends ReimbursementReceiptInput {}
 
 export async function createStandaloneReimbursement(
   input: StandaloneReimbursementInput,
@@ -816,6 +812,7 @@ export async function recordStandaloneReimbursementReceipt(
   input: StandaloneReimbursementReceiptInput,
 ) {
   const userId = await requireUserId();
+  await requireOwnedAccount(userId, input.accountId);
   const rowId = id("srr");
   const result = await createSupabaseAdminClient().rpc(
     "ledgerkit_record_standalone_receipt",
@@ -824,6 +821,7 @@ export async function recordStandaloneReimbursementReceipt(
       p_reimbursement_id: reimbursementId,
       p_receipt_id: rowId,
       p_amount_paise: input.amountPaise,
+      p_account_id: input.accountId,
       p_received_at: input.receivedAt,
       p_note: input.note ?? "",
       p_created_at: stamp(),
@@ -1146,7 +1144,15 @@ export async function deleteAccount(rowId: string) {
 export async function computeAccountBalances(authenticatedUserId?: string) {
   const userId = authenticatedUserId ?? await requireUserId();
   const admin = createSupabaseAdminClient();
-  const [accountResult, expenseResult, refundResult, transferResult, cardPaymentResult] =
+  const [
+    accountResult,
+    expenseResult,
+    refundResult,
+    expenseReimbursementReceiptResult,
+    standaloneReimbursementReceiptResult,
+    transferResult,
+    cardPaymentResult,
+  ] =
     await Promise.all([
       admin.from("accounts").select("*").eq("user_id", userId),
       admin
@@ -1161,6 +1167,16 @@ export async function computeAccountBalances(authenticatedUserId?: string) {
         .eq("status", "received")
         .not("to_account_id", "is", null),
       admin
+        .from("expense_reimbursement_receipts")
+        .select("account_id,amount_paise,received_at")
+        .eq("user_id", userId)
+        .not("account_id", "is", null),
+      admin
+        .from("standalone_reimbursement_receipts")
+        .select("account_id,amount_paise,received_at")
+        .eq("user_id", userId)
+        .not("account_id", "is", null),
+      admin
         .from("transfers")
         .select("account_id,amount_paise,occurred_at,direction")
         .eq("user_id", userId)
@@ -1171,13 +1187,27 @@ export async function computeAccountBalances(authenticatedUserId?: string) {
         .eq("user_id", userId)
         .not("account_id", "is", null),
     ]);
-  const error = [accountResult, expenseResult, refundResult, transferResult, cardPaymentResult]
+  const error = [
+    accountResult,
+    expenseResult,
+    refundResult,
+    expenseReimbursementReceiptResult,
+    standaloneReimbursementReceiptResult,
+    transferResult,
+    cardPaymentResult,
+  ]
     .find((result) => result.error)?.error;
   if (error) throw error;
   const all = fromSupabaseRows<Account>(accountResult.data);
   if (!all.length) return [];
   const expenseRows = fromSupabaseRows<Pick<Expense, "accountId" | "amountPaise" | "occurredAt">>(expenseResult.data);
   const refundRows = fromSupabaseRows<Pick<Refund, "toAccountId" | "amountPaise" | "refundedAt">>(refundResult.data);
+  const expenseReimbursementReceiptRows = fromSupabaseRows<
+    Pick<ExpenseReimbursementReceipt, "accountId" | "amountPaise" | "receivedAt">
+  >(expenseReimbursementReceiptResult.data);
+  const standaloneReimbursementReceiptRows = fromSupabaseRows<
+    Pick<StandaloneReimbursementReceipt, "accountId" | "amountPaise" | "receivedAt">
+  >(standaloneReimbursementReceiptResult.data);
   const transferRows = fromSupabaseRows<Pick<Transfer, "accountId" | "amountPaise" | "occurredAt" | "direction">>(transferResult.data);
   const cardPaymentRows = fromSupabaseRows<Pick<CardPayment, "accountId" | "amountPaise" | "paidAt">>(cardPaymentResult.data);
 
@@ -1187,6 +1217,12 @@ export async function computeAccountBalances(authenticatedUserId?: string) {
       .reduce((sum, row) => sum + row.amountPaise, 0);
     const refunded = refundRows
       .filter((row) => row.toAccountId === account.id && row.refundedAt >= account.openingDate)
+      .reduce((sum, row) => sum + row.amountPaise, 0);
+    const reimbursements = [
+      ...expenseReimbursementReceiptRows,
+      ...standaloneReimbursementReceiptRows,
+    ]
+      .filter((row) => row.accountId === account.id && row.receivedAt >= account.openingDate)
       .reduce((sum, row) => sum + row.amountPaise, 0);
     const sent = transferRows
       .filter((row) => row.accountId === account.id && row.direction === "sent" && row.occurredAt >= account.openingDate)
@@ -1199,12 +1235,13 @@ export async function computeAccountBalances(authenticatedUserId?: string) {
       .reduce((sum, row) => sum + row.amountPaise, 0);
 
     const balancePaise =
-      account.openingBalancePaise - spent + refunded - sent + received - cardPayments;
+      account.openingBalancePaise - spent + refunded + reimbursements - sent + received - cardPayments;
     return {
       account,
       balancePaise,
       spentPaise: spent,
       refundedPaise: refunded,
+      reimbursementsPaise: reimbursements,
       sentPaise: sent,
       receivedPaise: received,
       cardPaymentsPaise: cardPayments,
@@ -1527,7 +1564,14 @@ export async function getSetting(key: string): Promise<string | null> {
 export async function clearTransactions() {
   const userId = await requireUserId();
   const admin = createSupabaseAdminClient();
-  for (const table of ["adjustments", "refunds", "expenses", "transfers", "card_payments"] as const) {
+  for (const table of [
+    "adjustments",
+    "refunds",
+    "expenses",
+    "standalone_reimbursements",
+    "transfers",
+    "card_payments",
+  ] as const) {
     const result = await admin.from(table).delete().eq("user_id", userId);
     if (result.error) throw result.error;
   }

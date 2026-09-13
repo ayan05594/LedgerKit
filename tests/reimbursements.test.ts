@@ -108,6 +108,7 @@ test("rejects unknown kinds and malformed dates", () => {
 const validReceipt = {
   amountPaise: 4_000,
   receivedAt: "2026-09-15",
+  accountId: "acct-hdfc",
   note: "  First instalment  ",
 };
 
@@ -135,6 +136,13 @@ test("rejects malformed receipt dates and oversized notes", () => {
     standaloneReimbursementReceiptSchema.safeParse({
       ...validReceipt,
       receivedAt: "15/09/2026",
+    }).success,
+    false,
+  );
+  assert.equal(
+    standaloneReimbursementReceiptSchema.safeParse({
+      ...validReceipt,
+      accountId: "   ",
     }).success,
     false,
   );
