@@ -31,6 +31,7 @@ import { formatMoney, formatMoneyShort, formatMoneyWhole } from "@/lib/money";
 import { rewardAutomationEnabled } from "@/lib/rewards/coverage";
 import { addMonths, formatDateShort, monthName } from "@/lib/rewards/periods";
 import { CardTile } from "@/components/dashboard/card-tile";
+import { SharedTrips } from "@/components/dashboard/shared-trips";
 import { CategoryIcon } from "@/components/expenses/category-picker";
 import { ExpenseSheet, useExpenseSheet } from "@/components/expenses/expense-sheet";
 import {
@@ -160,6 +161,8 @@ export default function DashboardPage() {
           </Button>
         </div>
       </header>
+
+      <SharedTrips />
 
       {error && (
         <Panel>

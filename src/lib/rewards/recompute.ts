@@ -20,6 +20,7 @@ import {
 import { requireUserId } from "@/lib/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { fromSupabaseRows, toSupabaseRow } from "@/lib/supabase/rows";
+import { readExpenseChildren } from "@/lib/supabase/expense-children";
 
 function json<T>(raw: string, fallback: T): T {
   try {
@@ -114,14 +115,7 @@ async function refundMap(
   userId: string,
 ): Promise<Map<string, number>> {
   const map = new Map<string, number>();
-  if (!expenseIds.length) return map;
-  const result = await createSupabaseAdminClient()
-    .from("refunds")
-    .select("*")
-    .eq("user_id", userId)
-    .in("expense_id", expenseIds);
-  if (result.error) throw result.error;
-  const rows = fromSupabaseRows<typeof refunds.$inferSelect>(result.data);
+  const rows = await readExpenseChildren<typeof refunds.$inferSelect>("refunds", userId, expenseIds);
   for (const r of rows) {
     if (r.status !== "received") continue;
     map.set(r.expenseId, (map.get(r.expenseId) ?? 0) + r.amountPaise);

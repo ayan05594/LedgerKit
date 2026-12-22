@@ -27,6 +27,7 @@ import {
 } from "@/lib/reimbursements";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { fromSupabaseRows } from "@/lib/supabase/rows";
+import { readExpenseChildren } from "@/lib/supabase/expense-children";
 
 export interface ExpenseRow {
   expense: Expense;
@@ -204,9 +205,9 @@ async function hydrate(
     ...new Set(rows.map((row) => row.paymentAppSlug).filter(Boolean)),
   ] as string[];
   const admin = createSupabaseAdminClient();
-  const results = await Promise.all([
-    admin.from("adjustments").select("*").eq("user_id", userId).in("expense_id", ids),
-    admin.from("refunds").select("*").eq("user_id", userId).in("expense_id", ids),
+  const [adj, ref, instrumentResult, accountResult, categoryResult, appResult] = await Promise.all([
+    readExpenseChildren<Adjustment>("adjustments", userId, ids),
+    readExpenseChildren<Refund>("refunds", userId, ids),
     reference?.instruments
       ? Promise.resolve({ data: reference.instruments, error: null, mapped: true })
       : instrumentIds.length
@@ -242,11 +243,8 @@ async function hydrate(
             .or(accessibleTaxonomyFilter(userId))
         : Promise.resolve({ data: [], error: null }),
   ]);
-  const error = results.find((result) => result.error)?.error;
+  const error = [instrumentResult, accountResult, categoryResult, appResult].find((result) => result.error)?.error;
   if (error) throw error;
-  const [adjResult, refundResult, instrumentResult, accountResult, categoryResult, appResult] = results;
-  const adj = fromSupabaseRows<Adjustment>(adjResult.data);
-  const ref = fromSupabaseRows<Refund>(refundResult.data);
   const instrumentRows = "mapped" in instrumentResult
     ? instrumentResult.data as Instrument[]
     : fromSupabaseRows<Instrument>(instrumentResult.data);

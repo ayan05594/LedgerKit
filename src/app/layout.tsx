@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import { Toaster } from "sonner";
-import { Providers } from "@/components/providers";
+import { AppAnalytics, Providers } from "@/components/providers";
 import { AppShell } from "@/components/shell/app-shell";
 import "./globals.css";
 
@@ -53,7 +52,7 @@ export default function RootLayout({
             }}
           />
         </Providers>
-        <Analytics />
+        <AppAnalytics />
       </body>
     </html>
   );

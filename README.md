@@ -6,24 +6,45 @@ reward caps.
 
 ## Local development
 
-Node 22.5 or newer and a Supabase project are required.
+To run LedgerKit against the same database as your deployment, use Node 22.5
+or newer and the existing Supabase project. From the repository folder in
+PowerShell, install dependencies and open the local configuration file.
 
 ```powershell
-npm install
-Copy-Item .env.example .env.local
-# Fill in the Supabase and registration values documented in .env.example
-npm run db:migrate
-npm run db:seed
-npm run dev
+npm.cmd ci
+notepad .env.local
 ```
 
-Open <http://localhost:4400>, register, and choose the cards in your wallet.
+Set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and
+`SUPABASE_SECRET_KEY` in `.env.local` to the values for your deployed app's
+Supabase project, one `NAME=value` per line. Keep the server secret private.
+If you also need to register new accounts locally, set `REGISTRATION_SECRET`
+to your deployment's registration secret.
+
+Run `npm.cmd run dev` and open <http://localhost:4400>. Sign in with your
+existing LedgerKit account. Changes you make locally write to the shared
+database. To verify the connection from a second PowerShell terminal, run
+`Invoke-RestMethod http://localhost:4400/api/health` and look for
+`database` equal to `connected` and `ok` equal to `True`.
+
+For a new, empty database, follow [DEPLOYMENT.md](./DEPLOYMENT.md) to run the
+initial migrations and seed the catalogue before registering your first user.
 Card selection is mandatory (with an explicit no-credit-card option), and can
 be changed later under Settings. If an issuer product is not in the curated
 catalogue, add its bank and printed card name as a private manual-tracking card;
 LedgerKit does not invent fees or reward rules for it.
 
-For Supabase and Vercel setup, see [DEPLOYMENT.md](./DEPLOYMENT.md).
+## Shared trips
+
+Open a trip, add a companion, then use **Share trip** to create an invitation
+for that person. The recipient signs in and accepts the invitation to see the
+trip in **Overview** and **Trips**. Their existing shares follow them when they
+join. Each member uses their own accounts and cards when filing a personal charge.
+
+When running locally, set `NEXT_PUBLIC_APP_URL` in `.env.local` to a reachable
+LedgerKit deployment running this feature against the same Supabase project.
+Restart the dev server after changing the value. Generated links otherwise
+use the current origin. A localhost URL opens the recipient's own device.
 
 ## Reward model
 

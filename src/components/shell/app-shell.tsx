@@ -15,6 +15,7 @@ import {
   Plus,
   ReceiptText,
   Settings,
+  Luggage,
   UserRound,
   Users,
   Wallet,
@@ -22,6 +23,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Button, Sheet } from "@/components/ui/primitives";
 import { ExpenseSheet } from "@/components/expenses/expense-sheet";
+import { TripQuickAdd } from "@/components/trips/quick-add";
 import { useSessionProfile } from "@/lib/client-api";
 
 const NAV = [
@@ -31,12 +33,13 @@ const NAV = [
   { href: "/accounts", label: "Accounts", icon: Landmark },
   { href: "/people", label: "People", icon: Users },
   { href: "/pending", label: "Money owed", icon: ArrowLeftRight },
+  { href: "/trips", label: "Trips", icon: Luggage },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
 /** The most common phone destinations; secondary setup pages live under More. */
 const PHONE_TABS = [NAV[0], NAV[1], NAV[5]];
-const MORE_LINKS = [NAV[2], NAV[3], NAV[4], NAV[6]];
+const MORE_LINKS = NAV.filter((item) => !PHONE_TABS.includes(item));
 
 function isActive(href: string, pathname: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -44,9 +47,12 @@ function isActive(href: string, pathname: string) {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const insideTrip = /^\/trips\/[^/]+\/?$/.test(pathname);
+  const expenseLabel = insideTrip ? "Add trip expense" : "Add expense";
   const isBarePage =
     pathname === "/login" ||
     pathname === "/register" ||
+    pathname === "/trips/join" ||
     pathname.startsWith("/onboarding/");
   const [moreOpen, setMoreOpen] = React.useState(false);
   const [addOpen, setAddOpen] = React.useState(false);
@@ -72,7 +78,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           target.tagName === "TEXTAREA" ||
           target.tagName === "SELECT" ||
           target.isContentEditable);
-      if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (typing || event.metaKey || event.ctrlKey || event.altKey || document.querySelector('[role="dialog"]')) return;
       if (event.key === "n") {
         event.preventDefault();
         setAddOpen(true);
@@ -172,11 +178,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           variant="primary"
           className={cn("mb-4 w-full justify-center", railCollapsed && "px-0")}
           onClick={() => setAddOpen(true)}
-          title={railCollapsed ? "Add expense" : undefined}
-          aria-label={railCollapsed ? "Add expense" : undefined}
+          title={railCollapsed ? expenseLabel : undefined}
+          aria-label={railCollapsed ? expenseLabel : undefined}
         >
           <Plus className="size-4" />
-          <span className={cn(railCollapsed && "hidden")}>Add expense</span>
+          <span className={cn(railCollapsed && "hidden")}>{expenseLabel}</span>
           <kbd
             className={cn(
               "ml-1 rounded border border-white/25 px-1 text-[0.625rem] font-medium text-white/60",
@@ -246,7 +252,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main className="min-w-0 flex-1">
         {/* Bottom padding clears the phone tab bar and the home indicator. */}
         <div className="mx-auto max-w-[1240px] px-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] pt-4 sm:px-6 lg:px-8 lg:pb-10 lg:pt-7">
-          {children}
+          <TripQuickAdd.Provider value={insideTrip ? { open: addOpen, close: () => setAddOpen(false) } : null}>
+            {children}
+          </TripQuickAdd.Provider>
         </div>
       </main>
 
@@ -263,7 +271,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setAddOpen(true)}
-              aria-label="Add expense"
+              aria-label={expenseLabel}
               className="flex size-12 items-center justify-center rounded-full bg-ink text-white transition-transform active:scale-95"
             >
               <Plus className="size-5" />
@@ -333,7 +341,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </button>
       </Sheet>
 
-      <ExpenseSheet open={addOpen} onOpenChange={setAddOpen} />
+      {!insideTrip && <ExpenseSheet open={addOpen} onOpenChange={setAddOpen} />}
     </div>
   );
 }

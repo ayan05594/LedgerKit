@@ -26,6 +26,7 @@ import {
   Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { tripAuthDestination } from "@/lib/trip-invite-navigation";
 
 type Mode = "login" | "register";
 
@@ -43,6 +44,9 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
   const [error, setError] = React.useState("");
   const [submitting, setSubmitting] = React.useState(false);
   const register = mode === "register";
+  const alternatePath = register ? "/login" : "/register";
+  const [alternateHref, setAlternateHref] = React.useState(alternatePath);
+  React.useEffect(() => setAlternateHref(tripAuthDestination(alternatePath)), [alternatePath]);
   const passwordScore = getPasswordScore(password);
   const passwordMatch =
     register && confirmPassword.length > 0 && password === confirmPassword;
@@ -75,7 +79,7 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
         setError(payload.error ?? "Something went wrong.");
         return;
       }
-      window.location.assign(payload.data?.redirectTo ?? "/");
+      window.location.assign(tripAuthDestination(payload.data?.redirectTo ?? "/"));
     } catch {
       setError("Could not reach LedgerKit. Check your connection and try again.");
     } finally {
@@ -354,7 +358,7 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
 
             <Link
               className="group mt-4 flex h-11 w-full items-center justify-center gap-1.5 rounded-[11px] border border-[#dfe2ea] bg-white text-sm font-semibold text-[#4b5265] transition-all hover:border-[#bfc4d0] hover:bg-[#fafbfc] hover:text-[#171a23]"
-              href={register ? "/login" : "/register"}
+              href={alternateHref}
             >
               {register ? "Sign in instead" : "Create an account"}
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />

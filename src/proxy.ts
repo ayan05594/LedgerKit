@@ -69,6 +69,9 @@ export async function proxy(request: NextRequest) {
     response = preserveAuthState(nextResponse());
   }
 
+  // The landing page contains no trip data. Preview and acceptance require auth.
+  if (path === "/trips/join") return response;
+
   if (!isAuthenticated && !AUTH_PAGES.has(path) && !PUBLIC_API.has(path)) {
     if (path.startsWith("/api/")) {
       return preserveAuthState(
@@ -86,6 +89,7 @@ export async function proxy(request: NextRequest) {
   if (isAuthenticated && AUTH_PAGES.has(path)) {
     const destination = request.nextUrl.clone();
     destination.pathname = cardOnboardingComplete ? "/" : CARD_ONBOARDING_PAGE;
+    if (cardOnboardingComplete && destination.searchParams.get("tripInvite") === "1") destination.pathname = "/trips/join";
     return preserveAuthState(NextResponse.redirect(destination));
   }
 
@@ -123,6 +127,7 @@ export async function proxy(request: NextRequest) {
   ) {
     const home = request.nextUrl.clone();
     home.pathname = "/";
+    if (home.searchParams.get("tripInvite") === "1") home.pathname = "/trips/join";
     return preserveAuthState(NextResponse.redirect(home));
   }
 

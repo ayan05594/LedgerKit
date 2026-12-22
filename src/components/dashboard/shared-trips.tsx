@@ -1,0 +1,43 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowLeftRight, ArrowUpRight, Plus, Users } from "lucide-react";
+import { useTrips } from "@/lib/client-api";
+import { formatMoney } from "@/lib/money";
+import { Button, Panel } from "@/components/ui/primitives";
+
+export function SharedTrips() {
+  const query = useTrips();
+  const shared = (query.data ?? []).filter(trip => trip.shared);
+  if (query.error && !query.data) {
+    return <Panel title="Shared trips"><div className="flex flex-wrap items-center justify-between gap-2">
+      <span className="hint">Shared trips could not be loaded.</span>
+      <Button size="sm" onClick={() => void query.refetch()} loading={query.isFetching}>Try again</Button>
+    </div></Panel>;
+  }
+  if (!shared.length) return null;
+  return (
+    <Panel title="Shared trips" subtitle="Current balances across your group trips"
+      action={<Link href="/trips" className="shrink-0 text-sm font-semibold text-teal-800">All trips <ArrowUpRight className="inline size-3.5" /></Link>}>
+      <div className="divide-y divide-rule">
+        {shared.slice(0, 3).map(card => {
+          const href = `/trips/${card.trip.id}`;
+          const net = card.selfNetPaise ?? 0;
+          return <article key={card.trip.id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
+            <div className="min-w-0">
+              <Link href={href} className="flex items-center gap-2 break-words text-sm font-semibold hover:underline"><Users className="size-4 shrink-0 text-teal-700" />{card.trip.name}</Link>
+              <p className="mt-1 break-words text-xs text-ink-2">{card.memberCount} members · {formatMoney(card.totalSpentPaise)} spent · Your share {formatMoney(card.selfSharePaise)}</p>
+              <p className={`mt-1 text-sm font-medium ${net < 0 ? "text-warn" : net > 0 ? "text-gain" : "text-ink-2"}`}>
+                {net < 0 ? `You owe ${formatMoney(-net)}` : net > 0 ? `You’re owed ${formatMoney(net)}` : "You’re settled up"}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link href={href + "#add-expense"} className="btn btn-secondary btn-sm"><Plus className="size-3.5" />Add expense</Link>
+              {net !== 0 && <Link href={href + "#smart-settle"} className="btn btn-primary btn-sm"><ArrowLeftRight className="size-3.5" />Smart settle</Link>}
+            </div>
+          </article>;
+        })}
+      </div>
+    </Panel>
+  );
+}

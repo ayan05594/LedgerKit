@@ -1,6 +1,7 @@
 import "server-only";
 
 import { nanoid } from "nanoid";
+import { readExpenseChildren } from "@/lib/supabase/expense-children";
 import type {
   Account,
   Adjustment,
@@ -92,27 +93,10 @@ export async function getCardBilling(
   const expenses = fromSupabaseRows<Expense>(expenseResult.data);
   const payments = fromSupabaseRows<CardPayment>(paymentResult.data);
   const expenseIds = expenses.map((expense) => expense.id);
-  const [adjustmentResult, refundResult] = expenseIds.length
-    ? await Promise.all([
-        admin
-          .from("adjustments")
-          .select("*")
-          .eq("user_id", userId)
-          .in("expense_id", expenseIds),
-        admin
-          .from("refunds")
-          .select("*")
-          .eq("user_id", userId)
-          .in("expense_id", expenseIds),
-      ])
-    : [
-        { data: [], error: null },
-        { data: [], error: null },
-      ];
-  if (adjustmentResult.error) throw adjustmentResult.error;
-  if (refundResult.error) throw refundResult.error;
-  const adjustments = fromSupabaseRows<Adjustment>(adjustmentResult.data);
-  const refunds = fromSupabaseRows<Refund>(refundResult.data);
+  const [adjustments, refunds] = await Promise.all([
+    readExpenseChildren<Adjustment>("adjustments", userId, expenseIds),
+    readExpenseChildren<Refund>("refunds", userId, expenseIds),
+  ]);
   const expenseById = new Map(expenses.map((expense) => [expense.id, expense]));
 
   return selections.flatMap((selection) => {

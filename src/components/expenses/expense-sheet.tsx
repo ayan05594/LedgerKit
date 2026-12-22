@@ -13,6 +13,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import type { Adjustment } from "@/db/schema";
+import { tripExpenseHref } from "@/lib/trip-ledger-link";
 import { formatMoney, toPaise } from "@/lib/money";
 import { todayISO } from "@/lib/rewards/periods";
 import {
@@ -125,6 +126,7 @@ export function ExpenseSheet({
   expenseId?: string | null;
 }) {
   const editing = !!expenseId;
+  const tripHref = expenseId ? tripExpenseHref(expenseId) : null;
   const formId = React.useId();
   const {
     data: reference,
@@ -494,7 +496,7 @@ export function ExpenseSheet({
       }
       footer={
         <>
-          {editing && expenseId && (
+          {editing && expenseId && !tripHref && (
             <Button
               variant="danger"
               className="order-last basis-full sm:order-none sm:mr-auto sm:basis-auto"
@@ -522,6 +524,12 @@ export function ExpenseSheet({
       }
     >
       <div className="space-y-5">
+        {tripHref && (
+          <div className="rounded-xl bg-teal-50 p-3 text-sm text-teal-900">
+            This charge uses the purchase details recorded in Trips. Track the split and repayments in the trip.
+            <Link href={tripHref} onClick={() => onOpenChange(false)} className="ml-1 font-semibold underline">View trip split</Link>
+          </div>
+        )}
         {referenceError && (
           <div
             role="alert"
@@ -572,6 +580,7 @@ export function ExpenseSheet({
               <Input
                 id={`${formId}-amount`}
                 name="amount"
+                readOnly={!!tripHref}
                 autoFocus={!editing}
                 inputMode="decimal"
                 value={form.amount}
@@ -585,6 +594,7 @@ export function ExpenseSheet({
             <Input
               id={`${formId}-date`}
               name="occurredAt"
+              readOnly={!!tripHref}
               type="date"
               value={form.occurredAt}
               onChange={(e) => set("occurredAt", e.target.value)}
@@ -593,7 +603,7 @@ export function ExpenseSheet({
         </div>
 
         {/* ---- paid from ---- */}
-        <div>
+        <fieldset disabled={!!tripHref} className="min-w-0">
           <p id={`${formId}-payer-kind-label`} className="field-label">
             Paid from
           </p>
@@ -679,7 +689,7 @@ export function ExpenseSheet({
               }))}
             />
           )}
-        </div>
+        </fieldset>
 
         {/* ---- how it was paid ---- */}
         <div className="grid gap-3 sm:grid-cols-2">
@@ -788,6 +798,7 @@ export function ExpenseSheet({
             <Input
               id={`${formId}-description`}
               name="description"
+              readOnly={!!tripHref}
               value={form.description}
               onChange={(e) => set("description", e.target.value)}
               placeholder="Optional"
@@ -800,13 +811,13 @@ export function ExpenseSheet({
           <p id={`${formId}-category-label`} className="field-label">
             Category <span className="text-alert">*</span>
           </p>
-          <CategoryPicker
+          {tripHref ? <p className="text-sm">{selectedCategory?.name ?? form.categorySlug}</p> : <CategoryPicker
             id={`${formId}-category`}
             labelledBy={`${formId}-category-label`}
             categories={categories}
             value={form.categorySlug}
             onChange={(slug) => set("categorySlug", slug)}
-          />
+          />}
           {needsLabel && (
             <div className="mt-2">
               <Field
@@ -971,7 +982,7 @@ export function ExpenseSheet({
         </div>
 
         {/* ---- reimbursement ---- */}
-        <div className="rounded-[11px] border border-rule-strong">
+        {!tripHref && <div className="rounded-[11px] border border-rule-strong">
           <div className="flex items-center justify-between gap-3 px-3 py-2.5">
             <label htmlFor={`${formId}-reimbursable`} className="block cursor-pointer">
               <span className="block text-[0.875rem] font-medium">
@@ -1053,7 +1064,7 @@ export function ExpenseSheet({
               )}
             </div>
           )}
-        </div>
+        </div>}
 
         {/* ---- refunds, once the expense exists ---- */}
         {editing && expenseId && existing && (

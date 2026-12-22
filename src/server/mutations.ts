@@ -20,6 +20,7 @@ import {
   type BalanceTreatment,
 } from "@/lib/transfers/balance";
 import { ApiError } from "@/lib/api";
+import { tripIdFromExpenseId } from "@/lib/trip-ledger-link";
 import { deriveStandaloneReimbursementState } from "@/lib/reimbursements";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { fromSupabaseRows, toSupabaseRow } from "@/lib/supabase/rows";
@@ -122,18 +123,23 @@ function reimbursementStatusFor(
   return "partial";
 }
 
-export async function createExpense(input: ExpenseInput) {
+export async function createExpense(input: ExpenseInput, linkedRowId?: string) {
   const userId = await requireUserId();
-  await Promise.all([
-    input.instrumentId
-      ? requireSelectedCard(userId, input.instrumentId)
-      : Promise.resolve(),
-    validateExpenseOwnershipReferences(userId, input),
-  ]);
-  const rowId = id("exp");
+  const rowId = linkedRowId ?? id("exp");
+  const admin = createSupabaseAdminClient();
+  // A retry after a lost response or failed rewards replay reuses the charge.
+  async function replayExistingCharge() {
+    const result = await admin.from("expenses").select("instrument_id,occurred_at")
+      .eq("user_id", userId).eq("id", rowId).maybeSingle();
+    if (result.error) throw result.error;
+    if (!result.data) return false;
+    await recomputeForDate(result.data.instrument_id, result.data.occurred_at);
+    return true;
+  }
+  if (linkedRowId && await replayExistingCharge()) return rowId;
+  await validateExpensePayment(userId, input);
   const reimbursable = !!input.reimbursable;
   const expected = reimbursable ? (input.reimbursementExpectedPaise ?? 0) : 0;
-  const admin = createSupabaseAdminClient();
   let rewardCoverage: "exact" | "partial" | "manual" | null = null;
   if (input.instrumentId) {
     const coverageResult = await admin
@@ -192,10 +198,20 @@ export async function createExpense(input: ExpenseInput) {
       createdAt: stamp(),
       updatedAt: stamp(),
     }));
-  if (result.error) throw result.error;
+  if (result.error) {
+    if (linkedRowId && result.error.code === "23505" && await replayExistingCharge()) return rowId;
+    throw result.error;
+  }
 
   await recomputeForDate(input.instrumentId ?? null, input.occurredAt);
   return rowId;
+}
+
+export async function validateExpensePayment(userId: string, input: ExpenseInput) {
+  await Promise.all([
+    input.instrumentId ? requireSelectedCard(userId, input.instrumentId) : Promise.resolve(),
+    validateExpenseOwnershipReferences(userId, input),
+  ]);
 }
 
 export async function updateExpense(rowId: string, input: Partial<ExpenseInput>) {
@@ -212,6 +228,13 @@ export async function updateExpense(rowId: string, input: Partial<ExpenseInput>)
     existingResult.data ? [existingResult.data] : [],
   );
   if (!existing) return null;
+
+  if (tripIdFromExpenseId(rowId)) {
+    const tripFields = ["amountPaise", "occurredAt", "description", "instrumentId", "accountId", "categorySlug", "reimbursable"] as const;
+    if (tripFields.some(key => input[key] !== undefined && input[key] !== existing[key])) {
+      throw new ApiError("This charge uses the amount, payment details and split recorded in Trips.", 409);
+    }
+  }
 
   // Keep old expenses editable after a card is removed, but never allow an
   // API caller to move an expense onto another user's reference row. Unchanged
@@ -359,6 +382,9 @@ export async function deleteExpense(rowId: string) {
     existingResult.data ? [existingResult.data] : [],
   );
   if (!existing) return false;
+  if (tripIdFromExpenseId(rowId)) {
+    throw new ApiError("This charge belongs to a trip split and must be kept with the trip.", 409);
+  }
   const deleteResult = await admin
     .from("expenses")
     .delete()
@@ -1056,6 +1082,11 @@ export async function deleteRule(rowId: string) {
 
 /* -------------------------------------------------------------- accounts */
 
+const accountDefaults = {
+  kind: "savings", last4: "", colorHex: "#4B5563", upiHandle: "",
+  includeInTotals: true, sortOrder: 50, notes: "",
+} as const;
+
 export async function createAccount(patch: Record<string, unknown>) {
   const userId = await requireUserId();
   const rowId = id("acct");
@@ -1066,17 +1097,17 @@ export async function createAccount(patch: Record<string, unknown>) {
       userId,
       name: String(patch.name ?? "New account"),
       bank: String(patch.bank ?? ""),
-      kind: (patch.kind as "savings") ?? "savings",
-      last4: String(patch.last4 ?? ""),
+      kind: (patch.kind as "savings") ?? accountDefaults.kind,
+      last4: String(patch.last4 ?? accountDefaults.last4),
       balancePaise: Number(patch.openingBalancePaise ?? 0),
       openingBalancePaise: Number(patch.openingBalancePaise ?? 0),
       openingDate: String(patch.openingDate ?? todayISO()),
-      colorHex: String(patch.colorHex ?? "#4B5563"),
-      upiHandle: String(patch.upiHandle ?? ""),
+      colorHex: String(patch.colorHex ?? accountDefaults.colorHex),
+      upiHandle: String(patch.upiHandle ?? accountDefaults.upiHandle),
       includeInTotals: patch.includeInTotals !== false,
       archived: false,
-      sortOrder: Number(patch.sortOrder ?? 50),
-      notes: String(patch.notes ?? ""),
+      sortOrder: Number(patch.sortOrder ?? accountDefaults.sortOrder),
+      notes: String(patch.notes ?? accountDefaults.notes),
       createdAt: stamp(),
     }));
   if (result.error) throw result.error;
@@ -1101,6 +1132,37 @@ export async function updateAccount(rowId: string, patch: Record<string, unknown
     .limit(1);
   if (result.error) throw result.error;
   return !!result.data?.length;
+}
+
+export async function resetAccount(rowId: string, targetBalancePaise: number, resetSettings: boolean) {
+  const userId = await requireUserId();
+  const accounts = await computeAccountBalances(userId);
+  const current = accounts.find((row) => row.account.id === rowId);
+  if (!current) throw new ApiError("Account not found.", 404);
+
+  const { account, balancePaise } = current;
+  const activityPaise = balancePaise - account.openingBalancePaise;
+  const openingBalancePaise = targetBalancePaise - activityPaise;
+  if (!Number.isInteger(openingBalancePaise) || openingBalancePaise < -2147483648 || openingBalancePaise > 2147483647) {
+    throw new ApiError("The resulting opening balance is outside the supported range.");
+  }
+
+  const result = await createSupabaseAdminClient()
+    .from("accounts")
+    .update(toSupabaseRow({
+      ...(resetSettings ? accountDefaults : {}),
+      openingBalancePaise,
+      balancePaise: openingBalancePaise,
+    }))
+    .eq("user_id", userId)
+    .eq("id", rowId)
+    .eq("opening_balance_paise", account.openingBalancePaise)
+    .eq("opening_date", account.openingDate)
+    .select("id")
+    .maybeSingle();
+  if (result.error) throw result.error;
+  if (!result.data) throw new ApiError("The account changed. Review its balance and try again.", 409);
+  return rowId;
 }
 
 export async function deleteAccount(rowId: string) {
@@ -1572,8 +1634,32 @@ export async function clearTransactions() {
     "transfers",
     "card_payments",
   ] as const) {
-    const result = await admin.from(table).delete().eq("user_id", userId);
+    let removal = admin.from(table).delete().eq("user_id", userId);
+    if (table === "expenses") removal = removal.not("id", "like", "trip:%");
+    if (table === "adjustments" || table === "refunds") {
+      removal = removal.not("expense_id", "like", "trip:%");
+    }
+    const result = await removal;
     if (result.error) throw result.error;
+  }
+  // Deleted purchases may have used up a reward cap before a retained trip charge.
+  const cardYears = new Map<string, Set<number>>();
+  let cursor = "";
+  for (;;) {
+    const { data, error } = await admin.from("expenses").select("id,instrument_id,occurred_at")
+      .eq("user_id", userId).like("id", "trip:%").not("instrument_id", "is", null)
+      .gt("id", cursor).order("id").limit(250);
+    if (error) throw error;
+    if (!data?.length) break;
+    for (const row of data) {
+      const years = cardYears.get(row.instrument_id) ?? new Set<number>();
+      years.add(Number(row.occurred_at.slice(0, 4)));
+      cardYears.set(row.instrument_id, years);
+    }
+    cursor = data[data.length - 1].id;
+  }
+  for (const [instrumentId, years] of cardYears) {
+    for (const year of years) await recomputeInstrumentYear(instrumentId, year);
   }
   await setSetting("demo_loaded", "no");
   return true;

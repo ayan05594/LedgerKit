@@ -12,6 +12,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { CardSelectionPicker } from "@/components/cards/card-selection";
+import { tripAuthDestination } from "@/lib/trip-invite-navigation";
 import { Button, EmptyState, Spinner } from "@/components/ui/primitives";
 import {
   useCardSelection,
@@ -49,7 +50,7 @@ export default function CardOnboardingPage() {
       });
       // A full navigation refreshes the auth metadata used by middleware to
       // enforce this one-time setup step.
-      window.location.assign(result.redirectTo ?? "/");
+      window.location.assign(tripAuthDestination(result.redirectTo ?? "/"));
     } catch {
       // The shared mutation handler presents the server message as a toast.
     }
@@ -57,7 +58,7 @@ export default function CardOnboardingPage() {
 
   async function signOut() {
     await fetch("/api/auth/logout", { method: "POST" });
-    window.location.assign("/login");
+    window.location.assign(tripAuthDestination("/login"));
   }
 
   return (

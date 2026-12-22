@@ -30,6 +30,13 @@ import type {
 } from "@/server/queries";
 import type { RewardOutcome, CapStatus } from "@/lib/rewards/engine";
 import type { CardCatalogItem } from "@/lib/card-catalog";
+import type { TripDetail, TripSummary } from "@/lib/trips";
+
+export class ClientRequestError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+  }
+}
 
 async function request<T>(
   url: string,
@@ -98,17 +105,76 @@ async function request<T>(
         response: responseText.slice(0, 500),
       });
     }
-    throw new Error(
+    throw new ClientRequestError(
       apiMessage ||
         (response.status >= 500
           ? `The server could not complete the request (${response.status}). Please try again.`
-          : `Request failed (${response.status}). Please try again.`),
+          : `Request failed (${response.status}). Please try again.`), response.status,
     );
   }
   return payload.data;
 }
 
 /* ----------------------------------------------------------------- types */
+
+export function issueTripInvite(id: string, memberId: string, email?: string) {
+  return request<{ token: string; expiresAt: string }>(`/api/trips/${encodeURIComponent(id)}/invites`, {
+    method: "POST", json: { memberId, email },
+  });
+}
+
+export function revokeTripInvite(id: string, memberId: string) {
+  return request(`/api/trips/${encodeURIComponent(id)}/invites`, { method: "DELETE", json: { memberId } });
+}
+
+export function setTripMemberAccess(id: string, memberId: string, access: "remove" | "restore") {
+  return request(`/api/trips/${encodeURIComponent(id)}/invites`, { method: "PATCH", json: { memberId, access } });
+}
+
+export function previewTripInvite(token: string) {
+  return request<{ tripName: string; memberName: string; expiresAt: string }>("/api/trips/invites/preview", { method: "POST", json: { token } });
+}
+
+export function acceptTripInvite(token: string) {
+  return request<{ id: string }>("/api/trips/invites/accept", { method: "POST", json: { token } });
+}
+
+export function useTrips() {
+  return useQuery({
+    queryKey: ["trips"],
+    queryFn: () => request<TripSummary[]>("/api/trips?view=summary"),
+    refetchOnWindowFocus: true,
+    refetchInterval: 30_000,
+  });
+}
+
+export function useTrip(id: string) {
+  return useQuery({
+    queryKey: ["trips", id],
+    queryFn: () => request<TripDetail>(`/api/trips/${encodeURIComponent(id)}`),
+    refetchOnWindowFocus: true,
+    refetchInterval: 15_000,
+  });
+}
+
+export function useTripWrite() {
+  const cache = useQueryClient();
+  return useMutation({
+    mutationFn: ({ path, input }: { path: string; input: unknown }) =>
+      request<{ id: string; expenseId?: string; filingPending?: boolean }>(`/api/trips${path}`, { method: "POST", json: input }),
+    onSuccess: (result, { path }) => {
+      if (result.filingPending) {
+        toast.warning("Trip expense saved. Open it in Activity to finish filing it in Expenses.");
+      }
+      return path.includes("/expenses")
+        ? cache.invalidateQueries()
+        : cache.invalidateQueries({ queryKey: ["trips"] });
+    },
+    onError: (_, { path }) => {
+      if (path.includes("/expenses") || path.endsWith("/settlements")) void cache.invalidateQueries();
+    },
+  });
+}
 
 export interface AccountBalance {
   account: Account;
@@ -569,6 +635,14 @@ export function useUpdateAccount() {
   );
 }
 
+export function useResetAccount() {
+  return useWrite(
+    ({ id, ...json }: { id: string; targetBalancePaise: number; resetSettings: boolean }) =>
+      request(`/api/accounts/${id}/reset`, { method: "POST", json }),
+    "Account reset",
+  );
+}
+
 export function useDeleteAccount() {
   return useWrite(
     (id: string) => request(`/api/accounts/${id}`, { method: "DELETE" }),
@@ -655,7 +729,7 @@ export function useLoadDemo() {
 export function useClearTransactions() {
   return useWrite(
     () => request("/api/reset", { method: "POST" }),
-    "All transactions cleared",
+    "Non-trip transactions cleared",
   );
 }
 

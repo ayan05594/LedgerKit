@@ -7,6 +7,7 @@ import {
   useCreateAccount,
   useDeleteAccount,
   useReference,
+  useResetAccount,
   useUpdateAccount,
 } from "@/lib/client-api";
 import { formatMoney, toPaise } from "@/lib/money";
@@ -35,6 +36,7 @@ export default function AccountsPage() {
   } = useReference();
   const [editing, setEditing] = React.useState<AccountBalance | null>(null);
   const [dialogOpen, setDialogOpen] = React.useState(false);
+  const [resetting, setResetting] = React.useState<AccountBalance | null>(null);
 
   const balances = reference?.accountBalances ?? [];
   const total = balances
@@ -127,6 +129,14 @@ export default function AccountsPage() {
                 <div className="flex shrink-0 gap-0.5">
                   <Button
                     variant="ghost"
+                    size="sm"
+                    aria-label={`Reset ${row.account.name}`}
+                    onClick={() => setResetting(row)}
+                  >
+                    Reset
+                  </Button>
+                  <Button
+                    variant="ghost"
                     size="icon"
                     aria-label={`Edit ${row.account.name}`}
                     onClick={() => {
@@ -174,6 +184,9 @@ export default function AccountsPage() {
         onOpenChange={setDialogOpen}
         account={editing}
       />
+      {resetting && (
+        <ResetAccountDialog row={resetting} onClose={() => setResetting(null)} />
+      )}
     </div>
   );
 }
@@ -184,6 +197,58 @@ function Row({ label, value }: { label: string; value: string }) {
       <dt className="text-ink-3">{label}</dt>
       <dd className="font-medium tnum">{value}</dd>
     </div>
+  );
+}
+
+function ResetAccountDialog({ row, onClose }: { row: AccountBalance; onClose: () => void }) {
+  const reset = useResetAccount();
+  const [balance, setBalance] = React.useState((row.balancePaise / 100).toFixed(2));
+  const [resetSettings, setResetSettings] = React.useState(false);
+  const targetBalancePaise = Math.round(Number(balance) * 100);
+  const valid = /^-?(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(balance.trim()) &&
+    Number.isSafeInteger(targetBalancePaise);
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    if (!valid || reset.isPending) return;
+    reset.mutate(
+      { id: row.account.id, targetBalancePaise, resetSettings },
+      { onSuccess: onClose },
+    );
+  }
+
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => { if (!open && !reset.isPending) onClose(); }}
+      title={`Reset ${row.account.name}`}
+      description={`Current balance: ${formatMoney(row.balancePaise)}. LedgerKit adjusts the opening balance and keeps your transaction history.`}
+      footer={
+        <>
+          <Button variant="ghost" onClick={onClose} disabled={reset.isPending}>Cancel</Button>
+          <Button variant="primary" type="submit" form="reset-account" disabled={!valid} loading={reset.isPending}>
+            Save reset
+          </Button>
+        </>
+      }
+    >
+      <form id="reset-account" className="space-y-4" onSubmit={submit}>
+        <Field label="New current balance (₹)" htmlFor="reset-balance" hint="Enter 0 to zero the balance.">
+          <Input id="reset-balance" inputMode="decimal" value={balance}
+            onChange={(e) => setBalance(e.target.value)} required disabled={reset.isPending} />
+        </Field>
+        <label className="flex items-start gap-2 text-sm">
+          <input type="checkbox" className="mt-1" checked={resetSettings} disabled={reset.isPending}
+            onChange={(e) => setResetSettings(e.target.checked)} />
+          <span>Also restore default account settings
+            <span className="hint mt-1 block">
+              Keep the account and bank names. Set the type to Savings, restore the default colour
+              and sort order, include it in totals, and clear the last four digits, UPI handle and notes.
+            </span>
+          </span>
+        </label>
+      </form>
+    </Dialog>
   );
 }
 

@@ -319,12 +319,12 @@ export default function SettingsPage() {
         <div className="flex flex-wrap gap-2">
           <Button variant="danger" onClick={() => setConfirmClear(true)}>
             <Trash2 className="size-3.5" />
-            Clear all transactions
+            Clear non-trip transactions
           </Button>
         </div>
         <p className="hint mt-3">
-          Clearing removes every expense, adjustment, refund and transfer. Your card
-          choices, accounts and people stay as they are.
+          Clear personal transactions outside Trips, including expenses, refunds, transfers and card payments.
+          Trips retain their linked charges and splits.
         </p>
       </Panel>
 
@@ -418,8 +418,8 @@ export default function SettingsPage() {
       <Dialog
         open={confirmClear}
         onOpenChange={setConfirmClear}
-        title="Clear all transactions?"
-        description="Every expense, discount, refund and transfer will be deleted. Cards, rules, accounts and people are kept."
+        title="Clear non-trip transactions?"
+        description="This removes your non-trip expenses, adjustments, refunds, reimbursements, transfers and card payments. Trips and their linked charges are kept."
         footer={
           <>
             <Button variant="ghost" onClick={() => setConfirmClear(false)}>
@@ -433,7 +433,7 @@ export default function SettingsPage() {
                 setConfirmClear(false);
               }}
             >
-              Clear everything
+              Clear non-trip transactions
             </Button>
           </>
         }

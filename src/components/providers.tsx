@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Analytics } from "@vercel/analytics/next";
 import { TooltipProvider } from "@/components/ui/primitives";
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -25,4 +26,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <TooltipProvider>{children}</TooltipProvider>
     </QueryClientProvider>
   );
+}
+
+export function AppAnalytics() {
+  return <Analytics beforeSend={event => ({ ...event, url: event.url.split("#")[0] })} />;
 }

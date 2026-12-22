@@ -1,10 +1,12 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
   BookOpen,
   Filter,
   Hourglass,
+  Luggage,
   Plus,
   Receipt,
   RotateCcw,
@@ -34,6 +36,7 @@ import {
   Tooltip,
 } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
+import { tripExpenseHref } from "@/lib/trip-ledger-link";
 
 export default function ExpensesPage() {
   const now = new Date();
@@ -376,6 +379,7 @@ export default function ExpensesPage() {
 
 function ExpenseListRow({ row, onOpen }: { row: ExpenseRow; onOpen: () => void }) {
   const { expense, math, instrument, account, category, app } = row;
+  const tripHref = tripExpenseHref(expense.id);
   const rewardIsCalculable = Boolean(
     instrument && rewardAutomationEnabled(instrument),
   );
@@ -503,6 +507,12 @@ function ExpenseListRow({ row, onOpen }: { row: ExpenseRow; onOpen: () => void }
           )}
         </span>
       </button>
+      {tripHref && (
+        <Link href={tripHref} aria-label={`View trip split for ${title}`}
+          className="mb-2.5 ml-14 inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-800 hover:underline sm:ml-16">
+          <Luggage className="size-3.5" />View trip split
+        </Link>
+      )}
     </li>
   );
 }
