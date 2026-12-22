@@ -46,6 +46,7 @@ export function Combobox({
 }) {
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
+  const trigger = React.useRef<HTMLButtonElement>(null);
 
   const selected = options.find((o) => o.value === value) ?? null;
   const grouped = React.useMemo(() => {
@@ -62,12 +63,17 @@ export function Combobox({
   );
 
   return (
-    <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
+    <PopoverPrimitive.Root open={open} onOpenChange={next => {
+      setOpen(next);
+      if (!next) setQuery("");
+    }}>
       <PopoverPrimitive.Trigger asChild>
         <button
+          ref={trigger}
           id={id}
           name={name}
           aria-label={ariaLabel}
+          aria-description={ariaLabel ? selected?.label : undefined}
           type="button"
           disabled={disabled}
           className="field flex items-center justify-between gap-2 text-left disabled:cursor-not-allowed"
@@ -88,14 +94,14 @@ export function Combobox({
         </button>
       </PopoverPrimitive.Trigger>
 
-      <PopoverPrimitive.Portal>
+      <PopoverPrimitive.Portal container={trigger.current?.closest<HTMLElement>('[role="dialog"]')}>
         <PopoverPrimitive.Content
           align="start"
           sideOffset={5}
           collisionPadding={12}
           className="anim-fade z-50 w-[var(--radix-popover-trigger-width)] min-w-[240px] overflow-hidden rounded-[11px] border border-rule bg-surface shadow-[0_8px_28px_rgba(16,24,40,0.14)]"
         >
-          <Command shouldFilter loop>
+          <Command label={ariaLabel ? `Search ${ariaLabel}` : placeholder} shouldFilter loop>
             <div className="flex items-center gap-2 border-b border-rule px-3">
               <Search className="size-3.5 shrink-0 text-ink-3" aria-hidden />
               <Command.Input
@@ -139,6 +145,7 @@ export function Combobox({
                     <Command.Item
                       key={option.value}
                       value={`${option.label} ${option.hint ?? ""}`}
+                      keywords={option.group ? [option.group] : undefined}
                       onSelect={() => {
                         onChange(option.value);
                         setOpen(false);

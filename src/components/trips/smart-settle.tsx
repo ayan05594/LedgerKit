@@ -9,9 +9,10 @@ interface PlanProps {
   selfId?: string;
   organizer: boolean;
   onSelect: (suggestion: TripSettlementSuggestion) => void;
+  onPay: (suggestion: TripSettlementSuggestion) => void;
 }
 
-export function SettlementPlan({ suggestions, names, selfId, organizer, onSelect }: PlanProps) {
+export function SettlementPlan({ suggestions, names, selfId, organizer, onSelect, onPay }: PlanProps) {
   if (!suggestions.length) return <p className="hint flex items-center gap-2 py-3"><Check className="size-4 text-gain" />Everyone is settled up.</p>;
   const involvesViewer = (p: TripSettlementSuggestion) => p.fromMemberId === selfId || p.toMemberId === selfId;
   const sorted = [...suggestions].sort((a, b) => Number(involvesViewer(b)) - Number(involvesViewer(a)));
@@ -25,6 +26,7 @@ export function SettlementPlan({ suggestions, names, selfId, organizer, onSelect
           <p className="break-words text-sm">{sent ? "You" : names.get(p.fromMemberId)} <ArrowRight className="inline size-3" aria-label="pays" /> {received ? "You" : names.get(p.toMemberId)}</p>
           <p className="figure text-lg">{formatMoney(p.amountPaise)}</p>
         </div>
+        {sent && <Button size="sm" variant="primary" aria-label={`Pay ${names.get(p.toMemberId)}`} onClick={() => onPay(p)}>Pay</Button>}
         {(organizer || sent || received) && <Button size="sm" onClick={() => onSelect(p)}>
           {sent ? "Record paid" : received ? "Record received" : "Record payment"}
         </Button>}

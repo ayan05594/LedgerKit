@@ -6,6 +6,10 @@ import { requireUserId } from "@/lib/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { changeOwnedTrip, readOwnedTrip, type StoredTrip } from "./trip-store";
+import { assertTripOrganizer, memberAccount, organizerSeat, resolveTripOrganizer } from "./trip-access";
+
+import { findSharedTripOwner, membershipPrefix } from "./trip-discovery";
+export { findSharedTripOwner, listSharedTripOwners } from "./trip-discovery";
 
 const uuid = z.guid();
 const issueSchema = z.object({ memberId: uuid, email: z.email().max(254).optional() });
@@ -28,60 +32,33 @@ function locator({ ownerId, tripId, memberId }: Address) {
   return digest(`trip-invite:${ownerId}:${tripId}:${memberId}`);
 }
 
-function prefix(userId: string) {
-  if (!uuid.safeParse(userId).success) throw new ApiError("Sign in to continue.", 401);
-  return `trip-member:${userId}:`;
-}
-
-export async function findSharedTripOwner(userId: string, tripId: string): Promise<string | null> {
-  if (!uuid.safeParse(tripId).success) throw new ApiError("Trip not found.", 404);
-  const { data, error } = await createSupabaseAdminClient().from("settings")
-    .select("value").eq("key", prefix(userId) + tripId).maybeSingle();
-  if (error) throw error;
-  return data ? uuid.parse(data.value) : null;
-}
-
-// Index records support discovery. The canonical document is the authority on membership.
-export async function listSharedTripOwners(userId: string) {
-  const start = prefix(userId);
-  const db = createSupabaseAdminClient();
-  const trips: { ownerId: string; tripId: string }[] = [];
-  let cursor = start;
-  for (;;) {
-    const { data, error } = await db.from("settings").select("key,value").like("key", start + "%")
-      .gt("key", cursor).order("key").limit(100);
-    if (error) throw error;
-    if (!data?.length) return trips;
-    for (const row of data) {
-      trips.push({ tripId: uuid.parse(row.key.slice(start.length)), ownerId: uuid.parse(row.value) });
-    }
-    cursor = data[data.length - 1].key;
-  }
-}
-
-function requireGuestSeat(trip: StoredTrip, memberId: string) {
+function requireGuestSeat(trip: StoredTrip, memberId: string, alreadyJoined = false) {
   const member = trip.members.find(m => m.id === memberId);
   if (!member) throw new ApiError("Member not found.", 404);
-  if (member.isSelf) throw new ApiError("The organizer already has trip access.", 409);
+  if (member.departedAt) throw new ApiError("This member has left the trip.", 409);
+  if (!alreadyJoined && member.id === organizerSeat(trip)?.id) throw new ApiError("The organizer already has trip access.", 409);
   return member;
 }
 
 export async function issueTripInvite(tripId: string, input: unknown) {
-  const ownerId = await requireUserId();
+  const actorId = await requireUserId();
   const parsed = issueSchema.safeParse(input);
   if (!parsed.success) throw new ApiError("Choose a trip member and enter a valid email if restricting this link.");
   const { memberId, email } = parsed.data;
+  const ownerId = await resolveTripOrganizer(actorId, tripId);
   const secret = randomBytes(32).toString("base64url");
   const issuedAt = new Date();
   const expiresAt = new Date(issuedAt.getTime() + week).toISOString();
   const address = { ownerId, tripId, memberId };
   const lookup = locator(address);
   await changeOwnedTrip(ownerId, tripId, trip => {
+    assertTripOrganizer(trip, ownerId, actorId);
     requireGuestSeat(trip, memberId);
     if (trip.memberAccounts?.[memberId]) throw new ApiError("This member has already joined.", 409);
     trip.invitations ??= {};
     trip.invitations[memberId] = {
       digest: digest(secret), issuedAt: issuedAt.toISOString(), expiresAt,
+      departuresAtIssue: trip.members.filter(m => m.departedAt).length,
       ...(email && { email: email.toLowerCase() }),
     };
     return true;
@@ -95,11 +72,13 @@ export async function issueTripInvite(tripId: string, input: unknown) {
 }
 
 export async function revokeTripInvite(tripId: string, input: unknown) {
-  const ownerId = await requireUserId();
+  const actorId = await requireUserId();
   const parsed = revokeSchema.safeParse(input);
   if (!parsed.success) throw new ApiError("Choose a trip member.");
   const { memberId } = parsed.data;
+  const ownerId = await resolveTripOrganizer(actorId, tripId);
   await changeOwnedTrip(ownerId, tripId, trip => {
+    assertTripOrganizer(trip, ownerId, actorId);
     requireGuestSeat(trip, memberId);
     if (trip.memberAccounts?.[memberId]) throw new ApiError("This member has already joined.", 409);
     if (!trip.invitations?.[memberId]) return false;
@@ -110,12 +89,14 @@ export async function revokeTripInvite(tripId: string, input: unknown) {
 }
 
 export async function changeTripMemberAccess(tripId: string, input: unknown) {
-  const ownerId = await requireUserId();
+  const actorId = await requireUserId();
   const parsed = accessSchema.safeParse(input);
   if (!parsed.success) throw new ApiError("Choose a joined member and an access change.");
   const { memberId, access } = parsed.data;
+  const ownerId = await resolveTripOrganizer(actorId, tripId);
   const suspended = access === "remove";
   await changeOwnedTrip(ownerId, tripId, trip => {
+    assertTripOrganizer(trip, ownerId, actorId);
     requireGuestSeat(trip, memberId);
     if (!trip.memberAccounts?.[memberId]) throw new ApiError("This member has not joined yet.", 409);
     if (Boolean(trip.suspendedMembers?.[memberId]) === suspended) return false;
@@ -140,17 +121,20 @@ async function resolveToken(input: unknown) {
 type ResolvedInvite = Awaited<ReturnType<typeof resolveToken>>;
 
 function inspectInvite(trip: StoredTrip, invite: ResolvedInvite, actor: string) {
+  if (trip.trip.archivedAt) throw new ApiError("This trip is archived.", 409);
   const { memberId, ownerId, secretDigest } = invite;
   const saved = trip.invitations?.[memberId];
-  if (!saved || trip.suspendedMembers?.[memberId] || saved.digest.length !== secretDigest.length ||
+  if (!saved || trip.suspendedMembers?.[memberId] || trip.members.some(m => m.id === memberId && m.departedAt) || saved.digest.length !== secretDigest.length ||
     !timingSafeEqual(Buffer.from(saved.digest), Buffer.from(secretDigest))) return unavailable();
   const who = trip.memberAccounts?.[memberId];
   const alreadyJoined = who === actor;
   if ((!alreadyJoined && Date.parse(saved.expiresAt) <= Date.now()) || (who && !alreadyJoined)) return unavailable();
-  if (ownerId === actor || (!alreadyJoined && Object.values(trip.memberAccounts ?? {}).includes(actor))) {
-    throw new ApiError("Your account already has a place on this trip.", 409);
+  if (!alreadyJoined) {
+    const seats = trip.members.filter(m => memberAccount(trip, ownerId, m) === actor);
+    if (seats.some(m => !m.departedAt)) throw new ApiError("Your account already has a place on this trip.", 409);
+    if (seats.some(m => (m.departureOrder ?? 0) > (saved.departuresAtIssue ?? 0))) return unavailable();
   }
-  const member = requireGuestSeat(trip, memberId);
+  const member = requireGuestSeat(trip, memberId, alreadyJoined);
   const issuedAt = saved.issuedAt ? Date.parse(saved.issuedAt) : Date.parse(saved.expiresAt) - week;
   return { memberName: member.name, issuedAt, expiresAt: saved.expiresAt, email: saved.email, alreadyJoined };
 }
@@ -176,12 +160,14 @@ export async function previewTripInvite(input: unknown) {
 
 async function reserveMembershipIndex(actor: string, invite: Address) {
   const { tripId, ownerId } = invite;
+  // Returning creators already discover this trip through its immutable storage row.
+  if (actor === ownerId) return;
   const db = createSupabaseAdminClient();
   // A trip's URL is its ID. Do not shadow a different trip this account can already open.
   const own = await db.from("settings").select("key").eq("key", `trip:${actor}:${tripId}`).maybeSingle();
   if (own.error) throw own.error;
   if (own.data) throw new ApiError("Your account already has another trip at this address.", 409);
-  const { error } = await db.from("settings").insert({ key: prefix(actor) + tripId, value: ownerId });
+  const { error } = await db.from("settings").insert({ key: membershipPrefix(actor) + tripId, value: ownerId });
   if (!error) return;
   if (error.code !== "23505") throw error;
   if (await findSharedTripOwner(actor, tripId) !== ownerId) {

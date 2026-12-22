@@ -151,9 +151,24 @@ export function useTrips() {
 export function useTrip(id: string) {
   return useQuery({
     queryKey: ["trips", id],
+    enabled: Boolean(id),
     queryFn: () => request<TripDetail>(`/api/trips/${encodeURIComponent(id)}`),
     refetchOnWindowFocus: true,
     refetchInterval: 15_000,
+  });
+}
+
+export function useArchiveTrip(id: string) {
+  const cache = useQueryClient();
+  return useMutation({
+    mutationFn: (archived: boolean) => request(`/api/trips/${encodeURIComponent(id)}`, { method: "PATCH", json: { archived } }),
+    onSuccess: () => cache.invalidateQueries({ queryKey: ["trips"] }),
+  });
+}
+
+export function departTripMember(tripId: string, memberId: string, successorMemberId?: string) {
+  return request<{ id: string }>(`/api/trips/${encodeURIComponent(tripId)}/members/${encodeURIComponent(memberId)}/departure`, {
+    method: "POST", json: successorMemberId ? { successorMemberId } : undefined,
   });
 }
 
@@ -166,12 +181,12 @@ export function useTripWrite() {
       if (result.filingPending) {
         toast.warning("Trip expense saved. Open it in Activity to finish filing it in Expenses.");
       }
-      return path.includes("/expenses")
+      return path.includes("/expenses") || path.includes("/settlements")
         ? cache.invalidateQueries()
         : cache.invalidateQueries({ queryKey: ["trips"] });
     },
     onError: (_, { path }) => {
-      if (path.includes("/expenses") || path.endsWith("/settlements")) void cache.invalidateQueries();
+      if (path.includes("/expenses") || path.includes("/settlements")) void cache.invalidateQueries();
     },
   });
 }
@@ -711,7 +726,7 @@ export function useCreateMerchant() {
 
 export function useCreatePaymentApp() {
   return useWrite(
-    (json: Record<string, unknown>) => request("/api/apps", { method: "POST", json }),
+    (json: Record<string, unknown>) => request<{ id: string }>("/api/apps", { method: "POST", json }),
     "App added",
   );
 }

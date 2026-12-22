@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 import { Button, Sheet } from "@/components/ui/primitives";
 import { ExpenseSheet } from "@/components/expenses/expense-sheet";
 import { TripQuickAdd } from "@/components/trips/quick-add";
-import { useSessionProfile } from "@/lib/client-api";
+import { useSessionProfile, useTrip } from "@/lib/client-api";
 
 const NAV = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
@@ -47,7 +47,9 @@ function isActive(href: string, pathname: string) {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const insideTrip = /^\/trips\/[^/]+\/?$/.test(pathname);
+  const tripId = /^\/trips\/([\da-f-]{36})\/?$/i.exec(pathname)?.[1] ?? "";
+  const currentTrip = useTrip(tripId);
+  const insideTrip = !!tripId && !currentTrip.data?.trip.archivedAt && !currentTrip.error;
   const expenseLabel = insideTrip ? "Add trip expense" : "Add expense";
   const isBarePage =
     pathname === "/login" ||

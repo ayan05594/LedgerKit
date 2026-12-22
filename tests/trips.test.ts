@@ -1,6 +1,22 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { allocateTripSplits, tripStats, type TripDetail, type TripExpense } from "../src/lib/trips";
+import { upiPaymentQuery } from "../src/lib/upi-payment";
+
+test("UPI handoff encodes the saved address, recipient and exact amount", () => {
+  const query = upiPaymentQuery(" TRAVELLER@BANK ", "Neel & Co +1", 216001);
+  assert.ok(query);
+  assert.deepEqual(Object.fromEntries(new URLSearchParams(query)), {
+    pa: "traveller@bank", pn: "Neel & Co +1", am: "2160.01", cu: "INR",
+  });
+  assert.equal(new URLSearchParams(upiPaymentQuery("a@bank", "A", 1)!).get("am"), "0.01");
+  for (const invalid of ["9876543210", "upi://pay?pa=b@bank", "a@bank&pa=b@other"]) {
+    assert.equal(upiPaymentQuery(invalid, "Neel", 100), null);
+  }
+  for (const invalid of [0, -1, Infinity, 0.5]) {
+    assert.equal(upiPaymentQuery("a@bank", "A", invalid), null);
+  }
+});
 
 const equal = ["ada", "bea", "cam"].map(memberId => ({ memberId, value: 1 }));
 

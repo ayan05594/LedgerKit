@@ -8,7 +8,7 @@ import { Button, Panel } from "@/components/ui/primitives";
 
 export function SharedTrips() {
   const query = useTrips();
-  const shared = (query.data ?? []).filter(trip => trip.shared);
+  const shared = (query.data ?? []).filter(trip => trip.shared && !trip.trip.archivedAt);
   if (query.error && !query.data) {
     return <Panel title="Shared trips"><div className="flex flex-wrap items-center justify-between gap-2">
       <span className="hint">Shared trips could not be loaded.</span>

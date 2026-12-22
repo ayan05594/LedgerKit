@@ -14,7 +14,9 @@ import { newRequestId } from "@/lib/utils";
 export default function TripsPage() {
   const trips = useTrips();
   const [creating, setCreating] = React.useState(false);
-  const cards = trips.data ?? [];
+  const [archived, setArchived] = React.useState(false);
+  const all = trips.data ?? [];
+  const cards = all.filter(card => Boolean(card.trip.archivedAt) === archived);
   const spent = cards.reduce((sum, card) => sum + card.totalSpentPaise, 0);
   const share = cards.reduce((sum, card) => sum + card.selfSharePaise, 0);
   return (
@@ -27,16 +29,23 @@ export default function TripsPage() {
           <Button className="mt-5" onClick={() => setCreating(true)}><Plus className="size-4" />Create trip</Button>
         </div>
       </header>
+      {all.length > 0 && <div role="group" aria-label="Trip status" className="inline-flex rounded-xl border border-rule bg-surface p-1">
+        {[false, true].map(state => <button key={String(state)} type="button" aria-pressed={archived === state}
+          onClick={() => setArchived(state)} className="rounded-lg px-4 py-2 text-sm font-semibold text-ink-2 aria-pressed:bg-teal-950 aria-pressed:text-white">
+          {state ? "Archived" : "Active"} ({all.filter(card => Boolean(card.trip.archivedAt) === state).length})
+        </button>)}
+      </div>}
       {trips.isLoading ? <div role="status" aria-label="Loading trips" className="p-10 text-center"><Spinner /></div> : trips.error ? (
         <div className="panel"><DataLoadError title="Trips could not be loaded" error={trips.error} onRetry={trips.refetch} isRetrying={trips.isFetching} /></div>
       ) : cards.length === 0 ? (
         <section className="panel flex items-start gap-4 p-5 sm:p-7">
           <span className="rounded-xl bg-teal-50 p-3 text-teal-800"><Compass className="size-6" /></span>
-          <div><h2 className="font-semibold">Your first trip</h2><p className="hint mt-1">Create a trip and add the people travelling with you. You can start logging expenses right away.</p></div>
+          <div><h2 className="font-semibold">{archived ? "No archived trips" : all.length ? "No active trips" : "Your first trip"}</h2>
+            <p className="hint mt-1">{archived ? "Trips you archive appear here." : "Create a trip to start logging shared expenses."}</p></div>
         </section>
       ) : (
         <>
-          <section aria-label="Across all trips" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+          <section aria-label={archived ? "Across archived trips" : "Across active trips"} className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             <TripMetric label="Group spending" value={formatMoney(spent)} />
             <TripMetric label="Your total share" value={formatMoney(share)} />
             <div className="hidden sm:block"><TripMetric label="Expenses recorded" value={String(cards.reduce((sum, card) => sum + card.expenseCount, 0))} /></div>

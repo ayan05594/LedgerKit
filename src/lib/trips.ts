@@ -1,4 +1,5 @@
 export interface Trip {
+  archivedAt?: string;
   id: string;
   name: string;
   destination: string;
@@ -10,9 +11,19 @@ export interface TripMember {
   id: string;
   name: string;
   isSelf: boolean;
+  /** A former member retains their original seat in the trip's activity. */
+  departedAt?: string;
+  isOrganizer?: boolean;
   linked?: boolean;
   accessState?: "active" | "suspended";
   inviteExpiresAt?: string;
+  paymentContact?: TripPaymentContact;
+}
+
+export interface TripPaymentContact {
+  upiId?: string;
+  /** Indian mobile number, stored as ten digits. */
+  phone?: string;
 }
 
 export type TripSplitMode = "equal" | "exact" | "percent" | "shares";
@@ -58,6 +69,8 @@ export interface TripExpense extends TripExpenseDraft {
 }
 
 export interface TripSettlementDraft {
+  /** Private to the recipient, optional for a trip-only settlement. */
+  receivedAccountId?: string;
   fromMemberId: string;
   toMemberId: string;
   amountPaise: number;
@@ -221,7 +234,7 @@ export function tripStats(detail: TripDetail) {
     totalSpentPaise,
     totalSettledPaise,
     outstandingPaise,
-    memberCount: members.length,
+    memberCount: detail.members.filter(member => !member.departedAt).length,
     expenseCount: detail.expenses.length,
     averageExpensePaise: detail.expenses.length ? Math.round(totalSpentPaise / detail.expenses.length) : 0,
     members,

@@ -20,6 +20,7 @@ import {
   type BalanceTreatment,
 } from "@/lib/transfers/balance";
 import { ApiError } from "@/lib/api";
+import { listTripBankReceipts } from "@/server/trip-store";
 import { tripIdFromExpenseId } from "@/lib/trip-ledger-link";
 import { deriveStandaloneReimbursementState } from "@/lib/reimbursements";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
@@ -1214,6 +1215,7 @@ export async function computeAccountBalances(authenticatedUserId?: string) {
     standaloneReimbursementReceiptResult,
     transferResult,
     cardPaymentResult,
+    tripReceipts,
   ] =
     await Promise.all([
       admin.from("accounts").select("*").eq("user_id", userId),
@@ -1248,6 +1250,7 @@ export async function computeAccountBalances(authenticatedUserId?: string) {
         .select("account_id,amount_paise,paid_at")
         .eq("user_id", userId)
         .not("account_id", "is", null),
+      listTripBankReceipts(userId),
     ]);
   const error = [
     accountResult,
@@ -1271,6 +1274,7 @@ export async function computeAccountBalances(authenticatedUserId?: string) {
     Pick<StandaloneReimbursementReceipt, "accountId" | "amountPaise" | "receivedAt">
   >(standaloneReimbursementReceiptResult.data);
   const transferRows = fromSupabaseRows<Pick<Transfer, "accountId" | "amountPaise" | "occurredAt" | "direction">>(transferResult.data);
+  const incomingRows = [...transferRows.filter(row => row.direction === "received"), ...tripReceipts];
   const cardPaymentRows = fromSupabaseRows<Pick<CardPayment, "accountId" | "amountPaise" | "paidAt">>(cardPaymentResult.data);
 
   return all.map((account) => {
@@ -1289,8 +1293,8 @@ export async function computeAccountBalances(authenticatedUserId?: string) {
     const sent = transferRows
       .filter((row) => row.accountId === account.id && row.direction === "sent" && row.occurredAt >= account.openingDate)
       .reduce((sum, row) => sum + row.amountPaise, 0);
-    const received = transferRows
-      .filter((row) => row.accountId === account.id && row.direction === "received" && row.occurredAt >= account.openingDate)
+    const received = incomingRows
+      .filter(row => row.accountId === account.id && row.occurredAt >= account.openingDate)
       .reduce((sum, row) => sum + row.amountPaise, 0);
     const cardPayments = cardPaymentRows
       .filter((row) => row.accountId === account.id && row.paidAt >= account.openingDate)

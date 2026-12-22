@@ -10,8 +10,9 @@ import { buildTripInviteUrl } from "@/lib/trip-invite-navigation";
 import { newRequestId } from "@/lib/utils";
 
 export function ShareTrip({ detail, onClose }: { detail: TripDetail; onClose: () => void }) {
-  const available = detail.members.filter(m => !m.isSelf && !m.linked);
-  const [seat, setSeat] = React.useState(available[0]?.id ?? "");
+  const activeMembers = detail.members.filter(m => !m.departedAt);
+  const available = activeMembers.filter(m => !m.isSelf && !m.linked);
+  const [chosenSeat, setSeat] = React.useState(available[0]?.id ?? "");
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [issued, setIssued] = React.useState<{ memberId: string; url: URL; expiresAt: string } | null>(null);
@@ -23,7 +24,8 @@ export function ShareTrip({ detail, onClose }: { detail: TripDetail; onClose: ()
   const newSeat = React.useRef<{ name: string; id: string } | null>(null);
   const cache = useQueryClient();
   const write = useTripWrite();
-  const selected = available.find(m => m.id === seat);
+  const selected = available.find(m => m.id === chosenSeat);
+  const seat = selected?.id ?? "";
   const invitation = issued && issued.memberId === seat && selected ? issued : null;
   const alreadyIssued = invitation || (selected?.inviteExpiresAt && Date.parse(selected.inviteExpiresAt) > Date.now());
   const title = invitation ? `Join ${detail.trip.name}` : "";
@@ -76,7 +78,7 @@ export function ShareTrip({ detail, onClose }: { detail: TripDetail; onClose: ()
     try {
       await setTripMemberAccess(detail.trip.id, memberId, access);
       setRemovingId(null);
-      setNotice(access === "remove" ? "Member access removed." : "Member access restored.");
+      setNotice(access === "remove" ? "Sign-in access paused." : "Member access restored.");
       await refresh();
     } catch (e) { setError(e instanceof Error ? e.message : "Could not update access."); }
     finally { setBusy(false); }
@@ -122,17 +124,17 @@ export function ShareTrip({ detail, onClose }: { detail: TripDetail; onClose: ()
     {notice && <p role="status" className="mt-3 text-sm text-teal-800">{notice}</p>}
     {error && <p role="alert" className="mt-3 text-sm text-alert">{error}</p>}
     <div className="mt-6 border-t border-rule pt-4"><h3 className="text-sm font-semibold">Trip members</h3>
-      <ul className="mt-1 divide-y divide-rule">{detail.members.map(m => <li key={m.id} className="py-2 text-sm">
+      <ul className="mt-1 divide-y divide-rule">{activeMembers.map(m => <li key={m.id} className="py-2 text-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="min-w-0 break-words font-medium">{m.name}</span>
-          <span className="text-xs text-ink-2">{m.isSelf ? "Owner" : m.accessState === "suspended" ? "Access removed" : m.linked ? "Joined" : m.inviteExpiresAt && Date.parse(m.inviteExpiresAt) > Date.now() ? "Invited" : "Trip member"}</span>
+          <span className="text-xs text-ink-2">{m.isSelf ? "Owner" : m.accessState === "suspended" ? "Access paused" : m.linked ? "Joined" : m.inviteExpiresAt && Date.parse(m.inviteExpiresAt) > Date.now() ? "Invited" : "Trip member"}</span>
           {m.linked && !m.isSelf && (m.accessState === "suspended"
             ? <Button size="sm" disabled={busy} onClick={() => changeAccess(m.id, "restore")}>Restore access</Button>
-            : <Button size="sm" variant="ghost" disabled={busy} onClick={() => setRemovingId(m.id)}>Remove access</Button>)}
+            : <Button size="sm" variant="ghost" disabled={busy} onClick={() => setRemovingId(m.id)}>Pause access</Button>)}
         </div>
         {removingId === m.id && <div className="mt-2 rounded-lg bg-paper p-3">
-          <p className="hint">{m.name} will lose access to this trip. Their expenses and shares stay in its history.</p>
-          <div className="mt-2 flex gap-2"><Button type="button" variant="danger" size="sm" disabled={busy} onClick={() => changeAccess(m.id, "remove")}>Confirm removal</Button>
+          <p className="hint">Pause {m.name}’s sign-in access to this trip? They will still be a member and can be included in splits.</p>
+          <div className="mt-2 flex gap-2"><Button type="button" variant="danger" size="sm" disabled={busy} onClick={() => changeAccess(m.id, "remove")}>Confirm pause</Button>
           <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={() => setRemovingId(null)}>Cancel</Button></div>
         </div>}
       </li>)}</ul>

@@ -71,7 +71,7 @@ stub("../src/lib/supabase/server", { createSupabaseServerClient: () => ({ auth: 
 const sharing: typeof import("../src/server/trip-sharing") = require("../src/server/trip-sharing");
 const trips: typeof import("../src/server/trips") = require("../src/server/trips");
 
-const issue = (memberId = seat, email?: string) =>
+const issue = (memberId: string = seat, email?: string) =>
   runAs(owner, () => sharing.issueTripInvite(tripId, { memberId, email }));
 const accept = (id: string, token: string) => runAs(id, () => sharing.acceptTripInvite({ token }));
 const change = (access: "restore" | "remove") =>
@@ -106,6 +106,37 @@ test("preview reveals only invitation details and accepting the same link twice 
   await assert.rejects(accept(guest, (await issue(extra)).token), { status: 409 });
 });
 
+test("payment destinations follow account ownership when a companion joins", async () => {
+  const enteredByOwner = { upiId: "jai@bank" };
+  const { id } = await runAs(owner, () => trips.addTripMember(tripId, {
+    name: "Nia", paymentContact: { upiId: " Jai@Bank " },
+  }));
+  const read = (user: string) => runAs(user, () => trips.getTrip(tripId));
+  const save = (user: string, paymentContact: unknown, previousContact: unknown = {}) =>
+    runAs(user, () => trips.updateTripPaymentContact(tripId, id, { paymentContact, previousContact }));
+  assert.deepEqual((await read(owner)).members.find(m => m.id === id)?.paymentContact, enteredByOwner);
+  const { token } = await issue(id);
+  assert.ok(!JSON.stringify(await runAs(guest, () => sharing.previewTripInvite({ token }))).includes("jai@bank"));
+  await accept(guest, token);
+  assert.equal((await read(owner)).members.find(m => m.id === id)?.paymentContact, undefined);
+  await assert.rejects(save(owner, { phone: "9123456789" }), { status: 403 });
+  await assert.rejects(save(other, { phone: "9123456789" }), { status: 404 });
+  await assert.rejects(save(guest, { phone: "1-555-44" }), /Indian mobile/);
+  await assert.rejects(save(guest, { upiId: "person@bank?am=100" }), /UPI ID/);
+  const contact = { upiId: "nia@bank", phone: "9876543210" };
+  await save(guest, { upiId: "nia@bank", phone: "+91 98765-43210" });
+  assert.deepEqual((await read(owner)).members.find(m => m.id === id)?.paymentContact, contact);
+  assert.ok(!JSON.stringify(await runAs(owner, () => trips.listTrips())).includes("9876543210"));
+  assert.ok(!JSON.stringify(await runAs(guest, () => trips.listTripSummaries())).includes("nia@bank"));
+  await assert.rejects(save(guest, { upiId: "other@bank" }), { status: 409 });
+  await runAs(owner, () => sharing.changeTripMemberAccess(tripId, { memberId: id, access: "remove" }));
+  assert.equal((await read(owner)).members.find(m => m.id === id)?.paymentContact, undefined);
+  await assert.rejects(save(guest, {}, contact), { status: 404 });
+  await runAs(owner, () => sharing.changeTripMemberAccess(tripId, { memberId: id, access: "restore" }));
+  await save(guest, {}, contact);
+  assert.equal((await read(owner)).members.find(m => m.id === id)?.paymentContact, undefined);
+});
+
 test("rotation, revocation, expiration, malformed links and non-owner management are rejected", async () => {
   const original = await issue();
   const second = await issue();
@@ -138,6 +169,45 @@ test("email restriction checks the authenticated account before preview and acce
   assert.equal(await sharing.findSharedTripOwner(other, tripId), null);
 });
 
+test("invitations pause while archived and resume on restore if still valid", async () => {
+  const { token } = await issue();
+  await runAs(owner, () => trips.archiveTrip(tripId, true));
+  await assert.rejects(accept(guest, token), { status: 409 });
+  await assert.rejects(runAs(guest, () => sharing.previewTripInvite({ token })), { status: 409 });
+  await assert.rejects(issue(), { status: 409 });
+  await runAs(owner, () => trips.archiveTrip(tripId, false));
+  assert.deepEqual(await accept(guest, token), { id: tripId });
+});
+
+test("the chosen successor manages invitations, access and archiving on the original trip", async () => {
+  const invitation = await issue();
+  await accept(guest, invitation.token);
+  await runAs(owner, () => trips.departTripMember(tripId, self, seat));
+
+  const blocked = (action: () => Promise<unknown>) =>
+    assert.rejects(runAs(owner, action), (error: { status?: number }) => error.status === 403 || error.status === 404);
+  await blocked(() => sharing.issueTripInvite(tripId, { memberId: extra }));
+  await blocked(() => sharing.revokeTripInvite(tripId, { memberId: extra }));
+  await blocked(() => sharing.changeTripMemberAccess(tripId, { memberId: seat, access: "remove" }));
+  await blocked(() => trips.archiveTrip(tripId, true));
+  assert.equal((await runAs(guest, () => trips.getTrip(tripId))).role, "owner");
+  assert.ok(rows.has(tripKey));
+
+  const inviteCompanion = () => runAs(guest, () => sharing.issueTripInvite(tripId, { memberId: extra }));
+  const first = await inviteCompanion();
+  await runAs(guest, () => sharing.revokeTripInvite(tripId, { memberId: extra }));
+  await assert.rejects(accept(other, first.token), { status: 410 });
+  const next = await inviteCompanion();
+  await runAs(guest, () => trips.archiveTrip(tripId, true));
+  await assert.rejects(accept(other, next.token), { status: 409 });
+  await runAs(guest, () => trips.archiveTrip(tripId, false));
+  await accept(other, next.token);
+  await runAs(guest, () => sharing.changeTripMemberAccess(tripId, { memberId: extra, access: "remove" }));
+  await assert.rejects(runAs(other, () => trips.getTrip(tripId)), { status: 404 });
+  await runAs(guest, () => sharing.changeTripMemberAccess(tripId, { memberId: extra, access: "restore" }));
+  assert.equal((await runAs(other, () => trips.getTrip(tripId))).role, "member");
+});
+
 test("racing claims grant exactly one account access; stale discovery hints grant none", async () => {
   const { token } = await issue();
   const attempts = await Promise.allSettled([accept(guest, token), accept(other, token)]);
@@ -163,4 +233,43 @@ test("the organizer can suspend and restore only the original joined account", a
   assert.deepEqual(await change("restore"), { access: "restored" });
   assert.equal((await runAs(guest, trips.listTripSummaries)).length, 1);
   await assert.rejects(accept(other, token), { status: 410 });
+});
+
+test("removing an invited companion retires the seat and its unused link", async () => {
+  const { token } = await issue();
+  await runAs(owner, () => trips.departTripMember(tripId, seat));
+  await assert.rejects(runAs(guest, () => sharing.previewTripInvite({ token })));
+  await assert.rejects(accept(guest, token));
+  await assert.rejects(issue(seat));
+  assert.deepEqual(await runAs(guest, trips.listTripSummaries), []);
+  assert.ok((await runAs(owner, () => trips.getTrip(tripId))).members.find(m => m.id === seat)?.departedAt);
+});
+
+test("a departed account can rejoin through a new seat while earlier links and payment details stay retired", async () => {
+  const oldLink = await issue();
+  const otherSeatLink = await issue(extra);
+  await accept(guest, oldLink.token);
+  await runAs(guest, () => trips.updateTripPaymentContact(tripId, seat, {
+    paymentContact: { upiId: "jai@bank" }, previousContact: {},
+  }));
+  await runAs(guest, () => trips.departTripMember(tripId, seat));
+  await assert.rejects(accept(guest, oldLink.token));
+  await assert.rejects(accept(guest, otherSeatLink.token));
+  await accept(other, otherSeatLink.token);
+  assert.equal((await runAs(other, () => trips.getTrip(tripId))).members.find(m => m.isSelf)?.id, extra);
+  await assert.rejects(change("restore"));
+  await assert.rejects(runAs(owner, () => trips.updateTripPaymentContact(tripId, seat, {
+    paymentContact: { upiId: "different@bank" }, previousContact: {},
+  })));
+  assert.equal((await runAs(owner, () => trips.getTrip(tripId))).members.find(m => m.id === seat)?.paymentContact, undefined);
+
+  const { id: fresh } = await runAs(owner, () => trips.addTripMember(tripId, { name: "Jai" }));
+  assert.notEqual(fresh, seat);
+  await accept(guest, (await issue(fresh)).token);
+  const detail = await runAs(guest, () => trips.getTrip(tripId));
+  assert.equal(detail.members.filter(m => m.isSelf).length, 1);
+  assert.equal(detail.members.find(m => m.isSelf)?.id, fresh);
+  assert.ok(detail.members.find(m => m.id === seat)?.departedAt);
+  assert.ok(!JSON.stringify(detail).includes("jai@bank"));
+  await assert.rejects(accept(guest, oldLink.token));
 });

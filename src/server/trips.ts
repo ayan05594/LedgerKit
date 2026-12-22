@@ -4,9 +4,12 @@ import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import { ApiError } from "@/lib/api";
 import { requireUserId } from "@/lib/auth";
-import { changeOwnedTrip, insertOwnedTrip, ownedTrips, readOwnedTrip, type StoredTrip } from "./trip-store";
-import { findSharedTripOwner, listSharedTripOwners } from "./trip-sharing";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { changeOwnedTrip, indexTripForReceipts, insertOwnedTrip, ownedTrips, readOwnedTrip, type StoredTrip } from "./trip-store";
+import { assertTripOrganizer, locateTripStorage, memberAccount, organizerSeat, resolveTripOrganizer } from "./trip-access";
+import { listSharedTripOwners } from "./trip-discovery";
 import { expenseSchema } from "@/lib/validation";
+import { tripPaymentContactSchema } from "@/lib/trip-payment-contact";
 import { tripLedgerExpenseId } from "@/lib/trip-ledger-link";
 import { createExpense, validateExpensePayment } from "@/server/mutations";
 import {
@@ -23,7 +26,8 @@ const tripInput = z.object({
   startDate: z.iso.date().nullish(), endDate: z.iso.date().nullish(),
   memberNames: z.array(name).default([]),
 });
-const memberInput = z.object({ requestId, name });
+const memberInput = z.object({ requestId, name, paymentContact: tripPaymentContactSchema.optional() });
+const contactUpdate = z.object({ paymentContact: tripPaymentContactSchema, previousContact: tripPaymentContactSchema });
 const referenceId = z.string().trim().min(1).max(160).nullish();
 const paymentInput = z.object({
   accountId: referenceId, instrumentId: referenceId, categorySlug: z.string().trim().min(1).max(160),
@@ -40,6 +44,7 @@ const expenseInput = z.object({
   payment: paymentInput.optional(),
 });
 const settlementInput = z.object({
+  receivedAccountId: z.string().trim().min(1).max(160).optional(),
   requestId, fromMemberId: memberId, toMemberId: memberId, amountPaise: amount,
   occurredAt: z.iso.date(), note: z.string().trim().max(400).default(""),
 });
@@ -51,25 +56,38 @@ function parse<T>(schema: z.ZodType<T>, input: unknown) {
 }
 
 interface Viewer {
+  userId: string;
+  ownerId: string;
   role: "owner" | "member";
   selfId: string;
 }
 
 function viewerFor(detail: StoredTrip, ownerId: string, actorId: string): Viewer {
-  const owner = ownerId === actorId;
-  const member = detail.members.find(m => owner ? m.isSelf : detail.memberAccounts?.[m.id] === actorId);
-  if (!member || (!owner && detail.suspendedMembers?.[member.id])) throw new ApiError("Trip not found.", 404);
-  return { role: owner ? "owner" : "member", selfId: member.id };
+  const member = detail.members.find(m => !m.departedAt && memberAccount(detail, ownerId, m) === actorId);
+  if (!member || detail.suspendedMembers?.[member.id]) throw new ApiError("Trip not found.", 404);
+  const owner = member.id === organizerSeat(detail)?.id;
+  return { role: owner ? "owner" : "member", selfId: member.id, userId: actorId, ownerId };
 }
 
-function viewTrip(detail: StoredTrip, viewer: Viewer): TripDetail {
+function activeContact(trip: StoredTrip, memberId: string, linked: boolean) {
+  const record = trip.paymentContacts?.[memberId];
+  if (record?.enteredByMember === linked && !trip.suspendedMembers?.[memberId] &&
+      (record.contact.upiId || record.contact.phone)) return record.contact;
+}
+
+function viewTrip(detail: StoredTrip, viewer: Viewer, includePaymentContacts = false): TripDetail {
+  const organizerId = organizerSeat(detail)?.id;
   const members: TripDetail["members"] = detail.members.map(m => {
+    if (m.departedAt) return { id: m.id, name: m.isSelf && m.name === "You" ? "Former organizer" : m.name, isSelf: false, departedAt: m.departedAt };
     const isSelf = m.id === viewer.selfId;
     const linked = m.isSelf || Boolean(detail.memberAccounts?.[m.id]);
+    const paymentContact = includePaymentContacts ? activeContact(detail, m.id, linked) : undefined;
     const invitation = viewer.role === "owner" && !linked ? detail.invitations?.[m.id] : undefined;
     return {
       id: m.id, name: m.isSelf && !isSelf && m.name === "You" ? "Trip organizer" : m.name,
       isSelf, linked,
+      ...(m.id === organizerId && { isOrganizer: true }),
+      ...(paymentContact && { paymentContact }),
       ...(linked && viewer.role === "owner" ? { accessState: detail.suspendedMembers?.[m.id] ? "suspended" : "active" } : {}),
       ...(invitation && Date.parse(invitation.expiresAt) > Date.now() ? { inviteExpiresAt: invitation.expiresAt } : {}),
     };
@@ -80,31 +98,34 @@ function viewTrip(detail: StoredTrip, viewer: Viewer): TripDetail {
     return shared;
   });
   // Return an explicit public shape so invite secrets and account-to-seat mappings stay server-only.
-  return { trip: detail.trip, members, expenses, settlements: detail.settlements, role: viewer.role };
+  const myReceipts = new Map(detail.bankReceipts?.filter(r => r.userId === viewer.userId).map(r => [r.settlementId, r.accountId]));
+  const settlements = detail.settlements.map(s => {
+    const accountId = s.toMemberId === viewer.selfId ? myReceipts.get(s.id) : undefined;
+    return accountId ? { ...s, receivedAccountId: accountId } : s;
+  });
+  return { trip: detail.trip, members, expenses, settlements, role: viewer.role };
 }
 
 function isMissing(error: unknown): boolean {
   return error instanceof ApiError && error.status === 404;
 }
 
-async function locateTrip(actorId: string, tripId: string) {
-  try {
-    const detail = await readOwnedTrip(actorId, tripId);
-    return { ownerId: actorId, detail };
-  } catch (error) {
-    if (!isMissing(error)) throw error;
-  }
-  const ownerId = await findSharedTripOwner(actorId, tripId);
-  if (!ownerId) throw new ApiError("Trip not found.", 404);
-  const detail = await readOwnedTrip(ownerId, tripId);
-  viewerFor(detail, ownerId, actorId);
-  return { ownerId, detail };
-}
-
 export async function getTrip(id: string): Promise<TripDetail> {
   const actorId = await requireUserId();
-  const { detail, ownerId } = await locateTrip(actorId, id);
-  return viewTrip(detail, viewerFor(detail, ownerId, actorId));
+  const { detail, ownerId } = await locateTripStorage(actorId, id);
+  return viewTrip(detail, viewerFor(detail, ownerId, actorId), true);
+}
+
+export async function archiveTrip(tripId: string, archived: boolean) {
+  const actorId = await requireUserId();
+  const ownerId = await resolveTripOrganizer(actorId, tripId);
+  await changeOwnedTrip(ownerId, tripId, detail => {
+    assertTripOrganizer(detail, ownerId, actorId);
+    if (Boolean(detail.trip.archivedAt) === archived) return false;
+    detail.trip.archivedAt = archived ? new Date().toISOString() : undefined;
+    return true;
+  }, true);
+  return { id: tripId };
 }
 
 async function readCollection<T>(project: (detail: TripDetail) => T): Promise<T[]> {
@@ -114,7 +135,9 @@ async function readCollection<T>(project: (detail: TripDetail) => T): Promise<T[
     const viewer = viewerFor(detail, ownerId, actorId);
     records.set(detail.trip.id, { createdAt: detail.createdAt, item: project(viewTrip(detail, viewer)) });
   }
-  for await (const trip of ownedTrips(actorId)) add(trip, actorId);
+  for await (const trip of ownedTrips(actorId)) {
+    try { add(trip, actorId); } catch (error) { if (!isMissing(error)) throw error; }
+  }
   const indices = await listSharedTripOwners(actorId);
   for (let i = 0; i < indices.length; i += 12) {
     await Promise.all(indices.slice(i, i + 12).map(async ({ ownerId, tripId }) => {
@@ -139,9 +162,10 @@ export function listTripSummaries(): Promise<TripSummary[]> {
     const stats = tripStats(detail);
     const selfId = detail.members.find(member => member.isSelf)?.id;
     const self = stats.members.find(member => member.memberId === selfId);
+    const active = detail.members.filter(member => !member.departedAt);
     return {
-      trip: detail.trip, role: detail.role, shared: detail.role === "member" || detail.members.filter(m => m.linked && m.accessState !== "suspended").length > 1,
-      members: detail.members.slice(0, 3), memberCount: stats.memberCount,
+      trip: detail.trip, role: detail.role, shared: detail.role === "member" || active.filter(m => m.linked && m.accessState !== "suspended").length > 1,
+      members: active.slice(0, 3), memberCount: stats.memberCount,
       totalSpentPaise: stats.totalSpentPaise, expenseCount: stats.expenseCount,
       selfSharePaise: self?.sharePaise ?? 0, selfNetPaise: self?.netPaise ?? 0,
     };
@@ -150,7 +174,8 @@ export function listTripSummaries(): Promise<TripSummary[]> {
 
 async function changeTrip(tripId: string, change: (trip: StoredTrip, viewer: Viewer) => boolean | Promise<boolean>) {
   const actorId = await requireUserId();
-  const { ownerId } = await locateTrip(actorId, tripId);
+  const { ownerId, detail } = await locateTripStorage(actorId, tripId);
+  viewerFor(detail, ownerId, actorId);
   await changeOwnedTrip(ownerId, tripId, detail => change(detail, viewerFor(detail, ownerId, actorId)));
 }
 
@@ -184,7 +209,7 @@ export async function createTrip(input: unknown) {
     createdAt: new Date().toISOString(), initialMemberCount: names.length,
   };
   function checkReplay(existing: StoredTrip) {
-    if (!isDeepStrictEqual(existing.trip, { ...trip, id: existing.trip.id }) || existing.initialMemberCount !== names.length ||
+    if (!isDeepStrictEqual({ ...existing.trip, archivedAt: undefined }, { ...trip, id: existing.trip.id, archivedAt: undefined }) || existing.initialMemberCount !== names.length ||
         !isDeepStrictEqual(existing.members.slice(0, names.length).map(m => m.name), names)) {
       throw new ApiError("This request was already used for another trip.", 409);
     }
@@ -203,23 +228,96 @@ export async function createTrip(input: unknown) {
 }
 
 export async function addTripMember(tripId: string, input: unknown) {
-  const { requestId, name } = parse(memberInput, input);
+  const { requestId, name, paymentContact } = parse(memberInput, input);
   const id = requestId ?? randomUUID();
   await changeTrip(tripId, (trip, viewer) => {
     if (viewer.role !== "owner") throw new ApiError("Only the trip organizer can add members.", 403);
     const previous = trip.members.find(m => m.id === id);
     if (previous && previous.name === name) return false;
     if (previous) throw new ApiError("This request was already used for another member.", 409);
-    checkNames([...trip.members.map(m => m.name), name]);
+    checkNames([...trip.members.filter(m => !m.departedAt).map(m => m.name), name]);
     trip.members.push({ id, name, isSelf: false });
+    if (paymentContact?.upiId || paymentContact?.phone) {
+      trip.paymentContacts ??= {};
+      trip.paymentContacts[id] = { enteredByMember: false, contact: paymentContact };
+    }
     return true;
   });
   return { id };
 }
 
+export async function updateTripPaymentContact(tripId: string, memberId: string, input: unknown) {
+  const { paymentContact, previousContact } = parse(contactUpdate, input);
+  await changeTrip(tripId, (trip, viewer) => {
+    const member = trip.members.find(m => m.id === memberId);
+    if (!member || member.departedAt) throw new ApiError("Member not found.", 404);
+    const self = member.id === viewer.selfId;
+    const linked = member.isSelf || Boolean(trip.memberAccounts?.[member.id]);
+    if (!self && (viewer.role !== "owner" || linked)) {
+      throw new ApiError("Only this member can change their payment details.", 403);
+    }
+    const current = activeContact(trip, memberId, linked) ?? {};
+    if (isDeepStrictEqual(current, paymentContact)) return false;
+    if (!isDeepStrictEqual(current, previousContact)) {
+      throw new ApiError("These payment details have changed. Reopen the form to review them.", 409);
+    }
+    trip.paymentContacts ??= {};
+    trip.paymentContacts[memberId] = { enteredByMember: self, contact: paymentContact };
+    return true;
+  });
+  return { id: memberId };
+}
+
+export async function departTripMember(tripId: string, memberId: string, successorMemberId?: string) {
+  const actorId = await requireUserId();
+  const { ownerId, detail } = await locateTripStorage(actorId, tripId);
+  // A former member can acknowledge an already committed departure of their
+  // own seat, even if they have since joined a different seat on this trip.
+  function ownDeparture(trip: StoredTrip) {
+    const seat = trip.members.find(m => m.id === memberId && m.departedAt && memberAccount(trip, ownerId, m) === actorId);
+    if (seat && seat.successorMemberId !== successorMemberId) {
+      throw new ApiError("This departure was already recorded with a different organizer choice.", 409);
+    }
+    return !!seat;
+  }
+  if (ownDeparture(detail)) return { id: memberId };
+  viewerFor(detail, ownerId, actorId);
+  await changeOwnedTrip(ownerId, tripId, trip => {
+    const member = trip.members.find(m => m.id === memberId);
+    if (ownDeparture(trip)) return false;
+    const viewer = viewerFor(trip, ownerId, actorId);
+    if (viewer.role !== "owner" && viewer.selfId !== memberId) {
+      throw new ApiError("Only the organizer can remove another member.", 403);
+    }
+    if (!member) throw new ApiError("Member not found.", 404);
+    if (member.departedAt) return false;
+    const balance = tripStats(trip).members.find(m => m.memberId === memberId)!;
+    if (balance.netPaise !== 0) throw new ApiError("Settle this member’s balance before they leave the trip.", 409);
+    if (trip.expenses.some(e => e.paidByMemberId === memberId && e.payment && !e.expenseId)) {
+      throw new ApiError("Finish filing this member’s pending expense before they leave the trip.", 409);
+    }
+    if (member.id === organizerSeat(trip)?.id) {
+      const successor = trip.members.find(m => m.id === successorMemberId);
+      if (!successor || successor.id === member.id || successor.departedAt || trip.suspendedMembers?.[successor.id] ||
+          !memberAccount(trip, ownerId, successor)) {
+        throw new ApiError("Choose another active, joined member as the new organizer.", 409);
+      }
+      trip.organizerMemberId = successor.id;
+      member.successorMemberId = successor.id;
+    } else if (successorMemberId !== undefined) {
+      throw new ApiError("Only a departing organizer can transfer the role.", 409);
+    }
+    // Invitation eligibility uses the committed departure order rather than clock precision.
+    member.departureOrder = trip.members.filter(m => m.departedAt).length + 1;
+    member.departedAt = new Date().toISOString();
+    return true;
+  });
+  return { id: memberId };
+}
+
 function requireMembers(trip: TripDetail, ids: string[]) {
-  const members = new Set(trip.members.map(m => m.id));
-  if (ids.some(id => !members.has(id))) throw new ApiError("Choose members from this trip.");
+  const members = new Set(trip.members.filter(m => !m.departedAt).map(m => m.id));
+  if (ids.some(id => !members.has(id))) throw new ApiError("Choose current members of this trip.");
 }
 
 function ledgerInput(entry: TripExpense, payment: TripPayment) {
@@ -275,8 +373,38 @@ export async function linkTripExpense(tripId: string, entryId: string, input: un
   return { id: entry.id, expenseId: await postPayment(userId, tripId, entry) };
 }
 
+async function addBankReceipt(trip: StoredTrip, viewer: Viewer, settlement: TripSettlement, accountId: string) {
+  if (settlement.toMemberId !== viewer.selfId) throw new ApiError("Only the recipient can choose the receiving account.", 403);
+  const existing = trip.bankReceipts?.find(r => r.settlementId === settlement.id);
+  if (existing) {
+    if (existing.accountId !== accountId || existing.userId !== viewer.userId) {
+      throw new ApiError("This settlement has already been credited to an account.", 409);
+    }
+    return false;
+  }
+  const { data, error } = await createSupabaseAdminClient().from("accounts").select("id")
+    .eq("user_id", viewer.userId).eq("id", accountId).eq("archived", false).maybeSingle();
+  if (error) throw error;
+  if (!data) throw new ApiError("Choose an active account from your own accounts.");
+  await indexTripForReceipts(viewer.userId, viewer.ownerId, trip.trip.id);
+  (trip.bankReceipts ??= []).push({ settlementId: settlement.id, userId: viewer.userId, accountId,
+    amountPaise: settlement.amountPaise, occurredAt: settlement.occurredAt });
+  return true;
+}
+
+export async function creditTripSettlement(tripId: string, entryId: string, input: unknown) {
+  const { receivedAccountId } = parse(z.object({ receivedAccountId: z.string().trim().min(1).max(160) }), input);
+  await changeTrip(tripId, (trip, viewer) => {
+    const settlement = trip.settlements.find(s => s.id === entryId);
+    if (!settlement) throw new ApiError("Settlement not found.", 404);
+    return addBankReceipt(trip, viewer, settlement, receivedAccountId);
+  });
+  return { id: entryId };
+}
+
 export async function recordTripEntry(tripId: string, kind: "expense" | "settlement", input: unknown) {
   let payload: TripExpense | TripSettlement;
+  let receiptAccount: string | undefined;
   if (kind === "expense") {
     const { requestId, ...draft } = parse(expenseInput, input);
     if (draft.payment && !requestId) throw new ApiError("A request ID is required to file a payment.");
@@ -286,7 +414,9 @@ export async function recordTripEntry(tripId: string, kind: "expense" | "settlem
       throw new ApiError(error instanceof Error ? error.message : "Invalid split.");
     }
   } else {
-    const { requestId, ...draft } = parse(settlementInput, input);
+    const { requestId, receivedAccountId, ...draft } = parse(settlementInput, input);
+    if (receivedAccountId && !requestId) throw new ApiError("A request ID is required to credit an account.");
+    receiptAccount = receivedAccountId;
     if (draft.fromMemberId === draft.toMemberId) throw new ApiError("Choose two different members.");
     payload = { ...draft, id: requestId ?? randomUUID() };
   }
@@ -307,6 +437,11 @@ export async function recordTripEntry(tripId: string, kind: "expense" | "settlem
     if (previous) {
       const { expenseId, ...original } = previous as TripExpense;
       if (!isDeepStrictEqual(original, payload)) throw new ApiError("This request was already used for another entry.", 409);
+      if (receiptAccount && "toMemberId" in previous) {
+        if (previous.toMemberId !== viewer.selfId) throw new ApiError("Only the recipient can choose the receiving account.", 403);
+        const receipt = trip.bankReceipts?.find(r => r.settlementId === previous.id && r.userId === viewer.userId);
+        if (receipt?.accountId !== receiptAccount) throw new ApiError("This request was already used with a different receiving account.", 409);
+      }
       if ("splits" in previous && previous.payment) linkedEntry = previous;
       return false;
     }
@@ -326,6 +461,7 @@ export async function recordTripEntry(tripId: string, kind: "expense" | "settlem
       const debt = -balances.find(m => m.memberId === fromMemberId)!.netPaise;
       const credit = balances.find(m => m.memberId === toMemberId)!.netPaise;
       if (amountPaise > Math.min(debt, credit)) throw new ApiError("Payment exceeds the outstanding balance between these members.");
+      if (receiptAccount) await addBankReceipt(trip, viewer, payload, receiptAccount);
       trip.settlements.push(payload);
     }
     return true;

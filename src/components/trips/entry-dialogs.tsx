@@ -6,16 +6,18 @@ import { Button, Field, Input, Segmented, Select, Sheet } from "@/components/ui/
 import { formatMoney } from "@/lib/money";
 import { newRequestId } from "@/lib/utils";
 import { todayISO } from "@/lib/rewards/periods";
+import { useReference } from "@/lib/client-api";
 import { useTripPaymentFields } from "./payment-fields";
+import { tripPaymentContactSchema } from "@/lib/trip-payment-contact";
 import {
   allocateTripSplits, type TripExpense, type TripExpenseDraft, type TripMember, type TripPayment,
-  type TripSettlementDraft, type TripSplit, type TripSplitMode,
+  type TripPaymentContact, type TripSettlementDraft, type TripSplit, type TripSplitMode,
 } from "@/lib/trips";
 
 type Submission<T> = T & { requestId: string };
 export type TripExpenseInput = Submission<TripExpenseDraft>;
 export type TripSettlementInput = Submission<TripSettlementDraft>;
-export type TripMemberInput = Submission<{ name: string }>;
+export type TripMemberInput = Submission<{ name: string; paymentContact?: TripPaymentContact }>;
 
 interface EntryProps<T> {
   members: TripMember[];
@@ -88,7 +90,6 @@ const modes: { value: TripSplitMode; label: string }[] = [
   { value: "equal", label: "Equal" }, { value: "exact", label: "Amounts" },
   { value: "percent", label: "Percent" }, { value: "shares", label: "Shares" },
 ];
-const categories = ["Food & drink", "Stay", "Transport", "Activities", "Shopping", "Other"];
 const maxAmountPaise = 2_147_483_647;
 
 function hundredths(raw: string) {
@@ -112,11 +113,11 @@ function memberLabel(member: TripMember) {
 export function TripExpenseDialog({ members, onSave, onClose }: EntryProps<TripExpenseDraft>) {
   const [title, setTitle] = React.useState("");
   const [amount, setAmount] = React.useState("");
-  const [category, setCategory] = React.useState(categories[0]);
   const [occurredAt, setDate] = React.useState(todayISO);
-  const [payer, setPayer] = React.useState((members.find(member => member.isSelf) ?? members[0])?.id ?? "");
-  const selfPaid = members.some(member => member.isSelf && member.id === payer);
-  const ledger = useTripPaymentFields(selfPaid, category);
+  const [payerId, setPayer] = React.useState((members.find(member => member.isSelf) ?? members[0])?.id ?? "");
+  const payer = members.find(member => member.id === payerId);
+  const selfPaid = !!payer?.isSelf;
+  const ledger = useTripPaymentFields(selfPaid, "Food & drink");
   const [mode, setMode] = React.useState<TripSplitMode>("equal");
   const [participants, setParticipants] = React.useState(() => members.map(member => member.id));
   const [entries, setEntries] = React.useState<Record<string, string>>({});
@@ -153,8 +154,8 @@ export function TripExpenseDialog({ members, onSave, onClose }: EntryProps<TripE
       splitError = cause instanceof Error ? cause.message : "Check the selected shares.";
     }
   }
-  const draft: TripExpenseDraft | null = title.trim() && payer && occurredAt && !amountError && !splitError && (!selfPaid || ledger.payment)
-    ? { title: title.trim(), category: selfPaid ? ledger.categoryName : category, occurredAt, paidByMemberId: payer,
+  const draft: TripExpenseDraft | null = title.trim() && payer && occurredAt && ledger.categoryName && !amountError && !splitError && (!selfPaid || ledger.payment)
+    ? { title: title.trim(), category: ledger.categoryName, occurredAt, paidByMemberId: payer.id,
       amountPaise, splitMode: mode, splits, ...(selfPaid && ledger.payment ? { payment: ledger.payment } : {}) }
     : null;
 
@@ -174,15 +175,12 @@ export function TripExpenseDialog({ members, onSave, onClose }: EntryProps<TripE
           <Input id="trip-expense-date" type="date" required value={occurredAt} onChange={e => setDate(e.target.value)} />
         </Field>
         <Field label="Paid by" htmlFor="trip-expense-payer">
-          <Select id="trip-expense-payer" value={payer} onChange={e => setPayer(e.target.value)} required>
+          <Select id="trip-expense-payer" value={payer?.id ?? ""} onChange={e => setPayer(e.target.value)} required>
+            {!payer && <option value="">Choose who paid</option>}
             {members.map(member => <option key={member.id} value={member.id}>{memberLabel(member)}</option>)}
           </Select>
         </Field>
-        {selfPaid ? ledger.categoryField : <Field label="Category" htmlFor="trip-expense-category">
-          <Select id="trip-expense-category" value={category} onChange={e => setCategory(e.target.value)}>
-            {categories.map(name => <option key={name}>{name}</option>)}
-          </Select>
-        </Field>}
+        {ledger.categoryField}
       </div>
       {selfPaid && ledger.paymentFields}
       <fieldset className="min-w-0 border-t border-rule">
@@ -247,6 +245,35 @@ interface SettlementProps extends EntryProps<TripSettlementDraft> {
   initialAmountPaise?: number;
 }
 
+function ReceivingAccount({ value, onChange, optional = false }: {
+  value: string; onChange: (accountId: string) => void; optional?: boolean;
+}) {
+  const id = React.useId();
+  const reference = useReference();
+  const accounts = reference.data?.accounts.filter(a => !a.archived) ?? [];
+  return <Field label="Received in account" htmlFor={id}
+    hint={reference.isError ? undefined : "The selected account is credited on the payment date. Only you can see it."}>
+    <Select id={id} value={value} onChange={e => onChange(e.target.value)} required={!optional}>
+      <option value="">{optional ? "Trip balance only" : "Select your account"}</option>
+      {accounts.map(a => <option key={a.id} value={a.id}>{a.name}{a.last4 ? ` ·· ${a.last4}` : ""}</option>)}
+    </Select>
+    {reference.isError ? <p className="hint mt-1" role="alert">Unable to load accounts. <button type="button"
+      className="underline" onClick={() => void reference.refetch()}>Try again</button></p>
+      : reference.isLoading ? <p className="hint mt-1" role="status">Loading accounts…</p>
+      : !accounts.length && <p className="hint mt-1">Add an account in Accounts to track this receipt.</p>}
+  </Field>;
+}
+
+export function SettlementReceiptDialog({ amountPaise, onClose, onSave }: {
+  amountPaise: number; onClose: () => void; onSave: (accountId: string) => Promise<unknown>;
+}) {
+  const [accountId, setAccountId] = React.useState("");
+  return <EntrySheet title="Credit a received settlement" description={`Choose where you received ${formatMoney(amountPaise)}.`}
+    submitLabel="Credit account" onClose={onClose} draft={accountId ? { accountId } : null} onSave={v => onSave(v.accountId)}>
+    <ReceivingAccount value={accountId} onChange={setAccountId} />
+  </EntrySheet>;
+}
+
 export function TripSettlementDialog({
   members, netByMemberId, participantId, initialFromMemberId, initialToMemberId, initialAmountPaise, onSave, onClose,
 }: SettlementProps) {
@@ -259,6 +286,7 @@ export function TripSettlementDialog({
   const [amount, setAmount] = React.useState(initialAmountPaise ? (Math.min(initialAmountPaise, maxAmountPaise) / 100).toFixed(2) : "");
   const [occurredAt, setDate] = React.useState(todayISO);
   const [note, setNote] = React.useState("");
+  const [receivedAccountId, setReceivedAccountId] = React.useState("");
   const from = senders.find(member => member.id === fromMemberId);
   const to = receivers.find(member => member.id === toMemberId);
   const outstanding = from && to ? Math.min(-netByMemberId[from.id], netByMemberId[to.id]) : 0;
@@ -266,7 +294,8 @@ export function TripSettlementDialog({
   const amountPaise = hundredths(amount);
   const amountError = amountIssue(amount) || (amountPaise > limit ? `Enter up to ${formatMoney(limit)} for this payment.` : "");
   const draft: TripSettlementDraft | null = from && to && occurredAt && !amountError
-    ? { fromMemberId, toMemberId, amountPaise, occurredAt, note: note.trim() } : null;
+    ? { fromMemberId, toMemberId, amountPaise, occurredAt, note: note.trim(),
+        ...(to.isSelf && receivedAccountId ? { receivedAccountId } : {}) } : null;
 
   return (
     <EntrySheet title="Record a settlement" description="Log a payment that a trip member has already made."
@@ -287,6 +316,7 @@ export function TripSettlementDialog({
               </Select>
             </Field>
           </div>
+          {to?.isSelf && <ReceivingAccount value={receivedAccountId} onChange={setReceivedAccountId} optional />}
           {outstanding > 0 && (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-gain-soft p-3">
               <div className="flex items-center gap-2 text-sm text-gain">
@@ -317,17 +347,55 @@ export function TripSettlementDialog({
   );
 }
 
-export function TripMemberDialog({ members, onSave, onClose }: EntryProps<{ name: string }>) {
+function usePaymentContactForm(initial?: TripPaymentContact) {
+  const id = React.useId();
+  const [upiId, setUpiId] = React.useState(initial?.upiId ?? "");
+  const [phone, setPhone] = React.useState(initial?.phone ?? "");
+  const result = tripPaymentContactSchema.safeParse({ upiId, phone });
+  const upiError = result.error?.issues.find(issue => issue.path[0] === "upiId")?.message;
+  const phoneError = result.error?.issues.find(issue => issue.path[0] === "phone")?.message;
+  const fields = <div className="space-y-3">
+    <Field label="UPI ID (optional)" htmlFor={id + "-upi"} error={upiError}>
+      <Input id={id + "-upi"} type="text" autoCapitalize="none" autoCorrect="off" spellCheck={false}
+        autoComplete="off" maxLength={255} placeholder="name@bank" aria-invalid={!!upiError}
+        value={upiId} onChange={event => setUpiId(event.target.value)} />
+    </Field>
+    <Field label="UPI-linked mobile number (optional)" htmlFor={id + "-phone"} error={phoneError}>
+      <Input id={id + "-phone"} type="tel" autoComplete="off" maxLength={32} aria-invalid={!!phoneError}
+        placeholder="10-digit mobile number" value={phone} onChange={event => setPhone(event.target.value)} />
+    </Field>
+    <p className="hint">Trip members can see these details when settling up.</p>
+  </div>;
+  return { fields, contact: result.data };
+}
+
+export function TripMemberDialog({ members, onSave, onClose }: EntryProps<{ name: string; paymentContact?: TripPaymentContact }>) {
   const [name, setName] = React.useState("");
+  const { contact, fields } = usePaymentContactForm();
   const trimmed = name.trim();
   const duplicate = members.some(member => member.name.toLowerCase() === trimmed.toLowerCase());
   return (
     <EntrySheet title="Add a trip member" description="Include this person in future expense splits and settlements."
-      submitLabel="Add member" draft={trimmed && !duplicate ? { name: trimmed } : null} onSave={onSave} onClose={onClose}>
+      submitLabel="Add member" draft={trimmed && !duplicate && contact ? { name: trimmed, paymentContact: contact } : null} onSave={onSave} onClose={onClose}>
       <Field label="Member name" htmlFor="trip-member-name" error={duplicate ? "This name is already on the trip." : undefined}>
         <Input id="trip-member-name" value={name} maxLength={80} required autoFocus
           onChange={e => setName(e.target.value)} placeholder="Name or nickname" />
       </Field>
+      {fields}
     </EntrySheet>
   );
+}
+
+export function TripPaymentContactDialog({ member, onClose, onSave }: {
+  member: TripMember;
+  onClose: () => void;
+  onSave: (input: { paymentContact: TripPaymentContact; previousContact: TripPaymentContact }) => Promise<unknown>;
+}) {
+  const [previousContact] = React.useState(member.paymentContact ?? {});
+  const { contact, fields } = usePaymentContactForm(previousContact);
+  const changed = contact && (contact.upiId !== previousContact.upiId || contact.phone !== previousContact.phone);
+  return <EntrySheet title="Payment details" description={member.isSelf ? "Where trip members can pay you." : `Where trip members can pay ${member.name}.`}
+    submitLabel="Save details" onClose={onClose} onSave={onSave} draft={changed ? { paymentContact: contact, previousContact } : null}>
+    {fields}
+  </EntrySheet>;
 }

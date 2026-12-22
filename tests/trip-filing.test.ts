@@ -113,3 +113,44 @@ test("companion-paid entries cannot be charged to the owner at creation or later
   assert.equal((await getTrip(tripId)).expenses.length, 1);
   assert.equal(writeCalls, 0);
 });
+
+test("trip filing preserves the funding source, payment app and channel of each purchase", async () => {
+  const sources = [
+    { accountId: "bank", channel: "upi", paymentAppSlug: null },
+    { accountId: "bank", channel: "upi", paymentAppSlug: "phonepe" },
+    { instrumentId: "rupay-credit", channel: "upi", paymentAppSlug: "gpay" },
+    { instrumentId: "credit", channel: "online", paymentAppSlug: "card-online" },
+    { instrumentId: "credit", channel: "offline", paymentAppSlug: "card-pos" },
+    { accountId: "bank", channel: "online", paymentAppSlug: "netbanking" },
+    { accountId: "bank", channel: "online", paymentAppSlug: "autopay" },
+    { accountId: "cash", channel: "offline", paymentAppSlug: "cash" },
+    { accountId: "wallet", channel: "online", paymentAppSlug: "amazon-pay" },
+  ] as const;
+  for (const source of sources) {
+    const payment = { ...source, categorySlug: "hotels" };
+    const draft = { ...expense, category: "Stay", requestId: randomUUID(), payment };
+    const filed = await recordTripEntry(tripId, "expense", draft);
+    assert.ok("expenseId" in filed && filed.expenseId);
+    const charge = charges.get(filed.expenseId)!;
+    assert.equal(charge.amountPaise, expense.amountPaise);
+    assert.equal(charge.accountId, "accountId" in source ? source.accountId : undefined);
+    assert.equal(charge.instrumentId, "instrumentId" in source ? source.instrumentId : undefined);
+    assert.equal(charge.categorySlug, payment.categorySlug);
+    assert.equal(charge.channel, source.channel);
+    assert.equal(charge.paymentAppSlug, source.paymentAppSlug);
+    assert.deepEqual(await recordTripEntry(tripId, "expense", draft), filed);
+  }
+  assert.equal(charges.size, sources.length);
+  assert.equal(writeCalls, sources.length);
+});
+
+test("an app cannot replace a funding source or charge two sources", async () => {
+  const payment = { channel: "upi", paymentAppSlug: "phonepe", categorySlug: "dining" };
+  for (const sources of [{}, { accountId: "bank", instrumentId: "card" }]) {
+    await assert.rejects(recordTripEntry(tripId, "expense", {
+      ...expense, requestId: randomUUID(), payment: { ...payment, ...sources },
+    }), /one account or card/i);
+  }
+  assert.deepEqual((await getTrip(tripId)).expenses, []);
+  assert.equal(writeCalls, 0);
+});
