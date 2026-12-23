@@ -92,7 +92,7 @@ export function ShareTrip({ detail, onClose }: { detail: TripDetail; onClose: ()
 
   return <Sheet open title="Share trip" description={detail.trip.name} width="460px" onOpenChange={open => { if (!open && !busy) onClose(); }}>
     <form onSubmit={issue} className="space-y-4">
-      <div className="flex items-start gap-3 rounded-xl bg-teal-50 p-3.5 text-sm text-teal-900">
+      <div className="flex items-start gap-3 rounded-xl bg-brand-soft p-3.5 text-sm text-brand">
         <Users className="mt-0.5 size-4 shrink-0" /><p>Invite a companion to see trip activity, add expenses and settle their balance from their LedgerKit account.</p>
       </div>
       <Field label="Companion" htmlFor="invite-seat"><Select id="invite-seat" value={seat} disabled={busy} onChange={e => {
@@ -111,7 +111,7 @@ export function ShareTrip({ detail, onClose }: { detail: TripDetail; onClose: ()
       </>}
     </form>
     {invitation && <section className="mt-4 space-y-3 rounded-xl border border-rule p-4">
-      <p className="flex items-center gap-1.5 text-sm font-semibold text-teal-800"><Check className="size-4" />Link ready for {selected?.name}</p>
+      <p className="flex items-center gap-1.5 text-sm font-semibold text-brand"><Check className="size-4" />Link ready for {selected?.name}</p>
       <Field label="Invitation link" htmlFor="trip-invite-link"><Input id="trip-invite-link" readOnly ref={input} value={invitation.url.href} onFocus={e => e.target.select()} /></Field>
       <div className="flex flex-wrap gap-2">
         <Button type="button" variant="primary" onClick={copy}><Copy className="size-4" />Copy link</Button>
@@ -121,7 +121,7 @@ export function ShareTrip({ detail, onClose }: { detail: TripDetail; onClose: ()
       {["localhost", "127.0.0.1", "[::1]"].includes(invitation.url.hostname) && <p className="text-sm text-warn">This link opens on this computer. To invite someone on another device, use your deployed LedgerKit address.</p>}
     </section>}
     {alreadyIssued && <Button type="button" variant="ghost" className="mt-2 text-alert" disabled={busy} onClick={revoke}>Revoke invitation</Button>}
-    {notice && <p role="status" className="mt-3 text-sm text-teal-800">{notice}</p>}
+    {notice && <p role="status" className="mt-3 text-sm text-brand">{notice}</p>}
     {error && <p role="alert" className="mt-3 text-sm text-alert">{error}</p>}
     <div className="mt-6 border-t border-rule pt-4"><h3 className="text-sm font-semibold">Trip members</h3>
       <ul className="mt-1 divide-y divide-rule">{activeMembers.map(m => <li key={m.id} className="py-2 text-sm">

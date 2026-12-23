@@ -18,12 +18,14 @@ import {
 import {
   Bar,
   BarChart,
+  CartesianGrid,
   Cell,
   Pie,
   PieChart,
   ResponsiveContainer,
   Tooltip as RTooltip,
   XAxis,
+  YAxis,
 } from "recharts";
 import { motion, useReducedMotion } from "motion/react";
 import { useSummary } from "@/lib/client-api";
@@ -112,57 +114,21 @@ export default function DashboardPage() {
   return (
     <div className="space-y-5">
       {/* ------------------------------------------------------- month bar */}
-      <header className="flex flex-wrap items-end justify-between gap-3">
+      <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-1">
-            <Button
-              size="icon"
-              variant="ghost"
-              aria-label="Previous month"
-              onClick={() => setCursor((c) => addMonths(c.year, c.month, -1))}
-            >
-              <ChevronLeft className="size-4" />
-            </Button>
-            <h1 className="text-[1.125rem] font-semibold tracking-[-0.025em] sm:text-[1.375rem]">
-              {monthName(cursor.month, true)} {cursor.year}
-            </h1>
-            <Button
-              size="icon"
-              variant="ghost"
-              aria-label="Next month"
-              disabled={isCurrentMonth}
-              onClick={() => setCursor((c) => addMonths(c.year, c.month, 1))}
-            >
-              <ChevronRight className="size-4" />
-            </Button>
-          </div>
-          <p className="hint mt-0.5 pl-2">
-            {summary
-              ? `${summary.txnCount} ${summary.txnCount === 1 ? "expense" : "expenses"} logged`
-              : "Loading your month"}
-          </p>
+          <h1 className="text-[clamp(1.65rem,3vw,2.4rem)] font-semibold leading-tight tracking-[-0.045em]">Overview</h1>
+          {summary && <p className="hint mt-1">{summary.txnCount.toLocaleString("en-IN")} {summary.txnCount === 1 ? "expense" : "expenses"} logged in {monthName(cursor.month, true)}</p>}
         </div>
-
-        <div className="flex items-center gap-2">
-          {!isCurrentMonth && (
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() =>
-                setCursor({ year: now.getFullYear(), month: now.getMonth() + 1 })
-              }
-            >
-              Back to this month
-            </Button>
-          )}
-          <Button className="hidden lg:inline-flex" size="sm" variant="secondary" onClick={sheet.openNew}>
-            <Receipt className="size-3.5" />
-            Add expense
-          </Button>
+        <div className="flex max-w-full flex-wrap items-center gap-2">
+          <div className="inline-flex items-center rounded-full border border-rule bg-surface px-1 py-0.5" role="group" aria-label="Statement month">
+            <Button size="icon" variant="ghost" className="rounded-full" aria-label="Previous month" onClick={() => setCursor(c => addMonths(c.year, c.month, -1))}><ChevronLeft className="size-4" /></Button>
+            <span className="min-w-[8.5em] px-1 text-center text-[0.875rem] font-semibold tabular-nums" aria-live="polite">{monthName(cursor.month, true)} {cursor.year}</span>
+            <Button size="icon" variant="ghost" className="rounded-full" aria-label="Next month" disabled={isCurrentMonth} onClick={() => setCursor(c => addMonths(c.year, c.month, 1))}><ChevronRight className="size-4" /></Button>
+          </div>
+          {!isCurrentMonth && <Button size="sm" variant="ghost" onClick={() => setCursor({ year: now.getFullYear(), month: now.getMonth() + 1 })}>This month</Button>}
+          <Button className="hidden lg:inline-flex" size="sm" variant="primary" onClick={sheet.openNew}><Receipt className="size-4" />Add expense</Button>
         </div>
       </header>
-
-      <SharedTrips />
 
       {error && (
         <Panel>
@@ -208,25 +174,63 @@ export default function DashboardPage() {
       {summary && summary.txnCount > 0 && totals && (
         <>
           {/* ------------------------------------------------ headline row */}
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 xl:grid-cols-4">
-            <Figure
-              label="Net spend"
-              value={formatMoneyWhole(totals.netSpendPaise)}
-              sub={
-                delta != null
-                  ? `${delta >= 0 ? "up" : "down"} ${Math.abs(delta).toFixed(0)}% on last month`
-                  : "no comparison yet"
-              }
-              tone={delta != null && delta > 0 ? "warn" : "neutral"}
-              icon={
-                delta != null && delta >= 0 ? (
-                  <ArrowUpRight className="size-4" />
-                ) : (
-                  <ArrowDownRight className="size-4" />
-                )
-              }
-              tooltip="What you spent after instant discounts, refunds and money already reimbursed."
-            />
+          <section aria-labelledby="overview-spend" className="overflow-hidden rounded-[var(--radius-panel)] border border-rule bg-surface">
+            <div className="grid min-w-0 gap-4 bg-gradient-to-br from-brand-soft/80 via-surface to-surface p-4 sm:p-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-6">
+              <div className="min-w-0">
+                <h2 id="overview-spend" className="text-sm font-semibold text-ink-2">Net spend</h2>
+                <p className="figure mt-2 break-words text-[clamp(2rem,5.7vw,3.6rem)] leading-tight">{formatMoneyWhole(totals.netSpendPaise)}</p>
+                {delta != null && <p className={cn("mt-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold", delta > 0 ? "bg-warn-soft text-warn" : "bg-gain-soft text-gain")}>
+                  {delta > 0 ? <ArrowUpRight className="size-3.5" /> : delta < 0 ? <ArrowDownRight className="size-3.5" /> : null}
+                  {delta === 0 ? "Same as last month" : `${Math.abs(delta).toFixed(0)}% ${delta > 0 ? "more" : "less"} than last month`}
+                </p>}
+              </div>
+              <figure className="min-w-0">
+                <figcaption className="mb-2 text-xs font-semibold text-ink-2">Daily net spend</figcaption>
+                <div className="h-[128px] w-full sm:h-[156px]">
+                <ResponsiveContainer>
+                  <BarChart
+                    data={summary.byDay}
+                    accessibilityLayer
+                    aria-label={`Daily net spend in ${monthName(cursor.month, true)} ${cursor.year}`}
+                    margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
+                  >
+                    <CartesianGrid vertical={false} stroke="var(--color-rule)" strokeDasharray="3 5" />
+                    <YAxis width={50} tickCount={3} tickFormatter={formatMoneyShort} tickLine={false} axisLine={false} tick={{ fill: "var(--color-ink-2)", fontSize: 11 }} />
+                    <XAxis
+                      dataKey="date"
+                      tickFormatter={(d: string) => d.slice(8, 10)}
+                      tickLine={false}
+                      axisLine={false}
+                      interval="preserveStartEnd" minTickGap={20}
+                      tick={{ fill: "var(--color-ink-2)", fontSize: 11 }}
+                    />
+                    <RTooltip
+                      cursor={{ fill: "var(--color-brand-soft)" }}
+                      content={({ payload }) => {
+                        const p = payload?.[0]?.payload as
+                          | { date: string; netPaise: number; rewardPaise: number }
+                          | undefined;
+                        if (!p) return null;
+                        return (
+                          <div className="rounded-xl border border-rule-strong bg-surface px-3 py-2 text-xs font-medium text-ink shadow-lg">
+                            <div>{formatDateShort(p.date)}</div>
+                            <div className="tnum">{formatMoney(p.netPaise)}</div>
+                          </div>
+                        );
+                      }}
+                    />
+                    <Bar
+                      dataKey="netPaise"
+                      radius={[4, 4, 0, 0]}
+                      fill="var(--color-brand)" maxBarSize={18}
+                      isAnimationActive={!reduce}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+                </div>
+              </figure>
+            </div>
+            <div className="grid min-w-0 divide-y divide-rule border-t border-rule sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             <Figure
               label={
                 statementTrackedSpendCount > 0
@@ -294,20 +298,22 @@ export default function DashboardPage() {
               icon={<Hourglass className="size-4" />}
               tooltip="Reimbursements still pending plus refunds you have raised but not received."
             />
-          </div>
+            </div>
+          </section>
 
+          <SharedTrips />
           {/* ------------------------------------------------- wallet rail */}
           <section>
             <div className="mb-2.5 flex items-baseline justify-between gap-3">
               <h2 className="panel-title">Your wallet</h2>
               <Link
                 href="/cards"
-                className="text-[0.8125rem] font-medium text-ink-2 hover:text-ink"
+                className="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-brand hover:underline"
               >
-                Manage cards and rules
+                View cards
               </Link>
             </div>
-            <div className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+            <div className="flex snap-x snap-proximity items-stretch gap-3 overflow-x-auto px-1 pb-2 pt-1">
               {summary.cards.map((card, i) => (
                 <CardTile key={card.instrument.id} summary={card} index={i} />
               ))}
@@ -317,7 +323,7 @@ export default function DashboardPage() {
           {/* -------------------------------------------------- the charts */}
           <div className="grid gap-4 lg:grid-cols-[1.15fr_1fr]">
             <Panel
-              title="Where it went"
+              title="Spending by category"
               subtitle="Net spend by category group"
               bodyClassName="p-4"
             >
@@ -335,7 +341,7 @@ export default function DashboardPage() {
                           innerRadius={52}
                           outerRadius={82}
                           paddingAngle={1.5}
-                          stroke="none"
+                          stroke="var(--color-surface)" strokeWidth={1.5}
                           isAnimationActive={!reduce}
                         >
                           {summary.byCategory.map((slice) => (
@@ -349,7 +355,7 @@ export default function DashboardPage() {
                               | undefined;
                             if (!p) return null;
                             return (
-                              <div className="rounded-lg bg-ink px-2.5 py-1.5 text-xs text-white">
+                              <div className="rounded-xl border border-rule-strong bg-surface px-3 py-2 text-xs font-medium text-ink shadow-lg">
                                 {p.name} · {formatMoney(p.netPaise)}
                               </div>
                             );
@@ -358,17 +364,17 @@ export default function DashboardPage() {
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
-                  <ul className="min-w-0 flex-1 space-y-1.5">
-                    {summary.byCategory.slice(0, 6).map((slice) => (
+                  <ul aria-label="Category totals" className="max-h-52 w-full min-w-0 space-y-1.5 overflow-y-auto pr-1 sm:flex-1">
+                    {summary.byCategory.map((slice) => (
                       <li key={slice.slug} className="flex items-center gap-2.5">
                         <span
                           className="flex size-6 shrink-0 items-center justify-center rounded-[7px]"
-                          style={{ background: `${slice.colorHex}1a` }}
+                          style={{ background: `color-mix(in srgb, ${slice.colorHex} 15%, var(--color-surface))` }}
                         >
                           <CategoryIcon
                             name={slice.icon}
                             className="size-3.5"
-                            color={slice.colorHex}
+                            color={`color-mix(in srgb, ${slice.colorHex} 56%, var(--color-ink))`}
                           />
                         </span>
                         <span className="min-w-0 flex-1 truncate text-[0.8438rem]">
@@ -384,55 +390,7 @@ export default function DashboardPage() {
               )}
             </Panel>
 
-            <Panel
-              title="Day by day"
-              subtitle="Net spend across the month"
-              bodyClassName="p-4"
-            >
-              <div className="h-[176px] w-full">
-                <ResponsiveContainer>
-                  <BarChart
-                    data={summary.byDay}
-                    margin={{ top: 4, right: 0, bottom: 0, left: 0 }}
-                  >
-                    <XAxis
-                      dataKey="date"
-                      tickFormatter={(d: string) => d.slice(8, 10)}
-                      tickLine={false}
-                      axisLine={false}
-                      interval={Math.max(1, Math.floor(summary.byDay.length / 8))}
-                      tick={{ fill: "#8B90A0", fontSize: 11 }}
-                    />
-                    <RTooltip
-                      cursor={{ fill: "#ECEEF2" }}
-                      content={({ payload }) => {
-                        const p = payload?.[0]?.payload as
-                          | { date: string; netPaise: number; rewardPaise: number }
-                          | undefined;
-                        if (!p) return null;
-                        return (
-                          <div className="rounded-lg bg-ink px-2.5 py-1.5 text-xs text-white">
-                            <div>{formatDateShort(p.date)}</div>
-                            <div className="tnum">{formatMoney(p.netPaise)}</div>
-                          </div>
-                        );
-                      }}
-                    />
-                    <Bar
-                      dataKey="netPaise"
-                      radius={[3, 3, 0, 0]}
-                      fill="#16181D"
-                      isAnimationActive={!reduce}
-                    />
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-            </Panel>
-          </div>
-
-          {/* ----------------------------------------- apps and merchants */}
-          <div className="grid gap-4 lg:grid-cols-2">
-            <Panel title="Paid through" subtitle="Which app or rail carried the money">
+            <Panel title="Paid through" subtitle="Payment apps and methods">
               <ul className="space-y-2">
                 {summary.byApp.slice(0, 6).map((app) => {
                   const share =
@@ -462,6 +420,9 @@ export default function DashboardPage() {
               </ul>
             </Panel>
 
+          </div>
+
+          <div>
             <Panel title="Biggest merchants" subtitle="Net of refunds and discounts">
               <ul className="divide-y divide-rule">
                 {summary.topMerchants.map((m) => (
@@ -520,6 +481,7 @@ export default function DashboardPage() {
         </>
       )}
 
+      {(!summary || !totals || summary.txnCount === 0) && <SharedTrips />}
       <ExpenseSheet
         open={sheet.open}
         onOpenChange={sheet.setOpen}
@@ -546,12 +508,12 @@ function Figure({
 }) {
   return (
     <Tooltip content={tooltip}>
-      <div className="panel cursor-default p-4">
+      <div tabIndex={tooltip ? 0 : undefined} className="grid min-w-0 cursor-default grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3 sm:block sm:p-5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[0.8125rem] font-medium text-ink-2">{label}</span>
           <span
             className={cn(
-              "flex size-6 items-center justify-center rounded-[7px]",
+              "hidden size-7 shrink-0 items-center justify-center rounded-full sm:flex",
               tone === "gain" && "bg-gain-soft text-gain",
               tone === "warn" && "bg-warn-soft text-warn",
               tone === "neutral" && "bg-sunken text-ink-3",
@@ -560,8 +522,8 @@ function Figure({
             {icon}
           </span>
         </div>
-        <p className="figure mt-2 text-[1.375rem] leading-none sm:text-[1.625rem]">{value}</p>
-        {sub && <p className="mt-1.5 text-[0.75rem] text-ink-3">{sub}</p>}
+        <p className="figure mt-1 break-words text-[1.2rem] leading-tight sm:mt-3 sm:text-[1.5rem]">{value}</p>
+        {sub && <p className="col-span-2 mt-1 text-[0.75rem] text-ink-2 sm:mt-1.5">{sub}</p>}
       </div>
     </Tooltip>
   );

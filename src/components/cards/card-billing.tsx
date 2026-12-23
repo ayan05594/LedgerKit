@@ -1,5 +1,6 @@
 "use client";
 
+import { issuerCardArt } from "@/components/cards/issuer-card-art";
 import * as React from "react";
 import {
   CalendarClock,
@@ -98,7 +99,7 @@ export function CardBillingDashboard({
     <>
       <Panel
         title={instrumentId ? "Billing cycle" : "Bills & cash flow"}
-        subtitle="Purchases stay expenses; repayments reduce card liability and bank cash without being counted twice."
+        subtitle="Track statement balances, upcoming bills and repayments."
         action={
           instrumentId && rows[0] ? (
             <Button size="sm" variant="secondary" onClick={() => setConfiguring(rows[0])}>
@@ -110,7 +111,7 @@ export function CardBillingDashboard({
         bodyClassName="p-0"
       >
         {!instrumentId && (
-          <div className="grid border-b border-rule sm:grid-cols-3">
+          <div className="grid min-w-0 gap-px border-b border-rule bg-rule sm:grid-cols-3">
             <Metric label="Tracked outstanding" value={formatMoney(totalOutstanding)} />
             <Metric label="Billed and due" value={formatMoney(totalDue)} tone={totalDue > 0 ? "warn" : "gain"} />
             <Metric label="Unbilled" value={formatMoney(totalUnbilled)} />
@@ -126,7 +127,7 @@ export function CardBillingDashboard({
           </div>
         )}
 
-        <div className={cn("divide-y divide-rule", compact && "max-h-[520px] overflow-y-auto")}>
+        <div className={cn("divide-y divide-rule", compact && "sm:max-h-[520px] sm:overflow-y-auto")}>
           {rows.map((row) => (
             <BillingCard
               key={row.instrument.id}
@@ -171,9 +172,9 @@ export function CardBillingDashboard({
 
 function Metric({ label, value, tone }: { label: string; value: string; tone?: "gain" | "warn" }) {
   return (
-    <div className="border-rule px-4 py-4 sm:not-last:border-r">
-      <p className="text-[0.6875rem] font-medium uppercase tracking-[0.07em] text-ink-3">{label}</p>
-      <p className={cn("figure mt-1 text-[1.375rem]", tone === "gain" && "text-gain", tone === "warn" && "text-warn")}>
+    <div className="flex min-w-0 items-center justify-between gap-2 bg-surface px-4 py-3 sm:block sm:p-5">
+      <p className="text-xs font-medium text-ink-2">{label}</p>
+      <p className={cn("figure break-words text-lg sm:mt-1 sm:text-2xl", tone === "gain" && "text-gain", tone === "warn" && "text-warn")}>
         {value}
       </p>
     </div>
@@ -203,7 +204,7 @@ function BillingCard({
         <div className="flex min-w-0 items-center gap-3">
           <span
             className="flex h-10 w-16 shrink-0 items-end rounded-[8px] p-1.5 text-white shadow-sm"
-            style={{ background: `linear-gradient(135deg, ${instrument.colorFrom}, ${instrument.colorTo})` }}
+            style={issuerCardArt(instrument.colorFrom, instrument.colorTo)}
           >
             <CreditCard className="size-3.5 text-white/80" />
           </span>
@@ -232,7 +233,7 @@ function BillingCard({
       </div>
 
       {summary.configured ? (
-        <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid grid-cols-2 gap-2 lg:grid-cols-4">
           <CycleFigure label="Tracked outstanding" value={formatMoney(summary.currentOutstandingPaise)} />
           <CycleFigure
             label={summary.status === "overdue" ? "Overdue" : "Amount due"}

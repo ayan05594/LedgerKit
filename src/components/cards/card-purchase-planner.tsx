@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { Calculator, CreditCard, ExternalLink } from "lucide-react";
 import { Combobox } from "@/components/ui/combobox";
 import { Field, Input, Panel, Select } from "@/components/ui/primitives";
 import { RblXtraEstimator } from "./rbl-xtra-estimator";
@@ -17,8 +17,10 @@ export function CardPurchasePlanner({ initialCard }: { initialCard?: string }) {
   const [name, setName] = useState<string | null>(() => cards.some(c => c.name === initialCard) ? initialCard! : null);
   const card = cards.find(c => c.name === name);
   return <div className="space-y-4">
-    <Panel><Field label="Credit card" htmlFor="rewards-card"><Combobox value={name} options={options} onChange={setName}
-      id="rewards-card" ariaLabel="Credit card" placeholder="Search by card or bank" /></Field></Panel>
+    <div className="panel grid gap-3 bg-gradient-to-br from-brand-soft/80 to-surface p-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-center sm:gap-4 sm:p-5">
+      <span aria-hidden="true" className="hidden size-12 items-center justify-center rounded-2xl border border-brand/20 bg-surface text-brand sm:flex"><CreditCard className="size-6" /></span>
+      <Field label="Credit card" htmlFor="rewards-card"><Combobox value={name} options={options} onChange={setName}
+      id="rewards-card" ariaLabel="Credit card" placeholder="Search by card or bank" /></Field></div>
     {card && (card.name === "IndianOil XTRA RBL Bank Credit Card"
       ? <RblXtraEstimator />
       : <PurchaseForm key={card.name} card={card} />)}
@@ -44,7 +46,7 @@ function PurchaseForm({ card }: { card: CreditCardResearch }) {
   const unit = offer.unit ?? "points";
   const source = reviewed?.source ?? firstResearchUrl(card.officialSourceUrl);
   const perks = reviewed?.perks ?? [];
-  return <div className="space-y-4">
+  return <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
     <Panel title="Purchase estimate">
       <div className="space-y-4">
         <Field label="Earning rate" htmlFor="purchase-tier"><Select id="purchase-tier" value={tier} onChange={e => {
@@ -76,10 +78,10 @@ function PurchaseForm({ card }: { card: CreditCardResearch }) {
               : <p className="hint self-center">{formatMoney(offer.value * 100)} per reward unit at the selected redemption rate.</p>)}
           </div>
         </details>}
-        <div aria-live="polite" className="rounded-xl bg-accent-soft p-4">
-          <p className="text-sm text-ink-2">Estimated {offer.kind === "cashback" ? "cashback" : unit}</p>
+        <div aria-live="polite" className="rounded-2xl border border-brand/20 bg-gradient-to-br from-brand-soft to-surface p-4 sm:p-5">
+          <p className="flex items-center gap-2 text-sm font-semibold text-brand"><Calculator className="size-4" aria-hidden />Estimated {offer.kind === "cashback" ? "cashback" : unit}</p>
           {result ? <>
-            <p className="figure mt-1 text-2xl">{offer.kind === "cashback" ? formatMoney(result.valuePaise!) : result.units.toLocaleString("en-IN")}</p>
+            <p className="figure mt-2 break-words text-[clamp(1.8rem,4vw,2.6rem)] leading-tight">{offer.kind === "cashback" ? formatMoney(result.valuePaise!) : result.units.toLocaleString("en-IN")}</p>
             {offer.kind === "points" && result.valuePaise != null && <p className="hint mt-1">{formatMoney(result.valuePaise)} redemption value</p>}
           </> : <p className="mt-1 text-sm">{offer.requiresHeadroom && remaining === "" ? "Enter the reward allowance left for this period." : spend && (selected || rate) ? "Check the amount and earning rate." : selected ? "Enter an eligible purchase amount." : "Enter your rate and an eligible purchase amount."}</p>}
         </div>
@@ -87,8 +89,8 @@ function PurchaseForm({ card }: { card: CreditCardResearch }) {
       </div>
     </Panel>
     <Panel title="Card benefits">
-      {!!perks.length && <ul className="mb-3 list-disc space-y-1 pl-5 text-sm text-ink-2">{perks.map(p => <li key={p}>{p}</li>)}</ul>}
-      {source && <a className="inline-flex items-center gap-1 text-sm font-medium text-accent" href={source} target="_blank" rel="noreferrer">Open issuer terms <ExternalLink className="size-3" /></a>}
+      {!!perks.length && <ul className="mb-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-2 marker:text-brand">{perks.map(p => <li key={p}>{p}</li>)}</ul>}
+      {source && <a className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-brand hover:underline" href={source} target="_blank" rel="noreferrer">Open issuer terms <ExternalLink className="size-3" /></a>}
       {reviewed && <p className="hint mt-1">Checked <time dateTime={CARD_OFFERS_REVIEWED_ON}>23 Dec 2026</time></p>}
       <details className="mt-3" open={!reviewed || undefined}>
       <summary className="cursor-pointer text-sm font-medium">Catalogue notes{card.rewardResearchDate ? ` · ${card.rewardResearchDate}` : ""}</summary>

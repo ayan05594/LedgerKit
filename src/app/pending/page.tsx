@@ -51,20 +51,22 @@ export default function PendingPage() {
   const [receivingClaim, setReceivingClaim] =
     React.useState<StandaloneReimbursementRow | null>(null);
 
-  const total =
-    (data?.reimbursementOutstandingPaise ?? 0) +
-    (data?.standaloneReimbursementOutstandingPaise ?? 0) +
-    (data?.refundPendingPaise ?? 0) +
-    (data?.lendingOutstandingPaise ?? 0);
+  const breakdown = [
+    { label: "Reimbursements", value: data?.reimbursementOutstandingPaise ?? 0, color: "bg-brand" },
+    { label: "Company & other", value: data?.standaloneReimbursementOutstandingPaise ?? 0, color: "bg-gain" },
+    { label: "Refunds", value: data?.refundPendingPaise ?? 0, color: "bg-accent" },
+    { label: "Lent out", value: data?.lendingOutstandingPaise ?? 0, color: "bg-warn" },
+  ];
+  const total = breakdown.reduce((sum, entry) => sum + entry.value, 0);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-        <h1 className="text-[1.375rem] font-semibold tracking-[-0.025em]">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           Money owed
         </h1>
-        <p className="hint mt-0.5">
+        <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-2">
           Everything you are waiting to get back — reimbursements, refunds in flight
           and money you have lent.
         </p>
@@ -79,27 +81,21 @@ export default function PendingPage() {
         </Button>
       </header>
 
-      <div className="panel p-5">
-        <p className="text-[0.8125rem] text-ink-2">Coming back to you</p>
-        <p className="figure mt-1.5 text-[1.625rem] leading-none sm:text-[2rem]">
-          {formatMoney(total)}
-        </p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          <Chip tone="warn">
-            {formatMoney(data?.reimbursementOutstandingPaise ?? 0)} reimbursements
-          </Chip>
-          <Chip tone="gain">
-            {formatMoney(data?.standaloneReimbursementOutstandingPaise ?? 0)}
-            {" "}company &amp; other
-          </Chip>
-          <Chip tone="accent">
-            {formatMoney(data?.refundPendingPaise ?? 0)} refunds
-          </Chip>
-          <Chip tone="neutral">
-            {formatMoney(data?.lendingOutstandingPaise ?? 0)} lent out
-          </Chip>
+      <section className="panel overflow-hidden" aria-label="Outstanding amounts">
+        <div className="bg-linear-to-br from-brand-soft/75 to-surface px-4 py-5 sm:px-6">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-ink-2"><ReceiptIndianRupee aria-hidden="true" className="size-4 text-brand" />Coming back to you</h2>
+          <p className="figure mt-2 break-words text-3xl leading-tight sm:text-4xl">{data ? formatMoney(total) : "—"}</p>
+          <div aria-hidden="true" className="mt-4 flex h-2 overflow-hidden rounded-full bg-sunken">
+            {total > 0 && breakdown.filter(entry => entry.value > 0).map(entry => <span key={entry.label} className={entry.color} style={{ width: `${entry.value / total * 100}%` }} />)}
+          </div>
         </div>
-      </div>
+        <dl className="grid grid-cols-2 gap-px border-t border-rule bg-rule sm:grid-cols-4">
+          {breakdown.map(entry => <div key={entry.label} className="min-w-0 bg-surface p-3 sm:px-5">
+            <dt className="flex items-center gap-2 text-xs text-ink-2"><span aria-hidden="true" className={`size-2 shrink-0 rounded-full ${entry.color}`} />{entry.label}</dt>
+            <dd className="mt-1.5 break-words text-base font-semibold tnum">{data ? formatMoney(entry.value) : "—"}</dd>
+          </div>)}
+        </dl>
+      </section>
 
       {error ? (
         <Panel>
@@ -150,7 +146,7 @@ export default function PendingPage() {
                         <button
                           type="button"
                           onClick={() => sheet.openEdit(row.expense.id)}
-                          className="truncate text-left text-[0.875rem] font-medium hover:underline"
+                          className="max-w-full break-words text-left text-[0.875rem] font-semibold hover:underline"
                         >
                           {row.expense.description ||
                             row.expense.merchantName ||
@@ -307,7 +303,7 @@ function StandaloneReimbursementsPanel({
                       <button
                         type="button"
                         onClick={() => onEdit(row)}
-                        className="min-w-0 truncate text-left text-[0.875rem] font-medium hover:underline"
+                        className="min-w-0 max-w-full break-words text-left text-[0.875rem] font-semibold hover:underline"
                       >
                         {reimbursement.title}
                       </button>

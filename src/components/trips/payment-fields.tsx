@@ -121,8 +121,8 @@ export function useTripPaymentFields(enabled: boolean, tripCategory: string) {
   );
 
   const paymentFields = (
-    <section className="space-y-3 rounded-xl border border-teal-200 bg-teal-50/40 p-3.5" aria-label="Personal expense payment">
-      <h3 className="flex items-center gap-2 text-sm font-semibold text-teal-900"><Wallet className="size-4" />Personal expense</h3>
+    <section className="space-y-3 rounded-xl border border-brand/30 bg-brand-soft/55 p-3.5" aria-label="Personal expense payment">
+      <h3 className="flex items-center gap-2 text-sm font-semibold text-brand"><Wallet className="size-4" />Personal expense</h3>
       {!data ? (
         reference.isError
           ? <div role="alert" className="space-y-2 text-sm"><p>Your payment sources could not be loaded.</p><Button type="button" size="sm" onClick={() => void reference.refetch()} loading={reference.isFetching}>Try again</Button></div>
@@ -175,7 +175,7 @@ export function useTripPaymentFields(enabled: boolean, tripCategory: string) {
             </Field>
           )}
           {(account || card) && <details className="text-sm">
-            <summary className="cursor-pointer py-1 font-medium text-teal-900">{card ? "Merchant and rewards" : "Merchant"}</summary>
+            <summary className="cursor-pointer py-1 font-medium text-brand">{card ? "Merchant and rewards" : "Merchant"}</summary>
             <div className="mt-2 space-y-3">
               <Field label="Merchant" htmlFor={id + "-merchant"}>
                 <Select id={id + "-merchant"} value={merchantSlug} onChange={e => setMerchant(e.target.value)}>

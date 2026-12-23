@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import cover from "@/components/trips/trip-cover.module.css";
 import { ArrowRight, Luggage } from "lucide-react";
 import { Button, Spinner } from "@/components/ui/primitives";
 import { acceptTripInvite, ClientRequestError, previewTripInvite, useSessionProfile } from "@/lib/client-api";
@@ -59,13 +60,12 @@ export default function JoinTripPage() {
   const onboarding = status === 428;
   return <main className="flex min-h-dvh items-center justify-center bg-paper p-4 sm:p-6">
     <article className="w-full max-w-md overflow-hidden rounded-2xl border border-rule bg-surface shadow-sm">
-      <header className="bg-teal-950 bg-cover bg-center px-6 py-9 text-white"
-        style={{ backgroundImage: 'linear-gradient(90deg,rgba(8,32,32,.93),rgba(8,32,32,.45)),url(/trips/alpine-lake.webp)' }}>
+      <header className={`${cover.cover} border-b border-rule px-6 py-8`}>
         <p className="flex items-center gap-2 text-sm font-medium"><Luggage className="size-4" /> LedgerKit Trips</p>
         <h1 className="mt-4 break-words text-3xl font-semibold tracking-tight">{preview?.tripName || "Trip invitation"}</h1>
       </header>
       <div className="space-y-4 p-6">
-        {incomplete ? <><p>This invitation link is incomplete. Ask the trip owner to share a new link.</p><Link href="/trips" className="text-sm font-semibold text-teal-800">Open Trips</Link></> :
+        {incomplete ? <><p>This invitation link is incomplete. Ask the trip owner to share a new link.</p><Link href="/trips" className="text-sm font-semibold text-brand">Open Trips</Link></> :
           signIn ? <><p>Sign in to your LedgerKit account to review and accept this invitation.</p>
             <div className="flex flex-wrap items-center gap-3"><a className="btn btn-primary" href={inviteAuthHref("/login")}>Sign in <ArrowRight className="size-4" /></a><a className="btn btn-secondary" href={inviteAuthHref("/register")}>Create account</a></div></> :
           onboarding ? <><p>Finish choosing your cards to continue to your trip invitation.</p><a className="btn btn-primary" href={inviteAuthHref("/onboarding/cards")}>Continue setup</a></> :

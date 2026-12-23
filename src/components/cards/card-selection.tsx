@@ -1,5 +1,6 @@
 "use client";
 
+import { issuerCardArt } from "@/components/cards/issuer-card-art";
 import * as React from "react";
 import {
   Ban,
@@ -466,7 +467,7 @@ export function CardSelectionPicker({
         <span
           className={cn(
             "flex size-9 shrink-0 items-center justify-center rounded-[9px]",
-            noCards ? "bg-accent text-white" : "bg-sunken text-ink-3",
+            noCards ? "bg-brand text-on-brand" : "bg-sunken text-ink-3",
           )}
         >
           <Ban className="size-4" aria-hidden />
@@ -582,8 +583,8 @@ function CardChoice({
       className={cn(
         "overflow-hidden rounded-[12px] border transition-[border-color,background-color,box-shadow]",
         selected
-          ? "border-accent bg-accent-soft shadow-[0_0_0_1px_rgba(43,59,168,0.08)]"
-          : "border-rule-strong bg-surface hover:border-[#aeb4c2] hover:bg-[#fafbfc]",
+          ? "border-brand bg-brand-soft ring-1 ring-brand/20"
+          : "border-rule-strong bg-surface hover:border-brand/55 hover:bg-sunken/60",
       )}
     >
       <button
@@ -596,9 +597,7 @@ function CardChoice({
       >
         <span
           className="relative mt-0.5 flex h-10 w-[62px] shrink-0 items-end overflow-hidden rounded-[8px] p-1.5 text-white shadow-sm"
-          style={{
-            background: `linear-gradient(135deg, ${card.colorFrom}, ${card.colorTo})`,
-          }}
+          style={issuerCardArt(card.colorFrom, card.colorTo)}
           aria-hidden
         >
           <CreditCard className="size-3.5 text-white/80" />
@@ -698,7 +697,7 @@ function SelectionMark({ selected }: { selected: boolean }) {
       className={cn(
         "flex size-5 shrink-0 items-center justify-center rounded-full border transition-colors",
         selected
-          ? "border-accent bg-accent text-white"
+          ? "border-accent bg-brand text-on-brand"
           : "border-rule-strong bg-surface text-transparent",
       )}
       aria-hidden
@@ -725,7 +724,7 @@ function FilterButton({
       className={cn(
         "shrink-0 rounded-[8px] px-2.5 py-1.5 text-[0.75rem] font-medium transition-colors",
         active
-          ? "bg-ink text-white"
+          ? "bg-brand text-on-brand"
           : "border border-rule-strong bg-surface text-ink-2 hover:bg-sunken",
       )}
     >

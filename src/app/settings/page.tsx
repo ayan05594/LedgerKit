@@ -32,8 +32,17 @@ import {
   Spinner,
 } from "@/components/ui/primitives";
 import { DataLoadError } from "@/components/ui/data-load-error";
+import { AppearanceSettings } from "@/components/shell/appearance";
 
 export default function SettingsPage() {
+  return <div className="space-y-4">
+    <header><h1 className="text-2xl font-semibold tracking-tight text-ink">Settings</h1></header>
+    <AppearanceSettings />
+    <AccountSettings />
+  </div>;
+}
+
+function AccountSettings() {
   const {
     data: reference,
     error,
@@ -87,16 +96,6 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-4">
-      <header>
-        <h1 className="text-[1.375rem] font-semibold tracking-[-0.025em]">
-          Settings
-        </h1>
-        <p className="hint mt-0.5">
-          The vocabulary the app uses to describe your spending, and what to do when
-          you want a clean slate.
-        </p>
-      </header>
-
       <div id="profile" className="scroll-mt-5">
         <Panel
           title="Profile"

@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "next dev -p 4400",
+    "dev:system-ca": "node --use-system-ca ./node_modules/next/dist/bin/next dev --hostname 127.0.0.1 -p 4400",
     "build": "next build",
     "start": "next start -p 4400",
     "lint": "next lint",
@@ -16,7 +17,7 @@
     "db:catalog:print": "node --import tsx scripts/generate-card-catalog-sql.mjs",
     "db:research:import": "python scripts/import-card-research.py data/research/LedgerKit_credit_card_catalogue_rewards_second_pass.xlsx src/data/credit-card-research.json",
     "typecheck": "tsc --noEmit --allowImportingTsExtensions",
-    "test": "tsx tests/engine.test.ts && tsx tests/validation.test.ts && tsx tests/reimbursements.test.ts && tsx tests/transfer-balances.test.ts && tsx tests/card-billing.test.ts && tsx tests/credit-card-catalog.test.ts && tsx tests/card-planner.test.ts && tsx tests/tenant-isolation.test.ts && tsx tests/data-api-mutations.test.ts && tsx tests/manual-rewards-ui.test.ts && tsx tests/manual-card-fallback.test.ts && tsx tests/card-wallet.test.ts && tsx tests/trips.test.ts && tsx tests/trip-filing.test.ts && tsx tests/trip-invites.test.ts && tsx tests/trip-invite-navigation.test.ts && tsx tests/trip-collaboration.test.ts"
+    "test": "tsx tests/login.test.ts && tsx tests/engine.test.ts && tsx tests/validation.test.ts && tsx tests/reimbursements.test.ts && tsx tests/transfer-balances.test.ts && tsx tests/card-billing.test.ts && tsx tests/credit-card-catalog.test.ts && tsx tests/card-planner.test.ts && tsx tests/tenant-isolation.test.ts && tsx tests/data-api-mutations.test.ts && tsx tests/manual-rewards-ui.test.ts && tsx tests/manual-card-fallback.test.ts && tsx tests/card-wallet.test.ts && tsx tests/trips.test.ts && tsx tests/trip-filing.test.ts && tsx tests/trip-invites.test.ts && tsx tests/trip-invite-navigation.test.ts && tsx tests/trip-collaboration.test.ts"
   },
   "keywords": [],
   "author": "",

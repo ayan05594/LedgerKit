@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { issuerCardArt } from "@/components/cards/issuer-card-art";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowUpRight, BookOpen, Infinity as InfinityIcon } from "lucide-react";
@@ -36,54 +37,52 @@ export function CardTile({
   return (
     <Link
       href={`/cards/${instrument.id}`}
-      className="group block w-[260px] shrink-0 focus-visible:outline-none"
+      className="group block w-[min(78vw,17.5rem)] shrink-0 snap-start focus-visible:outline-none"
     >
       <motion.article
         initial={reduce ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: reduce ? 0 : index * 0.05, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        className="overflow-hidden rounded-[16px] border border-rule bg-surface transition-shadow group-hover:shadow-[0_2px_14px_rgba(16,24,40,0.09)] group-focus-visible:ring-2 group-focus-visible:ring-accent"
+        transition={{ delay: reduce ? 0 : Math.min(index, 5) * 0.04, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        className="overflow-hidden rounded-[16px] border border-rule bg-surface transition-shadow group-hover:border-brand/55 group-focus-visible:ring-2 group-focus-visible:ring-brand"
       >
         {/* ---- the card face itself, in the issuer's own colours ---- */}
         <div
-          className="relative flex h-[124px] flex-col justify-between p-3.5 text-white"
-          style={{
-            background: `linear-gradient(135deg, ${instrument.colorFrom} 0%, ${instrument.colorTo} 100%)`,
-          }}
+          className="relative flex h-[140px] flex-col justify-between p-4 text-white"
+          style={issuerCardArt(instrument.colorFrom, instrument.colorTo)}
         >
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
               <p className="truncate text-[0.875rem] font-semibold tracking-[-0.01em]">
                 {instrument.shortName}
               </p>
-              <p className="truncate text-[0.6875rem] text-white/65">
+              <p className="truncate text-[0.6875rem] text-white/90">
                 {instrument.issuer}
               </p>
             </div>
-            <span className="rounded-[5px] bg-white/18 px-1.5 py-0.5 text-[0.625rem] font-semibold uppercase tracking-wide text-white/90">
+            <span className="rounded-[5px] bg-black/25 px-1.5 py-0.5 text-[0.625rem] font-semibold uppercase tracking-wide text-white/90">
               {instrument.network}
             </span>
           </div>
 
           <div className="flex items-end justify-between gap-2">
             <div>
-              <p className="text-[0.6875rem] text-white/65">
+              <p className="text-[0.6875rem] text-white/90">
                 {txnCount === 0
                   ? "Nothing yet"
                   : `${txnCount} ${txnCount === 1 ? "spend" : "spends"}`}
               </p>
-              <p className="figure text-[1.375rem] leading-tight">
+              <p className="figure text-[1.65rem] leading-tight">
                 {formatMoneyShort(netSpendPaise)}
               </p>
             </div>
             {rewardIsCalculable && rewardValuePaise > 0 && (
-              <span className="rounded-[6px] bg-white/18 px-1.5 py-1 text-[0.6875rem] font-semibold tnum">
+              <span className="rounded-[6px] bg-black/25 px-1.5 py-1 text-[0.6875rem] font-semibold tnum">
                 {rewardIsEstimate ? "~" : "+"}
                 {formatMoneyShort(rewardValuePaise)}
               </span>
             )}
             {!rewardIsCalculable && (
-              <span className="rounded-[6px] bg-white/18 px-1.5 py-1 text-[0.625rem] font-semibold uppercase tracking-wide">
+              <span className="rounded-[6px] bg-black/25 px-1.5 py-1 text-[0.625rem] font-semibold uppercase tracking-wide">
                 Statement
               </span>
             )}
@@ -256,7 +255,7 @@ export function CapMeter({
             transition={{ delay, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="h-full rounded-full"
             style={{
-              background: full ? "#B4530A" : close ? "#C97A25" : "#05815E",
+              background: full || close ? "var(--color-warn)" : "var(--color-brand)",
             }}
           />
         </div>

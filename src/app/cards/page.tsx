@@ -1,8 +1,10 @@
 "use client";
 
 import * as React from "react";
+import { issuerCardArt } from "@/components/cards/issuer-card-art";
 import Link from "next/link";
 import {
+  Calculator,
   ChevronRight,
   CreditCard,
   RefreshCw,
@@ -42,7 +44,7 @@ export default function CardsPage() {
     <div className="space-y-4">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[1.375rem] font-semibold tracking-[-0.025em]">
+          <h1 className="text-[clamp(1.65rem,3vw,2.4rem)] font-semibold leading-tight tracking-[-0.045em]">
             Cards &amp; rewards
           </h1>
           <p className="hint mt-0.5">
@@ -51,10 +53,10 @@ export default function CardsPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-        <Link href="/cards/calculator" className="btn btn-primary btn-sm">Reward calculator</Link>
+        <Link href="/cards/calculator" className="btn btn-primary"><Calculator className="size-4" />Reward calculator</Link>
         <Link
           href="/settings#my-cards"
-          className="btn btn-secondary btn-sm"
+          className="btn btn-secondary"
         >
           <SlidersHorizontal className="size-3.5" />
           Manage cards
@@ -123,18 +125,16 @@ export default function CardsPage() {
                 href={`/cards/${card.instrument.id}`}
                 className="group block focus-visible:outline-none"
               >
-                <article className="panel h-full overflow-hidden transition-shadow group-hover:shadow-[0_2px_14px_rgba(16,24,40,0.09)] group-focus-visible:ring-2 group-focus-visible:ring-accent">
+                <article className="panel h-full overflow-hidden transition-shadow group-hover:border-brand/60 group-focus-visible:ring-2 group-focus-visible:ring-brand">
                   <div
-                    className="flex items-center justify-between gap-3 p-4 text-white"
-                    style={{
-                      background: `linear-gradient(135deg, ${card.instrument.colorFrom} 0%, ${card.instrument.colorTo} 100%)`,
-                    }}
+                    className="flex min-h-[105px] flex-wrap items-center justify-between gap-x-3 gap-y-2 p-4 text-white sm:p-5"
+                    style={issuerCardArt(card.instrument.colorFrom, card.instrument.colorTo)}
                   >
-                    <div className="min-w-0">
-                      <p className="truncate text-[0.9375rem] font-semibold">
+                    <div className="min-w-[min(11rem,100%)] flex-1">
+                      <p className="break-words text-base font-semibold leading-snug">
                         {card.instrument.name}
                       </p>
-                      <p className="text-[0.75rem] text-white/70">
+                      <p className="text-[0.75rem] text-white/90">
                         {card.instrument.kind === "credit" ? "Credit" : "Debit"} ·{" "}
                         {card.instrument.network.toUpperCase()} ·{" "}
                         {rewardIsCalculable
@@ -145,8 +145,8 @@ export default function CardsPage() {
                       </p>
                     </div>
                     <div className="shrink-0 text-right">
-                      <p className="text-[0.6875rem] text-white/65">this month</p>
-                      <p className="figure text-[1.125rem]">
+                      <p className="text-[0.6875rem] text-white/90">this month</p>
+                      <p className="figure text-[1.3rem]">
                         {formatMoneyShort(card.netSpendPaise)}
                       </p>
                     </div>
@@ -240,8 +240,8 @@ export default function CardsPage() {
         </div>
       )}
 
-      <Panel title="How the engine picks a rate">
-        <ol className="space-y-2 text-[0.8438rem] leading-relaxed text-ink-2">
+      <details className="panel p-4 sm:p-5"><summary className="cursor-pointer text-sm font-semibold">How reward calculations work</summary>
+        <ol className="mt-4 space-y-2 text-[0.8438rem] leading-relaxed text-ink-2">
           <li>
             <strong className="font-semibold text-ink">Most specific rule wins.</strong>{" "}
             A merchant rule beats a payment-app rule, which beats a category rule,
@@ -268,7 +268,7 @@ export default function CardsPage() {
             recalculated.
           </li>
         </ol>
-      </Panel>
+      </details>
     </div>
   );
 }

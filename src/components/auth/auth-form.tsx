@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { ThemeToggle } from "@/components/shell/appearance";
 import {
   AnimatePresence,
   motion,
@@ -18,12 +19,9 @@ import {
   LoaderCircle,
   LockKeyhole,
   Mail,
-  ReceiptText,
   ShieldCheck,
-  Sparkles,
   TrendingUp,
   Wallet,
-  Zap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { tripAuthDestination } from "@/lib/trip-invite-navigation";
@@ -92,10 +90,10 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
   }
 
   return (
-    <main className="relative min-h-dvh overflow-hidden bg-[#f1f3f9] p-2 sm:p-4 lg:p-5">
+    <main className="relative min-h-dvh overflow-hidden bg-paper p-2 sm:p-4 lg:p-5">
       <BackgroundGlow reduceMotion={Boolean(reduceMotion)} />
 
-      <div className="relative mx-auto grid min-h-[calc(100dvh-1rem)] max-w-[1480px] overflow-hidden rounded-[24px] border border-white/90 bg-white/90 shadow-[0_30px_100px_rgba(25,31,52,0.14)] backdrop-blur-xl sm:min-h-[calc(100dvh-2rem)] sm:rounded-[30px] lg:min-h-[calc(100dvh-2.5rem)] lg:grid-cols-[1.08fr_0.92fr]">
+      <div className="relative mx-auto grid min-h-[calc(100dvh-1rem)] max-w-[1480px] overflow-hidden rounded-[24px] border border-rule bg-surface shadow-[0_30px_100px_rgba(25,31,52,0.14)] backdrop-blur-xl sm:min-h-[calc(100dvh-2rem)] sm:rounded-[30px] lg:min-h-[calc(100dvh-2.5rem)] lg:grid-cols-[1.08fr_0.92fr]">
         <BrandPanel reduceMotion={Boolean(reduceMotion)} />
 
         <section className="relative flex items-center justify-center overflow-y-auto px-5 py-7 sm:px-10 sm:py-10 lg:px-14 xl:px-20">
@@ -110,40 +108,14 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
             transition={{ duration: 0.58, ease }}
             className="relative z-10 w-full max-w-[460px]"
           >
-            <div className="mb-8 flex items-center justify-between lg:hidden">
-              <BrandMark dark />
-              <SecurityPill />
+            <div className="mb-7 flex items-center justify-between gap-3 lg:justify-end">
+              <div className="lg:hidden"><BrandMark adaptive /></div>
+              <ThemeToggle compact />
             </div>
-
             <div className="mb-7">
-              <motion.div
-                initial={reduceMotion ? false : { opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.45, delay: 0.12, ease }}
-                className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#5059d2]/10 bg-[#5059d2]/[0.07] px-3 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-[#4149b8]"
-              >
-                {register ? (
-                  <Sparkles className="size-3.5" />
-                ) : (
-                  <LockKeyhole className="size-3.5" />
-                )}
-                {register ? "Create your private workspace" : "Welcome to your workspace"}
-              </motion.div>
-
-              <h1 className="text-[2.15rem] font-bold leading-[1.04] tracking-[-0.052em] text-[#171a23] sm:text-[2.65rem]">
-                {register ? "Start with clarity." : "Welcome back."}
-                <span className="block text-[#747b91]">
-                  {register ? "Stay in control." : "Your money is waiting."}
-                </span>
-              </h1>
-              <p className="mt-3.5 max-w-[420px] text-[0.9375rem] leading-6 text-[#697086]">
-                {register
-                  ? "Create one secure account for expenses, card rewards, balances and reimbursements."
-                  : "Sign in to see your expenses, card rewards and every amount moving through your life."}
-              </p>
+              <h1 className="page-title">{register ? "Create your account" : "Sign in to LedgerKit"}</h1>
+              <p className="hint mt-2">{register ? "Use your registration secret to get started." : "Enter your email and password to open your ledger."}</p>
             </div>
-
-            <MobileFeatureStrip />
 
             <AnimatePresence initial={false}>
               {notice && (
@@ -152,7 +124,7 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
                   animate={{ opacity: 1, height: "auto", y: 0 }}
                   exit={{ opacity: 0, height: 0 }}
                   role="status"
-                  className="mb-4 flex items-start gap-2.5 overflow-hidden rounded-[12px] border border-[#14825f]/15 bg-[#eaf8f2] px-3.5 py-3 text-sm leading-5 text-[#137557]"
+                  className="mb-4 flex items-start gap-2.5 overflow-hidden rounded-[12px] border border-gain/25 bg-gain-soft px-3.5 py-3 text-sm leading-5 text-gain"
                 >
                   <CheckCircle2 className="mt-0.5 size-4 shrink-0" aria-hidden />
                   {notice}
@@ -163,11 +135,11 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
             <form className="space-y-4" onSubmit={submit} noValidate={false}>
               <AuthField label="Email address" htmlFor="auth-email">
                 <div className="group relative">
-                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-[1.05rem] -translate-y-1/2 text-[#a1a7b6] transition-colors group-focus-within:text-[#5059d2]" />
+                  <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-[1.05rem] -translate-y-1/2 text-ink-3 transition-colors group-focus-within:text-brand" />
                   <input
                     id="auth-email"
                     name="email"
-                    className="field h-[3.25rem] rounded-[12px] border-[#dfe2ea] bg-[#fafbfc] pl-11 pr-11 text-[0.9375rem] shadow-[0_1px_2px_rgba(17,24,39,0.02)] transition-all focus:border-[#6870dc] focus:bg-white focus:shadow-[0_0_0_4px_rgba(80,89,210,0.09)]"
+                    className="field h-[3.25rem] rounded-[12px] border-rule-strong bg-paper pl-11 pr-11 text-[0.9375rem] shadow-[0_1px_2px_rgba(17,24,39,0.02)] transition-all focus:border-brand focus:bg-surface focus:ring-2 focus:ring-brand/25"
                     type="email"
                     autoComplete="email"
                     value={email}
@@ -182,7 +154,7 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
                         initial={reduceMotion ? false : { opacity: 0, scale: 0.6 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.6 }}
-                        className="absolute right-3.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-full bg-[#e1f5ec] text-[#13805c]"
+                        className="absolute right-3.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-full bg-gain-soft text-gain"
                       >
                         <Check className="size-3" strokeWidth={3} />
                       </motion.span>
@@ -197,11 +169,11 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
                 detail={register ? "6+ characters" : "Encrypted sign in"}
               >
                 <div className="group relative">
-                  <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 size-[1.05rem] -translate-y-1/2 text-[#a1a7b6] transition-colors group-focus-within:text-[#5059d2]" />
+                  <KeyRound className="pointer-events-none absolute left-3.5 top-1/2 size-[1.05rem] -translate-y-1/2 text-ink-3 transition-colors group-focus-within:text-brand" />
                   <input
                     id="auth-password"
                     name="password"
-                    className="field h-[3.25rem] rounded-[12px] border-[#dfe2ea] bg-[#fafbfc] pl-11 pr-12 text-[0.9375rem] shadow-[0_1px_2px_rgba(17,24,39,0.02)] transition-all focus:border-[#6870dc] focus:bg-white focus:shadow-[0_0_0_4px_rgba(80,89,210,0.09)]"
+                    className="field h-[3.25rem] rounded-[12px] border-rule-strong bg-paper pl-11 pr-12 text-[0.9375rem] shadow-[0_1px_2px_rgba(17,24,39,0.02)] transition-all focus:border-brand focus:bg-surface focus:ring-2 focus:ring-brand/25"
                     type={showPassword ? "text" : "password"}
                     autoComplete={register ? "new-password" : "current-password"}
                     value={password}
@@ -224,9 +196,9 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
                       initial={reduceMotion ? false : { opacity: 0, y: -3 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0 }}
-                      className="mt-1.5 flex items-center gap-1.5 text-[0.72rem] font-medium text-[#a65b00]"
+                      className="mt-1.5 flex items-center gap-1.5 text-[0.72rem] font-medium text-warn"
                     >
-                      <span className="size-1.5 rounded-full bg-[#e59a34]" />
+                      <span className="size-1.5 rounded-full bg-warn" />
                       Caps Lock is on
                     </motion.p>
                   )}
@@ -247,11 +219,11 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
                   >
                     <AuthField label="Confirm password" htmlFor="auth-confirm-password">
                       <div className="group relative">
-                        <LockKeyhole className="pointer-events-none absolute left-3.5 top-1/2 size-[1.05rem] -translate-y-1/2 text-[#a1a7b6] transition-colors group-focus-within:text-[#5059d2]" />
+                        <LockKeyhole className="pointer-events-none absolute left-3.5 top-1/2 size-[1.05rem] -translate-y-1/2 text-ink-3 transition-colors group-focus-within:text-brand" />
                         <input
                           id="auth-confirm-password"
                           name="confirmPassword"
-                          className="field h-[3.25rem] rounded-[12px] border-[#dfe2ea] bg-[#fafbfc] pl-11 pr-11 text-[0.9375rem] transition-all focus:border-[#6870dc] focus:bg-white focus:shadow-[0_0_0_4px_rgba(80,89,210,0.09)]"
+                          className="field h-[3.25rem] rounded-[12px] border-rule-strong bg-paper pl-11 pr-11 text-[0.9375rem] transition-all focus:border-brand focus:bg-surface focus:ring-2 focus:ring-brand/25"
                           type={showPassword ? "text" : "password"}
                           autoComplete="new-password"
                           value={confirmPassword}
@@ -263,7 +235,7 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
                           required
                         />
                         {passwordMatch && (
-                          <span className="absolute right-3.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-full bg-[#e1f5ec] text-[#13805c]">
+                          <span className="absolute right-3.5 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-full bg-gain-soft text-gain">
                             <Check className="size-3" strokeWidth={3} />
                           </span>
                         )}
@@ -276,11 +248,11 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
                       detail="Invite only"
                     >
                       <div className="group relative">
-                        <ShieldCheck className="pointer-events-none absolute left-3.5 top-1/2 size-[1.05rem] -translate-y-1/2 text-[#a1a7b6] transition-colors group-focus-within:text-[#5059d2]" />
+                        <ShieldCheck className="pointer-events-none absolute left-3.5 top-1/2 size-[1.05rem] -translate-y-1/2 text-ink-3 transition-colors group-focus-within:text-brand" />
                         <input
                           id="auth-registration-secret"
                           name="registrationSecret"
-                          className="field h-[3.25rem] rounded-[12px] border-[#dfe2ea] bg-[#fafbfc] pl-11 pr-12 text-[0.9375rem] transition-all focus:border-[#6870dc] focus:bg-white focus:shadow-[0_0_0_4px_rgba(80,89,210,0.09)]"
+                          className="field h-[3.25rem] rounded-[12px] border-rule-strong bg-paper pl-11 pr-12 text-[0.9375rem] transition-all focus:border-brand focus:bg-surface focus:ring-2 focus:ring-brand/25"
                           type={showSecret ? "text" : "password"}
                           autoComplete="off"
                           value={registrationSecret}
@@ -296,8 +268,8 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
                           label="registration secret"
                         />
                       </div>
-                      <p className="mt-1.5 flex items-center gap-1.5 text-[0.72rem] text-[#7d8496]">
-                        <ShieldCheck className="size-3.5 text-[#168361]" />
+                      <p className="mt-1.5 flex items-center gap-1.5 text-[0.72rem] text-ink-2">
+                        <ShieldCheck className="size-3.5 text-gain" />
                         Checked securely on the server
                       </p>
                     </AuthField>
@@ -313,9 +285,9 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -5 }}
                     role="alert"
-                    className="flex items-start gap-2.5 rounded-[12px] border border-[#d94b4b]/10 bg-[#fff0ef] px-3.5 py-3 text-sm leading-5 text-[#be3636]"
+                    className="flex items-start gap-2.5 rounded-[12px] border border-alert/30 bg-alert-soft px-3.5 py-3 text-sm leading-5 text-alert"
                   >
-                    <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#d94b4b]" />
+                    <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-alert" />
                     {error}
                   </motion.div>
                 )}
@@ -325,7 +297,7 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
                 whileHover={reduceMotion ? undefined : { y: -1 }}
                 whileTap={reduceMotion ? undefined : { scale: 0.985 }}
                 transition={{ duration: 0.18 }}
-                className="group relative flex h-[3.25rem] w-full items-center justify-center gap-2 overflow-hidden rounded-[12px] bg-[#171a23] px-4 text-[0.9375rem] font-semibold text-white shadow-[0_10px_25px_rgba(23,26,35,0.18)] transition-colors hover:bg-[#262b38] disabled:cursor-not-allowed disabled:opacity-60"
+                className="group relative flex h-[3.25rem] w-full items-center justify-center gap-2 overflow-hidden rounded-[12px] bg-brand px-4 text-[0.9375rem] font-semibold text-on-brand shadow-sm transition-colors hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60"
                 disabled={submitting}
               >
                 <span
@@ -349,25 +321,21 @@ export function AuthForm({ mode, notice }: { mode: Mode; notice?: string }) {
             </form>
 
             <div className="mt-6 flex items-center gap-3">
-              <span className="h-px flex-1 bg-[#e7e9ef]" />
-              <span className="text-[0.7rem] font-medium uppercase tracking-[0.1em] text-[#a0a5b2]">
+              <span className="h-px flex-1 bg-rule" />
+              <span className="text-[0.7rem] font-medium uppercase tracking-[0.1em] text-ink-3">
                 {register ? "Already set up?" : "First time here?"}
               </span>
-              <span className="h-px flex-1 bg-[#e7e9ef]" />
+              <span className="h-px flex-1 bg-rule" />
             </div>
 
             <Link
-              className="group mt-4 flex h-11 w-full items-center justify-center gap-1.5 rounded-[11px] border border-[#dfe2ea] bg-white text-sm font-semibold text-[#4b5265] transition-all hover:border-[#bfc4d0] hover:bg-[#fafbfc] hover:text-[#171a23]"
+              className="group mt-4 flex h-11 w-full items-center justify-center gap-1.5 rounded-[11px] border border-rule-strong bg-surface text-sm font-semibold text-ink transition-all hover:border-brand hover:bg-paper hover:text-brand"
               href={alternateHref}
             >
               {register ? "Sign in instead" : "Create an account"}
               <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
             </Link>
 
-            <p className="mt-6 flex items-center justify-center gap-1.5 text-center text-[0.72rem] text-[#8b91a0]">
-              <ShieldCheck className="size-3.5" />
-              Your financial data stays isolated to your account
-            </p>
           </motion.div>
         </section>
       </div>
@@ -402,7 +370,7 @@ function BackgroundGlow({ reduceMotion }: { reduceMotion: boolean }) {
 
 function BrandPanel({ reduceMotion }: { reduceMotion: boolean }) {
   return (
-    <aside className="relative hidden overflow-hidden bg-[#11141d] p-10 text-white lg:flex lg:flex-col xl:p-14">
+    <aside className="relative hidden overflow-hidden bg-night p-10 text-white lg:flex lg:flex-col xl:p-14">
       <div
         aria-hidden
         className="absolute inset-0 opacity-[0.055] [background-image:linear-gradient(rgba(255,255,255,.65)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.65)_1px,transparent_1px)] [background-size:52px_52px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]"
@@ -435,7 +403,6 @@ function BrandPanel({ reduceMotion }: { reduceMotion: boolean }) {
         className="relative z-10 flex items-center justify-between"
       >
         <BrandMark />
-        <SecurityPill dark />
       </motion.div>
 
       <div className="relative z-10 my-auto py-10 xl:py-14">
@@ -444,36 +411,12 @@ function BrandPanel({ reduceMotion }: { reduceMotion: boolean }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.08, ease }}
         >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3 py-1.5 text-xs font-medium text-white/75 backdrop-blur">
-            <Sparkles className="size-3.5 text-[#8ce0c0]" />
-            Built for the way money actually moves
-          </div>
-          <h2 className="max-w-[590px] text-[3rem] font-semibold leading-[1.01] tracking-[-0.06em] xl:text-[4rem]">
-            Know your money.
-            <br />
-            <span className="bg-gradient-to-r from-white/55 via-white/85 to-[#9be4c7] bg-clip-text text-transparent">
-              Keep every reward.
-            </span>
-          </h2>
-          <p className="mt-5 max-w-[515px] text-[0.95rem] leading-6 text-white/55">
-            A private command centre for expenses, cards, reimbursements and the
-            everyday balances that spreadsheets forget.
-          </p>
+          <h2 className="max-w-[15ch] text-[3rem] font-semibold leading-[1.02] tracking-[-0.055em] xl:text-[3.75rem]">Spending, rewards <span className="text-[#86e2d8]">and shared trips.</span></h2>
         </motion.div>
 
         <ProductPreview reduceMotion={reduceMotion} />
       </div>
 
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.55 }}
-        className="relative z-10 grid grid-cols-3 gap-3"
-      >
-        <Feature icon={Zap} label="Live rewards" />
-        <Feature icon={ReceiptText} label="Clean records" />
-        <Feature icon={ShieldCheck} label="Private by default" />
-      </motion.div>
     </aside>
   );
 }
@@ -496,14 +439,14 @@ function ProductPreview({ reduceMotion }: { reduceMotion: boolean }) {
           <div>
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-[#7cdbc0] shadow-[0_0_14px_rgba(124,219,192,0.8)]" />
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.13em] text-white/45">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.13em] text-white/70">
                 Sample workspace
               </p>
             </div>
             <p className="mt-2 text-[1.75rem] font-semibold tracking-[-0.045em]">
               Everything reconciled
             </p>
-            <p className="mt-1 text-xs text-white/40">
+            <p className="mt-1 text-xs text-white/70">
               Spending, rewards and money owed in one view
             </p>
           </div>
@@ -550,7 +493,7 @@ function ProductPreview({ reduceMotion }: { reduceMotion: boolean }) {
           <TrendingUp className="size-4" />
         </span>
         <span>
-          <span className="block text-[0.68rem] text-white/40">Reward engine</span>
+          <span className="block text-[0.68rem] text-white/70">Reward engine</span>
           <span className="block text-xs font-semibold text-white/90">
             Best rate matched
           </span>
@@ -563,98 +506,17 @@ function ProductPreview({ reduceMotion }: { reduceMotion: boolean }) {
 function PreviewMetric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-[12px] border border-white/[0.06] bg-black/10 px-3 py-2.5">
-      <p className="text-[0.62rem] text-white/35">{label}</p>
+      <p className="text-[0.62rem] text-white/70">{label}</p>
       <p className="mt-0.5 truncate text-xs font-semibold text-white/85">{value}</p>
     </div>
   );
 }
 
-function Feature({
-  icon: Icon,
-  label,
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  label: string;
-}) {
-  return (
-    <div className="flex items-center gap-2 text-[0.7rem] font-medium text-white/45">
-      <span className="flex size-7 items-center justify-center rounded-[8px] border border-white/[0.08] bg-white/[0.05]">
-        <Icon className="size-3.5" />
-      </span>
-      <span>{label}</span>
-    </div>
-  );
-}
-
-function MobileFeatureStrip() {
-  return (
-    <div className="mb-5 grid grid-cols-3 gap-2 lg:hidden">
-      {[
-        ["Rewards", "Calculated"],
-        ["Records", "Private"],
-        ["Balances", "Clear"],
-      ].map(([label, value]) => (
-        <div
-          key={label}
-          className="rounded-[11px] border border-[#e5e7ee] bg-[#fafbfc] px-2.5 py-2"
-        >
-          <p className="truncate text-[0.62rem] text-[#959baa]">{label}</p>
-          <p className="mt-0.5 truncate text-[0.7rem] font-semibold text-[#4d5364]">
-            {value}
-          </p>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function SecurityPill({ dark = false }: { dark?: boolean }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[0.66rem] font-semibold",
-        dark
-          ? "border-white/10 bg-white/[0.05] text-white/55"
-          : "border-[#e1e4eb] bg-white/75 text-[#70778a]",
-      )}
-    >
-      <ShieldCheck className="size-3.5" />
-      Secure
-    </span>
-  );
-}
-
-function BrandMark({ dark = false }: { dark?: boolean }) {
-  return (
-    <div className="flex items-center gap-2.5">
-      <span
-        className={cn(
-          "flex size-10 items-center justify-center rounded-[12px] shadow-sm",
-          dark ? "bg-[#171a23] text-white" : "bg-white text-[#14171f]",
-        )}
-      >
-        <Wallet className="size-5" aria-hidden />
-      </span>
-      <div className="leading-tight">
-        <div
-          className={cn(
-            "text-lg font-bold tracking-[-0.035em]",
-            dark ? "text-[#171a23]" : "text-white",
-          )}
-        >
-          LedgerKit
-        </div>
-        <div
-          className={cn(
-            "text-[0.62rem] font-semibold tracking-[0.11em]",
-            dark ? "text-[#979dac]" : "text-white/40",
-          )}
-        >
-          MONEY, MADE CLEAR
-        </div>
-      </div>
-    </div>
-  );
+function BrandMark({ adaptive = false }: { adaptive?: boolean }) {
+  return <div className="flex items-center gap-2.5">
+    <span className={cn("flex size-10 items-center justify-center rounded-xl", adaptive ? "bg-brand text-on-brand" : "bg-[#83dfd4] text-night")}><Wallet className="size-5" aria-hidden /></span>
+    <span className="text-lg font-bold tracking-tight">LedgerKit</span>
+  </div>;
 }
 
 function VisibilityButton({
@@ -669,7 +531,7 @@ function VisibilityButton({
   return (
     <button
       type="button"
-      className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-[12px] text-[#989eac] transition-colors hover:text-[#303544] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6870dc] focus-visible:ring-inset"
+      className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-[12px] text-ink-3 transition-colors hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset"
       onClick={onClick}
       aria-label={visible ? `Hide ${label}` : `Show ${label}`}
       aria-pressed={visible}
@@ -695,16 +557,16 @@ function PasswordStrength({ score }: { score: number }) {
               "h-1 flex-1 rounded-full transition-colors duration-300",
               bar <= score
                 ? score <= 1
-                  ? "bg-[#d95c55]"
+                  ? "bg-alert"
                   : score === 2
-                    ? "bg-[#e5a243]"
-                    : "bg-[#2fa57b]"
-                : "bg-[#e8eaf0]",
+                    ? "bg-warn"
+                    : "bg-gain"
+                : "bg-sunken",
             )}
           />
         ))}
       </div>
-      <p className="mt-1 text-right text-[0.68rem] font-medium text-[#8b91a0]">
+      <p className="mt-1 text-right text-[0.68rem] font-medium text-ink-3">
         Password strength: {labels[score]}
       </p>
     </div>
@@ -724,10 +586,10 @@ function AuthField({
 }) {
   return (
     <div>
-      <div className="mb-1.5 flex items-center justify-between text-[0.8125rem] font-semibold text-[#282c38]">
+      <div className="mb-1.5 flex items-center justify-between text-[0.8125rem] font-semibold text-ink">
         <label htmlFor={htmlFor}>{label}</label>
         {detail && (
-          <span className="font-normal text-[#959baa]">{detail}</span>
+          <span className="font-normal text-ink-3">{detail}</span>
         )}
       </div>
       {children}

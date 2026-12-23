@@ -27,6 +27,11 @@ database. To verify the connection from a second PowerShell terminal, run
 `Invoke-RestMethod http://localhost:4400/api/health` and look for
 `database` equal to `connected` and `ok` equal to `True`.
 
+If Node reports `UNABLE_TO_GET_ISSUER_CERT_LOCALLY` when connecting to
+Supabase on Windows, start LedgerKit with `npm.cmd run dev:system-ca`.
+This uses the Windows certificate store for HTTPS verification and serves
+the app at <http://127.0.0.1:4400>.
+
 For a new, empty database, follow [DEPLOYMENT.md](./DEPLOYMENT.md) to run the
 initial migrations and seed the catalogue before registering your first user.
 Card selection is mandatory (with an explicit no-credit-card option), and can

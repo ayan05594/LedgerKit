@@ -40,7 +40,7 @@ export default function TripPage() {
     {query.error instanceof ClientRequestError && query.error.status === 404 ? <section className="panel space-y-2 p-5">
       <h1 className="font-semibold">Trip unavailable</h1>
       <p className="text-sm text-ink-2">Check your trip link or open a trip from your list. You can still find your own recorded purchases in Expenses.</p>
-      <Link href="/expenses" className="inline-block text-sm font-semibold text-teal-800 hover:underline">View my expenses</Link>
+      <Link href="/expenses" className="inline-block text-sm font-semibold text-brand hover:underline">View my expenses</Link>
     </section> : query.error ? <div className="panel"><DataLoadError title="Trip could not be loaded" error={query.error} onRetry={query.refetch} isRetrying={query.isFetching} /></div> :
       query.data ? <TripLedger key={id + (query.data.trip.archivedAt ?? "")} detail={query.data} /> : <div className="p-10 text-center" role="status" aria-label="Loading trip"><Spinner /></div>}
   </div>;
@@ -137,7 +137,7 @@ function TripLedger({ detail }: { detail: TripDetail }) {
     <Tabs.Root value={view} onValueChange={next => selectView(next as TripView)} className="min-w-0 space-y-4">
       <Tabs.List aria-label="Trip view" className="grid grid-cols-4 gap-0.5 rounded-xl border border-rule bg-sunken p-1 sm:flex sm:w-fit sm:gap-1">
         {views.map(({ label, icon: Icon }) => <Tabs.Trigger key={label} value={label}
-          className="flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-0.5 py-1 text-xs font-semibold text-ink-2 outline-offset-2 data-[state=active]:bg-surface data-[state=active]:text-teal-800 data-[state=active]:shadow-sm sm:flex-row sm:gap-2 sm:px-4 sm:text-sm">
+          className="flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-0.5 py-1 text-xs font-semibold text-ink-2 outline-offset-2 data-[state=active]:bg-surface data-[state=active]:text-brand data-[state=active]:shadow-sm sm:flex-row sm:gap-2 sm:px-4 sm:text-sm">
           <Icon className="size-4" aria-hidden />{label}
         </Tabs.Trigger>)}
       </Tabs.List>
@@ -152,15 +152,15 @@ function TripLedger({ detail }: { detail: TripDetail }) {
         {save.error && save.variables?.path.endsWith("/link") && <p role="alert" className="mt-2 text-sm text-alert">{save.error.message}</p>}
       </Tabs.Content>
       <Tabs.Content value="Balances" className="grid items-start gap-4 lg:grid-cols-2">
-      {!archived && <section className="panel min-w-0 p-4 sm:p-5"><h2 className="mb-2 flex items-center gap-2 font-semibold"><Sparkles className="size-4 text-teal-700" />Smart settle</h2>
+      {!archived && <section className="panel min-w-0 p-4 sm:p-5"><h2 className="mb-2 flex items-center gap-2 font-semibold"><Sparkles className="size-4 text-brand" />Smart settle</h2>
         <div className="mb-3 rounded-xl bg-paper px-3 py-2">
           <div className="flex min-h-10 items-center justify-between gap-3">
             <span className="text-sm font-semibold">Simplify debts</span>
             {organizer ? <button type="button" role="switch" aria-label="Simplify debts" aria-checked={simplified}
               disabled={simplify.isPending} onClick={() => simplify.mutate(!simplified)}
               className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg disabled:opacity-50">
-              <span className={`flex h-6 w-11 items-center rounded-full px-0.5 ${simplified ? "justify-end bg-teal-700" : "justify-start bg-slate-400"}`}>
-                <span className="size-5 rounded-full bg-white shadow-sm" /></span>
+              <span className={`flex h-6 w-11 items-center rounded-full px-0.5 ${simplified ? "justify-end bg-brand" : "justify-start bg-ink-2"}`}>
+                <span className="size-5 rounded-full bg-on-brand shadow-sm" /></span>
             </button> : <span className="text-sm text-ink-2">{simplified ? "On" : "Off"}</span>}
           </div>
           {organizer && <p className="hint">Combine debts across members or keep each share with its original payer.</p>}
@@ -182,7 +182,7 @@ function TripLedger({ detail }: { detail: TripDetail }) {
               <p className="text-xs text-ink-2">Paid {formatMoney(balance.paidPaise)} · Share {formatMoney(balance.sharePaise)}</p>
               <div className="flex flex-wrap gap-x-3">
                 {!archived && !member.departedAt && (member.isSelf || (organizer && !member.linked)) &&
-                  <button type="button" onClick={() => setContactId(member.id)} className="min-h-11 text-left text-xs font-semibold text-teal-800 hover:underline"
+                  <button type="button" onClick={() => setContactId(member.id)} className="min-h-11 text-left text-xs font-semibold text-brand hover:underline"
                     aria-label={`${member.paymentContact ? "Edit" : "Add"} payment details for ${member.name}`}>
                     {member.paymentContact ? "Edit payment details" : "Add payment details"}
                   </button>}
@@ -203,7 +203,7 @@ function TripLedger({ detail }: { detail: TripDetail }) {
         {stats.categories.length === 0 ? <p className="hint mt-3">Add a trip expense to see where the money went.</p> : stats.categories.map((c, i) => {
           const percent = c.amountPaise / stats.totalSpentPaise * 100;
           return <div className="mt-4" key={c.category}><div className="mb-1.5 flex items-baseline justify-between gap-2 text-sm"><span>{c.category}</span><span className="tnum font-semibold">{formatMoney(c.amountPaise)} <span className="text-xs font-normal text-ink-2">({Math.round(percent)}%)</span></span></div>
-            <div className="h-2 overflow-hidden rounded-full bg-sunken"><div className="h-full rounded-full" style={{ width: percent + "%", backgroundColor: ["#167166","#d47945","#5c72a5","#9c6687"][i % 4] }} /></div></div>;
+            <div className="h-2 overflow-hidden rounded-full bg-sunken"><div className="h-full rounded-full" style={{ width: percent + "%", backgroundColor: ["var(--color-brand)", "var(--color-accent)", "var(--color-warn)", "var(--color-gain)"][i % 4] }} /></div></div>;
         })}
       </section>
       <section className="panel p-5"><h2 className="font-semibold">Trip statistics</h2><dl className="mt-2 divide-y divide-rule">
@@ -283,7 +283,7 @@ function TripActivity({ detail, names }: { detail: TripDetail; names: Map<string
     {!entries.length && <p className="hint py-4">Add your first trip expense to start tracking everyone’s share.</p>}
     {entries.map(entry => "splits" in entry ? <details key={entry.id} id={`expense-${entry.id}`} className="group scroll-mt-16 border-b border-rule py-3 last:border-0">
       <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
-        <span className="rounded-xl bg-teal-50 p-2 text-teal-800"><ReceiptText className="size-4" /></span>
+        <span className="rounded-xl bg-brand-soft p-2 text-brand"><ReceiptText className="size-4" /></span>
         <div className="min-w-0 flex-1"><p className="break-words text-sm font-semibold">{entry.title}</p><p className="mt-0.5 break-words text-xs text-ink-2">{formatDate(entry.occurredAt)} · Paid by {names.get(entry.paidByMemberId)}{entry.expenseId && ` · ${paymentSource(entry)}`}</p>
           {entry.payment && !entry.expenseId && <p className="mt-1 text-xs font-medium text-warn">Pending in Expenses</p>}
         </div>
@@ -300,7 +300,7 @@ function TripActivity({ detail, names }: { detail: TripDetail; names: Map<string
           {save.error && save.variables?.path === linkPath(entry) && <p className="w-full text-xs text-alert" role="alert">{save.error.message}</p>}
         </> : <Button size="sm" onClick={() => setFiling(entry)}>Record in Expenses</Button>}
       </div>}
-    </details> : <div key={entry.id} className="flex items-center gap-3 border-b border-rule py-3 last:border-0"><span className="rounded-xl bg-indigo-50 p-2 text-indigo-700"><ArrowLeftRight className="size-4" /></span>
+    </details> : <div key={entry.id} className="flex items-center gap-3 border-b border-rule py-3 last:border-0"><span className="rounded-xl bg-accent-soft p-2 text-accent"><ArrowLeftRight className="size-4" /></span>
       <div className="min-w-0 flex-1"><p className="break-words text-sm font-semibold">{names.get(entry.fromMemberId)} paid {names.get(entry.toMemberId)}</p><p className="break-words text-xs text-ink-2">{formatDate(entry.occurredAt)} · Settlement{entry.note && ` · ${entry.note}`}</p>
         {entry.toMemberId === selfId && (entry.receivedAccountId ? <p className="mt-1 break-words text-xs text-gain">Credited to {reference?.accounts.find(a => a.id === entry.receivedAccountId)?.name ?? "your account"}</p>
           : !detail.trip.archivedAt && <Button size="sm" variant="ghost" onClick={() => setReceipt(entry)}>Add to account</Button>)}

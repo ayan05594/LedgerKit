@@ -28,8 +28,8 @@ export function RblXtraEstimator() {
     monthlyPointsUsed: points, monthlyWaiverUsedPaise: waiver, quarterSpendBeforePaise: money(quarter),
     yearSpendBeforePaise: money(year), welcomeEligible: welcome, smallOfflineUpi: upi }) : null;
   return <Panel><div className="space-y-4">
-    <h2 className="text-lg font-semibold">Estimate Fuel Points</h2>
-    <div className="grid gap-3 sm:grid-cols-2">
+    <h2 className="text-xl font-semibold tracking-tight">Estimate Fuel Points</h2>
+    <div className="grid gap-4 sm:grid-cols-2">
       <Field label="Purchase" htmlFor={id + "-purchase"}><Select id={id + "-purchase"} value={purchase} onChange={e => setPurchase(e.target.value as RblPurchase)}>
         <option value="listed">Fuel at a listed IndianOil terminal</option>
         <option value="unlisted">Fuel at an unlisted IndianOil terminal</option>
@@ -41,7 +41,7 @@ export function RblXtraEstimator() {
         <Input id={id + "-amount"} value={amount} inputMode="decimal" placeholder="0.00" onChange={e => setAmount(e.target.value)} />
       </Field>
     </div>
-    <details className="rounded-lg border border-rule p-3">
+    <details className="rounded-xl border border-rule bg-sunken/40 p-3 sm:p-4">
       <summary className="cursor-pointer text-sm font-medium">Prior spend, caps and eligibility</summary>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {purchase === "listed" && <Field label="Fuel points already earned this month" htmlFor={id + "-points"}><Input id={id + "-points"} type="number" min="0" max="2000" value={usedPoints} placeholder="0" onChange={e => setUsedPoints(e.target.value)} /></Field>}
@@ -53,11 +53,11 @@ export function RblXtraEstimator() {
       <label className="mt-3 flex items-start gap-2 text-sm"><input type="checkbox" checked={upi} onChange={e => setUpi(e.target.checked)} className="mt-1" />I paid a small offline merchant via RuPay UPI (prior-year turnover up to ₹20 lakh).</label>
     </details>
     {!valid && <p role="alert" className="text-sm text-alert">Check the amounts. The monthly limits are 2,000 fuel points and ₹200 of surcharge waivers.</p>}
-    {result && <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 rounded-lg bg-surface-2 p-4 text-sm" aria-live="polite">
+    {result && <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-2 rounded-2xl border border-brand/25 bg-gradient-to-br from-brand-soft to-surface p-4 text-sm sm:p-5 [&_dd]:text-right [&_dd]:tabular-nums" aria-live="polite">
       <dt>Purchase points</dt><dd>{result.purchasePoints.toLocaleString("en-IN")}</dd>
       {result.welcomePoints > 0 && <><dt>Welcome points</dt><dd>3,000</dd></>}
       {result.milestonePoints > 0 && <><dt>Quarterly milestone points</dt><dd>1,000</dd></>}
-      <dt className="font-semibold">Value towards IndianOil fuel</dt><dd className="font-semibold">{formatMoney(result.fuelValuePaise)}</dd>
+      <dt className="self-end pt-2 font-semibold text-brand">Value towards IndianOil fuel</dt><dd className="figure self-end pt-2 text-xl text-brand">{formatMoney(result.fuelValuePaise)}</dd>
       <dt>Value if redeemed elsewhere</dt><dd>{formatMoney(result.portalValuePaise)}</dd>
       {fuel && <><dt>Fuel surcharge waiver</dt><dd>{formatMoney(result.surchargeWaiverPaise)}</dd></>}
       {result.renewalFeeWaiverPaise > 0 && <><dt>Renewal fee waived before tax</dt><dd>{formatMoney(result.renewalFeeWaiverPaise)}</dd></>}
@@ -71,7 +71,7 @@ export function RblXtraEstimator() {
           RBL_XTRA_RESEARCH.excludedCategories, RBL_XTRA_RESEARCH.excludedMerchants].map(line => <li key={line}>{line}</li>)}
         <li>First-year and renewal fees are ₹1,500 plus GST. Redemption usually costs ₹99 plus GST. RBL waives the fee on qualifying IOCL conversions above 5,000 points.</li>
       </ul>
-      <div className="flex flex-wrap gap-x-4 gap-y-2">
+      <div className="flex flex-wrap gap-x-4 gap-y-2 font-medium text-brand">
         <a className="underline" href={RBL_XTRA_PRODUCT} target="_blank" rel="noreferrer">RBL product and station list</a>
         <a className="underline" href={RBL_XTRA_TERMS} target="_blank" rel="noreferrer">Card terms</a>
         <a className="underline" href="https://webassets.rbl.bank.in/document/Credit%20Cards/CardsScheduleCharges.pdf" target="_blank" rel="noreferrer">Schedule of charges</a>

@@ -18,11 +18,11 @@ export function TripLocation({ trip }: { trip: Trip }) {
   );
 }
 
-const avatarColors = ["bg-teal-100 text-teal-800", "bg-orange-100 text-orange-800", "bg-indigo-100 text-indigo-800", "bg-rose-100 text-rose-800"];
+const avatarColors = ["bg-brand-soft text-brand", "bg-warn-soft text-warn", "bg-accent-soft text-accent", "bg-gain-soft text-gain"];
 
 export function Avatar({ member, index }: { member: TripMember; index: number }) {
   const initials = member.name.trim().split(/\s+/).slice(0, 2).map((word) => Array.from(word)[0]).join("");
-  return <span aria-hidden="true" className={`inline-flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-white text-xs font-semibold uppercase ${avatarColors[index % avatarColors.length]}`}>{initials}</span>;
+  return <span aria-hidden="true" className={`inline-flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-surface text-xs font-semibold uppercase ${avatarColors[index % avatarColors.length]}`}>{initials}</span>;
 }
 
 export function TripMetric({ label, value, tone = "" }: { label: string; value: string; tone?: string }) {

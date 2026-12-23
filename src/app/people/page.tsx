@@ -73,18 +73,18 @@ export default function PeoplePage() {
     .reduce((s, b) => s + Math.abs(b.netPaise), 0);
 
   return (
-    <div className="space-y-4">
-      <header className="flex flex-wrap items-end justify-between gap-3">
+    <div className="space-y-5">
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-[1.375rem] font-semibold tracking-[-0.025em]">
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
             People
           </h1>
-          <p className="hint mt-0.5">
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-2">
             Money sent to and received from friends, family and anyone else. Gifts
             and your share of a split count as spending; loans do not.
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
           <Button size="sm" variant="ghost" onClick={() => setPersonOpen(true)}>
             <UserPlus className="size-3.5" />
             Add person
@@ -104,20 +104,16 @@ export default function PeoplePage() {
         </div>
       </header>
 
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-        <div className="panel p-4">
-          <p className="text-[0.8125rem] text-ink-2">Owed to you</p>
-          <p className="figure mt-1.5 text-[1.625rem] leading-none text-gain">
-            {formatMoney(owedToYou)}
-          </p>
+      <dl className="panel grid grid-cols-2 divide-x divide-rule overflow-hidden">
+        <div className="min-w-0 bg-linear-to-br from-gain-soft/75 to-surface p-4 sm:p-5">
+          <dt className="flex flex-wrap items-center gap-2 text-xs font-semibold text-ink-2"><ArrowDownLeft aria-hidden="true" className="size-4 text-gain" />Owed to you</dt>
+          <dd className="figure mt-3 break-words text-2xl leading-tight text-gain sm:text-3xl">{balances ? formatMoney(owedToYou) : "—"}</dd>
         </div>
-        <div className="panel p-4">
-          <p className="text-[0.8125rem] text-ink-2">You owe</p>
-          <p className="figure mt-1.5 text-[1.625rem] leading-none text-warn">
-            {formatMoney(youOwe)}
-          </p>
+        <div className="min-w-0 bg-linear-to-br from-warn-soft/70 to-surface p-4 sm:p-5">
+          <dt className="flex flex-wrap items-center gap-2 text-xs font-semibold text-ink-2"><ArrowUpRight aria-hidden="true" className="size-4 text-warn" />You owe</dt>
+          <dd className="figure mt-3 break-words text-2xl leading-tight text-warn sm:text-3xl">{balances ? formatMoney(youOwe) : "—"}</dd>
         </div>
-      </div>
+      </dl>
 
       {error ? (
         <Panel>
@@ -223,26 +219,26 @@ function PersonCard({
   const youOwe = netPaise < 0;
 
   return (
-    <article className="panel p-4">
+    <article className="panel flex min-w-0 flex-col p-4 sm:p-5">
       <div className="flex items-center gap-2.5">
         <span
-          className="flex size-9 shrink-0 items-center justify-center rounded-full text-[0.8125rem] font-semibold text-white"
-          style={{ background: person.colorHex }}
+          className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-rule text-[0.8125rem] font-semibold text-ink"
+          style={{ background: `color-mix(in srgb, ${person.colorHex} 18%, var(--color-surface))` }}
         >
           {initials(person.name)}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[0.9375rem] font-medium">{person.name}</p>
+          <h2 className="break-words text-base font-semibold">{person.name}</h2>
           <p className="text-[0.75rem] capitalize text-ink-3">{person.relation}</p>
         </div>
       </div>
 
       <p
         className={cn(
-          "figure mt-3 text-[1.375rem] leading-none",
+          "figure mt-4 break-words text-[1.375rem] leading-tight",
           owesYou && "text-gain",
           youOwe && "text-warn",
-          netPaise === 0 && "text-ink-3",
+          netPaise === 0 && "text-ink-2",
         )}
       >
         {netPaise === 0 ? "Settled up" : formatMoney(Math.abs(netPaise))}
@@ -264,7 +260,7 @@ function PersonCard({
         </Chip>
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-2">
+      <div className="mt-auto flex items-center justify-between gap-2 pt-3">
         <span className="text-[0.6875rem] text-ink-3">
           {transferCount} transfers
           {lastActivity && ` · last ${formatDate(lastActivity)}`}
@@ -298,7 +294,7 @@ function TransferLogRow({
     transfer.balanceTreatment ?? inferBalanceTreatment(transfer);
 
   return (
-    <li className="row-hover flex items-center gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-4">
+    <li className="row-hover grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-2.5 gap-y-1 px-3 py-3 sm:flex sm:items-center sm:gap-3 sm:px-4">
       <span
         className={cn(
           "flex size-8 shrink-0 items-center justify-center rounded-[9px]",
@@ -313,7 +309,7 @@ function TransferLogRow({
       </span>
 
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[0.875rem] font-medium">
+        <p className="break-words text-[0.875rem] font-semibold">
           {sent ? "Sent to" : "Received from"} {transfer.personName}
         </p>
         <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[0.75rem] text-ink-3">
@@ -343,29 +339,31 @@ function TransferLogRow({
       )}
       <span
         className={cn(
-          "shrink-0 text-[0.875rem] font-semibold tnum sm:text-[0.9375rem]",
+          "max-w-[36vw] break-words text-right text-sm font-semibold tnum sm:shrink-0 sm:text-[0.9375rem]",
           sent ? "text-ink" : "text-gain",
         )}
       >
         {sent ? "−" : "+"}
         {formatMoney(transfer.amountPaise)}
       </span>
-      <Button
-        variant="ghost"
-        size="icon"
-        aria-label="Edit transfer"
-        onClick={onEdit}
-      >
-        <Pencil className="size-3.5 text-ink-3" />
-      </Button>
-      <Button
-        variant="ghost"
-        size="icon"
-        aria-label="Remove transfer"
-        onClick={() => deleteTransfer.mutate(transfer.id)}
-      >
-        <Trash2 className="size-3.5 text-alert" />
-      </Button>
+      <div className="col-span-2 col-start-2 flex items-center justify-end gap-1 sm:contents">
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Edit transfer"
+          onClick={onEdit}
+        >
+          <Pencil className="size-3.5 text-ink-3" />
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Remove transfer"
+          onClick={() => deleteTransfer.mutate(transfer.id)}
+        >
+          <Trash2 className="size-3.5 text-alert" />
+        </Button>
+      </div>
     </li>
   );
 }

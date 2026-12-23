@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { issuerCardArt } from "@/components/cards/issuer-card-art";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -123,29 +124,27 @@ export default function CardDetailPage() {
 
       {/* -------------------------------------------------------- card face */}
       <div
-        className="flex flex-wrap items-end justify-between gap-4 rounded-[16px] p-5 text-white"
-        style={{
-          background: `linear-gradient(135deg, ${instrument.colorFrom} 0%, ${instrument.colorTo} 100%)`,
-        }}
+        className="flex min-h-[174px] flex-wrap items-end justify-between gap-5 rounded-[var(--radius-panel)] p-5 text-white sm:p-7"
+        style={issuerCardArt(instrument.colorFrom, instrument.colorTo)}
       >
         <div className="min-w-0">
-          <h1 className="text-[1.25rem] font-semibold tracking-[-0.02em]">
+          <h1 className="max-w-[34ch] break-words text-[clamp(1.6rem,3vw,2.5rem)] font-semibold leading-tight tracking-[-0.04em]">
             {instrument.name}
           </h1>
-          <p className="mt-1 text-[0.8125rem] text-white/70">
+          <p className="mt-1 text-[0.8125rem] text-white/90">
             {instrument.issuer} · {instrument.network.toUpperCase()} ·{" "}
             {instrument.kind} · pays in {instrument.rewardUnit}
           </p>
         </div>
-        <div className="flex gap-5 sm:gap-6">
+        <div className="flex flex-wrap gap-x-6 gap-y-2">
           <div>
-            <p className="text-[0.6875rem] text-white/65">spent this month</p>
+            <p className="text-[0.6875rem] text-white/90">spent this month</p>
             <p className="figure text-[1.25rem] sm:text-[1.375rem]">
               {formatMoneyShort(cardSummary?.netSpendPaise ?? 0)}
             </p>
           </div>
           <div>
-            <p className="text-[0.6875rem] text-white/65">
+            <p className="text-[0.6875rem] text-white/90">
               {rewardIsCalculable
                 ? rewardIsEstimate
                   ? "estimated back"
@@ -163,7 +162,7 @@ export default function CardDetailPage() {
 
       {instrument.isCatalogCard && research?.status === "Selectable" && <Link
         href={`/cards/calculator?card=${encodeURIComponent(research.name)}`}
-        className="btn btn-secondary btn-sm">Calculate a purchase reward</Link>}
+        className="btn btn-primary btn-sm">Calculate a purchase reward</Link>}
       <CardBillingDashboard instrumentId={id} />
 
       {sourceNote && (
@@ -298,23 +297,23 @@ export default function CardDetailPage() {
                     tickFormatter={(m: number) => monthName(m)}
                     tickLine={false}
                     axisLine={false}
-                    tick={{ fill: "#8B90A0", fontSize: 11 }}
+                    tick={{ fill: "var(--color-ink-2)", fontSize: 11 }}
                   />
                   <RTooltip
-                    cursor={{ fill: "#ECEEF2" }}
+                    cursor={{ fill: "var(--color-brand-soft)" }}
                     content={({ payload }) => {
                       const p = payload?.[0]?.payload as
                         | { month: number; rewardPaise: number; netPaise: number }
                         | undefined;
                       if (!p) return null;
                       return (
-                        <div className="rounded-lg bg-ink px-2.5 py-1.5 text-xs text-white">
+                        <div className="rounded-xl border border-rule-strong bg-surface px-3 py-2 text-xs font-medium text-ink shadow-lg">
                           <div>{monthName(p.month, true)}</div>
                           <div className="tnum">
                             {formatMoney(p.rewardPaise)}{" "}
                             {rewardIsEstimate ? "estimated" : "earned"}
                           </div>
-                          <div className="tnum text-white/60">
+                          <div className="tnum text-ink-2">
                             on {formatMoney(p.netPaise)}
                           </div>
                         </div>
@@ -324,7 +323,7 @@ export default function CardDetailPage() {
                   <Bar
                     dataKey="rewardPaise"
                     radius={[3, 3, 0, 0]}
-                    fill={instrument.colorFrom}
+                    fill="var(--color-brand)" maxBarSize={34}
                     isAnimationActive={!reduce}
                   />
                 </BarChart>

@@ -12,13 +12,36 @@ const schema = z.object({
   password: z.string().min(1),
 });
 
+const serviceUnavailable = "LedgerKit’s sign-in service is unavailable. Please try again shortly.";
+
 export async function POST(request: Request) {
   const parsed = schema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return fail("Enter a valid email and password.", 400);
 
-  const supabase = await createSupabaseServerClient();
-  const { data, error } = await supabase.auth.signInWithPassword(parsed.data);
-  if (error) return fail("Email or password is incorrect.", 401);
+  let supabase;
+  let data;
+  try {
+    supabase = await createSupabaseServerClient();
+    const result = await supabase.auth.signInWithPassword(parsed.data);
+    if (result.error) {
+      const { code, message, status } = result.error;
+      if (status === 429 || code === "over_request_rate_limit") {
+        return fail("Too many sign-in attempts. Please wait a few minutes and try again.", 429);
+      }
+      if (
+        code === "invalid_credentials" || code === "user_not_found" ||
+        code === "user_banned" || code === "email_not_confirmed" ||
+        (!code && message === "Invalid login credentials")
+      ) {
+        return fail("Sign-in failed. Check your email and password, and confirm your email if required.", 401);
+      }
+      // An invalid project key can also produce a 401 from the API gateway.
+      return fail(serviceUnavailable, 503);
+    }
+    data = result.data;
+  } catch {
+    return fail(serviceUnavailable, 503);
+  }
 
   const claimCompleted = hasCurrentCardOnboarding(data.user.app_metadata);
   let completed: boolean;

@@ -40,15 +40,14 @@ export default function AccountsPage() {
   const [expandedAccount, setExpandedAccount] = React.useState<string | null>(null);
 
   const balances = reference?.accountBalances ?? [];
-  const total = balances
-    .filter((b) => b.account.includeInTotals)
-    .reduce((s, b) => s + b.balancePaise, 0);
+  const includedAccounts = balances.filter(b => b.account.includeInTotals);
+  const total = includedAccounts.reduce((sum, b) => sum + b.balancePaise, 0);
 
   return (
     <div className="space-y-4">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[1.375rem] font-semibold tracking-[-0.025em]">
+          <h1 className="page-title">
             Accounts
           </h1>
           <p className="hint mt-0.5">
@@ -57,7 +56,7 @@ export default function AccountsPage() {
         </div>
         <Button
           size="sm"
-          variant="secondary"
+          variant="primary"
           onClick={() => {
             setEditing(null);
             setDialogOpen(true);
@@ -68,13 +67,13 @@ export default function AccountsPage() {
         </Button>
       </header>
 
-      <div className="panel p-5">
-        <p className="text-[0.8125rem] text-ink-2">Money on hand</p>
-        <p className="figure mt-1.5 text-[1.625rem] leading-none sm:text-[2rem]">
+      <div className="panel balance-summary p-5 sm:p-7">
+        <p className="flex items-center gap-2 text-sm font-medium text-brand"><Wallet className="size-4" aria-hidden />Money on hand</p>
+        <p className="figure mt-3 break-words text-3xl leading-none sm:text-5xl">
           {formatMoney(total)}
         </p>
         <p className="mt-2 text-[0.75rem] text-ink-3">
-          Across {balances.filter((b) => b.account.includeInTotals).length} accounts.
+          Across {includedAccounts.length} {includedAccounts.length === 1 ? "account" : "accounts"}.
         </p>
       </div>
 
@@ -102,17 +101,17 @@ export default function AccountsPage() {
       ) : (
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {balances.map((row) => (
-            <article key={row.account.id} className="panel min-w-0 p-4">
+            <article key={row.account.id} className="panel min-w-0 p-4 sm:p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span
                     className="flex size-9 shrink-0 items-center justify-center rounded-[9px]"
-                    style={{ background: `${row.account.colorHex}1a` }}
+                    style={{ backgroundColor: `color-mix(in srgb, ${row.account.colorHex} 16%, var(--color-surface))`, color: `color-mix(in srgb, ${row.account.colorHex} 35%, var(--color-ink))` }}
                   >
                     {row.account.kind === "cash" ? (
-                      <Wallet className="size-4" style={{ color: row.account.colorHex }} />
+                      <Wallet className="size-4" />
                     ) : (
-                      <Landmark className="size-4" style={{ color: row.account.colorHex }} />
+                      <Landmark className="size-4" />
                     )}
                   </span>
                   <div className="min-w-0">

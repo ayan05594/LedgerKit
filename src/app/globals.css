@@ -1,32 +1,69 @@
 @import "tailwindcss";
 
-/* ---------------------------------------------------------------- tokens */
-/* The chrome stays deliberately neutral so that the six issuer gradients on
-   the wallet rail are the only saturated colour on the page. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --color-paper: #f4f5f7;
+  --color-paper: #eef3f6;
   --color-surface: #ffffff;
-  --color-sunken: #eceef2;
-  --color-ink: #16181d;
-  --color-ink-2: #5a6072;
-  --color-ink-3: #8b90a0;
-  --color-rule: #e3e6ec;
-  --color-rule-strong: #ccd1db;
-  --color-gain: #05815e;
-  --color-gain-soft: #e4f4ee;
-  --color-warn: #b4530a;
-  --color-warn-soft: #fbeee2;
-  --color-alert: #b3261e;
-  --color-alert-soft: #fbeaea;
-  --color-accent: #2b3ba8;
-  --color-accent-soft: #e9ebf8;
+  --color-sunken: #e6edf2;
+  --color-ink: #122338;
+  --color-ink-2: #415468;
+  --color-ink-3: #53677a;
+  --color-rule: #cedbe3;
+  --color-rule-strong: #a7b9c5;
+  --color-brand: #006763;
+  --color-brand-soft: #d9f2ef;
+  --color-on-brand: #ffffff;
+  --color-accent: #4c51a8;
+  --color-accent-soft: #ebebfc;
+  --color-gain: #126744;
+  --color-gain-soft: #dff4e9;
+  --color-warn: #8f4c0c;
+  --color-warn-soft: #f9edda;
+  --color-alert: #ad3446;
+  --color-alert-soft: #fce7e9;
+  --color-scrim: #071421;
+  --color-night: #102337;
+  --color-canvas: var(--color-paper);
 
   --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  --radius-panel: 14px;
-  --radius-card: 16px;
+  --radius-panel: 18px;
+  --radius-card: 18px;
+}
+
+:root {
+  color-scheme: light;
+  --panel-shadow: 0 3px 10px -6px rgb(21 49 70 / 15%);
+  --ambient: rgb(39 171 166 / 8%);
+  --panel-edge: rgb(255 255 255 / 70%);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0a111c;
+  --color-surface: #131f2e;
+  --color-sunken: #1b2a3c;
+  --color-ink: #edf5fa;
+  --color-ink-2: #bbcad9;
+  --color-ink-3: #98adbf;
+  --color-rule: #2b3c4d;
+  --color-rule-strong: #495f72;
+  --color-brand: #69e4d7;
+  --color-brand-soft: #163a3c;
+  --color-on-brand: #072b2c;
+  --color-accent: #b9bbff;
+  --color-accent-soft: #2a2d48;
+  --color-gain: #79deb0;
+  --color-gain-soft: #16392e;
+  --color-warn: #f5c179;
+  --color-warn-soft: #3e3022;
+  --color-alert: #ff9baa;
+  --color-alert-soft: #422731;
+  --panel-shadow: 0 5px 18px -11px rgb(0 0 0 / 58%);
+  --ambient: rgb(34 163 170 / 9%);
+  --panel-edge: rgb(209 239 255 / 5%);
 }
 
 @layer base {
@@ -40,7 +77,10 @@
   }
 
   body {
-    background: var(--color-paper);
+    min-height: 100dvh;
+    background-color: var(--color-paper);
+    background-image: radial-gradient(ellipse 70% 24rem at 85% 0, var(--ambient), transparent);
+    background-repeat: no-repeat;
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-feature-settings: "cv05" 1, "ss01" 1;
@@ -55,7 +95,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-brand);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -89,11 +129,11 @@
 }
 
 @layer components {
-  /* Flat panel with a hairline, no shadow — the quiet ground the cards sit on */
   .panel {
     background: var(--color-surface);
     border: 1px solid var(--color-rule);
     border-radius: var(--radius-panel);
+    box-shadow: inset 0 1px var(--panel-edge), var(--panel-shadow);
   }
 
   .panel-head {
@@ -101,14 +141,14 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 14px 16px;
+    padding: 16px 18px;
     border-bottom: 1px solid var(--color-rule);
   }
 
   .panel-title {
     font-size: 0.9375rem;
-    font-weight: 600;
-    letter-spacing: -0.012em;
+    font-weight: 650;
+    letter-spacing: -0.02em;
   }
 
   .hint {
@@ -123,24 +163,37 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .page-title {
+    font-size: clamp(1.65rem, 3vw, 2.3rem);
+    font-weight: 660;
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+  }
+
+  .balance-summary {
+    background-color: var(--color-surface);
+    background-image: radial-gradient(ellipse at 100% 0, color-mix(in srgb, var(--color-brand) 12%, transparent), transparent 58%),
+      linear-gradient(120deg, var(--color-surface) 35%, color-mix(in srgb, var(--color-brand-soft) 27%, var(--color-surface)));
+  }
+
   /* Inputs */
   .field {
     width: 100%;
     background: var(--color-surface);
     border: 1px solid var(--color-rule-strong);
-    border-radius: 9px;
+    border-radius: 10px;
     padding: 9px 11px;
     font-size: 0.9375rem;
     color: var(--color-ink);
     transition: border-color 0.14s ease, box-shadow 0.14s ease;
   }
   .field:hover:not(:disabled) {
-    border-color: #b6bcca;
+    border-color: var(--color-ink-3);
   }
   .field:focus {
     outline: none;
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px var(--color-accent-soft);
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 3px var(--color-brand-soft);
   }
   .field:disabled {
     background: var(--color-sunken);
@@ -182,11 +235,12 @@
   }
 
   .btn-primary {
-    background: var(--color-ink);
-    color: #fff;
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 14%), 0 2px 5px color-mix(in srgb, var(--color-brand) 12%, transparent);
   }
   .btn-primary:hover:not(:disabled) {
-    background: #2a2d36;
+    background: color-mix(in srgb, var(--color-brand) 90%, var(--color-ink));
   }
 
   .btn-secondary {
@@ -214,7 +268,7 @@
   }
   .btn-danger:hover:not(:disabled) {
     background: var(--color-alert-soft);
-    border-color: #eab9b6;
+    border-color: var(--color-alert);
   }
 
   .btn-sm {
@@ -279,13 +333,13 @@
     background: var(--color-sunken);
   }
   .option[data-selected="true"] {
-    border-color: var(--color-ink);
-    background: var(--color-ink);
-    color: #fff;
+    border-color: var(--color-brand);
+    background: var(--color-brand-soft);
+    color: var(--color-brand);
   }
 
   .row-hover:hover {
-    background: #fafbfc;
+    background: color-mix(in srgb, var(--color-brand-soft) 35%, var(--color-surface));
   }
 
   .sr-only {
@@ -354,18 +408,6 @@
 }
 .anim-fade {
   animation: lk-fade-in 0.18s ease;
-}
-
-/* Touch targets and no sticky :hover states on a phone. */
-@media (hover: none) {
-  .btn:hover:not(:disabled),
-  .option:hover,
-  .row-hover:hover {
-    background-color: inherit;
-  }
-  .btn-primary:hover:not(:disabled) {
-    background: var(--color-ink);
-  }
 }
 
 @media (max-width: 639px), (pointer: coarse) {

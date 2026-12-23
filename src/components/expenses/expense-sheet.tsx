@@ -525,7 +525,7 @@ export function ExpenseSheet({
     >
       <div className="space-y-5">
         {tripHref && (
-          <div className="rounded-xl bg-teal-50 p-3 text-sm text-teal-900">
+          <div className="rounded-xl border border-brand/20 bg-brand-soft p-3 text-sm text-brand">
             This charge uses the purchase details recorded in Trips. Track the split and repayments in the trip.
             <Link href={tripHref} onClick={() => onOpenChange(false)} className="ml-1 font-semibold underline">View trip split</Link>
           </div>

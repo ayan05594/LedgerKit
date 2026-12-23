@@ -171,7 +171,7 @@ export function Segmented<T extends string>({
               "flex items-center justify-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-[0.8125rem] font-medium transition-colors",
               fullWidth && "min-w-0 flex-1",
               active
-                ? "bg-surface text-ink shadow-[0_1px_2px_rgba(16,24,40,0.06)]"
+                ? "bg-surface text-brand shadow-sm"
                 : "text-ink-2 hover:text-ink",
               o.disabled && "cursor-not-allowed opacity-45 hover:text-ink-2",
             )}
@@ -206,11 +206,11 @@ export function Switch({
       disabled={disabled}
       className={cn(
         "relative h-[22px] w-[38px] shrink-0 rounded-full border border-transparent transition-colors",
-        checked ? "bg-ink" : "bg-rule-strong",
+        checked ? "bg-brand" : "bg-rule-strong",
         disabled && "opacity-50",
       )}
     >
-      <SwitchPrimitive.Thumb className="block size-[18px] translate-x-0.5 rounded-full bg-white transition-transform data-[state=checked]:translate-x-[18px]" />
+      <SwitchPrimitive.Thumb className="block size-[18px] translate-x-0.5 rounded-full bg-surface transition-transform data-[state=checked]:translate-x-[18px] data-[state=checked]:bg-on-brand" />
     </SwitchPrimitive.Root>
   );
 }
@@ -295,7 +295,7 @@ export function Sheet({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="anim-fade fixed inset-0 z-50 bg-ink/30 backdrop-blur-[2px]" />
+        <DialogPrimitive.Overlay className="anim-fade fixed inset-0 z-50 bg-scrim/55 backdrop-blur-[3px]" />
         <DialogPrimitive.Content
           style={{ ["--sheet-w" as string]: width }}
           className={cn(
@@ -366,7 +366,7 @@ export function Dialog({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="anim-fade fixed inset-0 z-50 bg-ink/25 backdrop-blur-[2px]" />
+        <DialogPrimitive.Overlay className="anim-fade fixed inset-0 z-50 bg-scrim/55 backdrop-blur-[3px]" />
         <DialogPrimitive.Content
           style={{ maxWidth: width }}
           className="anim-dialog fixed left-1/2 top-1/2 z-50 flex max-h-[88dvh] w-[calc(100%-1.5rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-[14px] border border-rule bg-surface sm:w-[calc(100%-2rem)]"
@@ -421,7 +421,7 @@ export function Tooltip({
           side={side}
           sideOffset={6}
           collisionPadding={12}
-          className="anim-fade z-50 max-w-[280px] rounded-lg bg-ink px-2.5 py-1.5 text-xs leading-relaxed text-white"
+          className="anim-fade z-50 max-w-[280px] rounded-lg bg-ink px-2.5 py-1.5 text-xs leading-relaxed text-surface"
         >
           {content}
           <TooltipPrimitive.Arrow className="fill-ink" />

@@ -1,5 +1,7 @@
 "use client";
 
+import { ThemeToggle } from "@/components/shell/appearance";
+
 import * as React from "react";
 import {
   ArrowRight,
@@ -77,9 +79,7 @@ export default function CardOnboardingPage() {
                   Which credit cards do you use?
                 </h1>
               </div>
-              <span className="shrink-0 rounded-full border border-rule-strong bg-paper px-3 py-1 text-[0.6875rem] font-medium text-ink-2">
-                Final step
-              </span>
+              <ThemeToggle compact />
             </div>
             <div
               role="progressbar"
@@ -186,7 +186,7 @@ export default function CardOnboardingPage() {
 
 function OnboardingIntro({ onSignOut }: { onSignOut: () => void }) {
   return (
-    <aside className="relative overflow-hidden bg-ink px-5 py-5 text-white sm:px-8 lg:flex lg:min-h-dvh lg:flex-col lg:px-10 lg:py-8">
+    <aside className="relative overflow-hidden bg-night px-5 py-5 text-white sm:px-8 lg:flex lg:min-h-dvh lg:flex-col lg:px-10 lg:py-8">
       <div
         className="pointer-events-none absolute -right-24 top-28 size-80 rounded-full bg-accent/35 blur-3xl"
         aria-hidden
@@ -198,7 +198,7 @@ function OnboardingIntro({ onSignOut }: { onSignOut: () => void }) {
 
       <div className="relative flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-[10px] bg-white text-ink shadow-sm">
+          <span className="flex size-9 items-center justify-center rounded-[10px] bg-[#83dfd4] text-night shadow-sm">
             <Wallet className="size-4" aria-hidden />
           </span>
           <div>

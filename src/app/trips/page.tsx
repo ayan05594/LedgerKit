@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import cover from "@/components/trips/trip-cover.module.css";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, Compass, Luggage, Plus } from "lucide-react";
@@ -21,17 +22,16 @@ export default function TripsPage() {
   const share = cards.reduce((sum, card) => sum + card.selfSharePaise, 0);
   return (
     <div className="space-y-5">
-      <header className="relative isolate overflow-hidden rounded-2xl bg-teal-950 text-white">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: 'linear-gradient(90deg, rgba(8,32,32,.94), rgba(8,32,32,.69) 42%, rgba(8,32,32,.12)), url(/trips/alpine-lake.webp)' }} />
-        <div className="max-w-lg px-6 py-8 sm:px-9 sm:py-10">
-          <h1 className="flex items-center gap-3 text-4xl font-semibold tracking-tight">Trips <span className="rounded border border-white/40 px-1.5 py-0.5 text-[10px] font-semibold tracking-widest text-white">PRO</span></h1>
-          <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/90">Track group spending, split the bill and settle up with your travel companions.</p>
-          <Button className="mt-5" onClick={() => setCreating(true)}><Plus className="size-4" />Create trip</Button>
+      <header className={`panel overflow-hidden ${cover.cover}`}>
+        <div className="relative max-w-lg px-5 py-6 sm:px-8 sm:py-9">
+          <h1 className="flex items-center gap-3 text-4xl font-semibold tracking-tight sm:text-5xl">Trips <span className="rounded-full border border-brand/35 bg-brand-soft px-2 py-0.5 text-[10px] font-semibold tracking-widest text-brand">PRO</span></h1>
+          <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink-2">Track group spending, split the bill and settle up with your travel companions.</p>
+          <Button variant="primary" className="mt-5" onClick={() => setCreating(true)}><Plus className="size-4" />Create trip</Button>
         </div>
       </header>
       {all.length > 0 && <div role="group" aria-label="Trip status" className="inline-flex rounded-xl border border-rule bg-surface p-1">
         {[false, true].map(state => <button key={String(state)} type="button" aria-pressed={archived === state}
-          onClick={() => setArchived(state)} className="rounded-lg px-4 py-2 text-sm font-semibold text-ink-2 aria-pressed:bg-teal-950 aria-pressed:text-white">
+          onClick={() => setArchived(state)} className="rounded-lg px-4 py-2 text-sm font-semibold text-ink-2 aria-pressed:bg-brand aria-pressed:text-on-brand">
           {state ? "Archived" : "Active"} ({all.filter(card => Boolean(card.trip.archivedAt) === state).length})
         </button>)}
       </div>}
@@ -39,7 +39,7 @@ export default function TripsPage() {
         <div className="panel"><DataLoadError title="Trips could not be loaded" error={trips.error} onRetry={trips.refetch} isRetrying={trips.isFetching} /></div>
       ) : cards.length === 0 ? (
         <section className="panel flex items-start gap-4 p-5 sm:p-7">
-          <span className="rounded-xl bg-teal-50 p-3 text-teal-800"><Compass className="size-6" /></span>
+          <span className="rounded-xl bg-brand-soft p-3 text-brand"><Compass className="size-6" /></span>
           <div><h2 className="font-semibold">{archived ? "No archived trips" : all.length ? "No active trips" : "Your first trip"}</h2>
             <p className="hint mt-1">{archived ? "Trips you archive appear here." : "Create a trip to start logging shared expenses."}</p></div>
         </section>
@@ -54,19 +54,19 @@ export default function TripsPage() {
             <h2 className="mb-3 text-lg font-semibold">Your trips <span className="ml-1 text-sm font-normal text-ink-2">({cards.length})</span></h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {cards.map((card) => (
-                <article key={card.trip.id} className="panel group min-w-0 transition-colors hover:border-teal-600">
+                <article key={card.trip.id} className="panel group min-w-0 overflow-hidden transition-colors hover:border-brand/60">
                   <Link href={`/trips/${encodeURIComponent(card.trip.id)}`} className="block rounded-xl px-4 pt-4 sm:px-5 sm:pt-5">
                   <div className="flex items-start justify-between gap-3"><div className="flex min-w-0 items-start gap-3">
-                    <span className="rounded-xl bg-teal-50 p-2.5 text-teal-800"><Luggage className="size-5" /></span>
+                    <span className="rounded-xl bg-brand-soft p-2.5 text-brand"><Luggage className="size-5" /></span>
                     <div className="min-w-0"><h3 className="mb-1.5 break-words font-semibold">{card.trip.name}</h3><div className="text-ink-2"><TripLocation trip={card.trip} /></div></div>
-                  </div><ArrowUpRight className="size-4 shrink-0 text-ink-3 group-hover:text-teal-800" /></div>
+                  </div><ArrowUpRight className="size-4 shrink-0 text-ink-3 group-hover:text-brand" /></div>
                   <div className="mt-5 flex flex-wrap items-end justify-between gap-2 border-t border-rule pt-3"><div><p className="text-xs text-ink-2">Group spending</p><p className="figure text-xl">{formatMoney(card.totalSpentPaise)}</p></div>
-                    <div className="flex items-center gap-2"><div className="flex -space-x-2">{card.members.map((m, i) => <Avatar key={m.id} member={m} index={i} />)}</div><span className="text-xs text-ink-2">{card.memberCount} {card.memberCount === 1 ? "member" : "members"}</span></div>
+                    <div className="flex items-center gap-2"><div className="flex -space-x-2">{card.members.slice(0, 3).map((m, i) => <Avatar key={m.id} member={m} index={i} />)}</div><span className="text-xs text-ink-2">{card.memberCount} {card.memberCount === 1 ? "member" : "members"}</span></div>
                   </div>
                   </Link>
                   <Link href={`/trips/${encodeURIComponent(card.trip.id)}#my-expenses`}
                     aria-label={`My expenses for ${card.trip.name}, your share ${formatMoney(card.selfSharePaise)}`}
-                    className="mt-2 flex min-h-11 items-center justify-between gap-2 rounded-b-xl bg-teal-50/60 px-4 text-sm font-medium text-teal-900 hover:bg-teal-50 sm:px-5">
+                    className="mt-2 flex min-h-11 items-center justify-between gap-2 rounded-b-xl bg-brand-soft/60 px-4 text-sm font-medium text-brand hover:bg-brand-soft sm:px-5">
                     My expenses <span className="flex items-center gap-1.5"><span className="text-xs font-normal">Your share</span><span className="tnum">{formatMoney(card.selfSharePaise)}</span><ArrowUpRight aria-hidden="true" className="size-3.5" /></span>
                   </Link>
                 </article>

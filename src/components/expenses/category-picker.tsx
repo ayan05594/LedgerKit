@@ -23,7 +23,7 @@ export function CategoryIcon({
   )[name];
   const Resolved = Component ?? Icons.Circle;
   return (
-    <Resolved className={className} style={color ? { color } : undefined} />
+    <Resolved className={className} style={color ? { color: `color-mix(in srgb, ${color} 40%, var(--color-ink))` } : undefined} />
   );
 }
 
@@ -145,16 +145,15 @@ function CategoryChip({
       className={cn(
         "flex items-center gap-1.5 rounded-[8px] border px-2 py-1.5 text-[0.8125rem] font-medium transition-colors",
         selected
-          ? "border-ink bg-ink text-white"
+          ? "border-brand bg-brand text-on-brand"
           : "border-rule-strong bg-surface text-ink-2 hover:bg-sunken hover:text-ink",
       )}
     >
       <CategoryIcon
         name={category.icon}
-        className={cn("size-3.5", selected && "text-white")}
+        className="size-3.5"
       />
       <span
-        style={!selected ? { color: category.colorHex } : undefined}
         className="whitespace-nowrap"
       >
         {category.name}

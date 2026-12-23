@@ -117,22 +117,14 @@ export default function ExpensesPage() {
     <div className="space-y-4">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-[1.375rem] font-semibold tracking-[-0.025em]">
+          <h1 className="page-title">
             Expenses
           </h1>
           <p className="hint mt-0.5">
             {error
               ? "Could not load expenses"
               : rows
-              ? `${rows.length} ${rows.length === 1 ? "expense" : "expenses"} · ${formatMoney(totals.net)} net · ${
-                  totals.manualRewardCount > 0
-                    ? totals.reward > 0
-                      ? `${formatMoney(totals.reward)} automated rewards`
-                      : "rewards need a statement check"
-                    : totals.estimatedRewardCount > 0
-                      ? `${formatMoney(totals.reward)} estimated rewards`
-                    : `${formatMoney(totals.reward)} earned back`
-                }`
+              ? `${rows.length} ${rows.length === 1 ? "expense" : "expenses"} in this view`
               : "Loading"}
           </p>
         </div>
@@ -264,6 +256,29 @@ export default function ExpensesPage() {
           </div>
       </div>
 
+      {!!rows?.length && !error && (
+        <section aria-label="Expense totals" className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+          <Total label="Net spend" value={formatMoney(totals.net)} strong />
+          <Total label="Gross" value={formatMoney(totals.gross)} />
+          <Total
+            label={
+              totals.manualRewardCount > 0
+                ? "Automated rewards"
+                : totals.estimatedRewardCount > 0
+                  ? "Estimated rewards"
+                  : "Earned back"
+            }
+            value={
+              totals.manualRewardCount > 0 && totals.reward === 0
+                ? "Check statements"
+                : formatMoney(totals.reward)
+            }
+            tone="gain"
+          />
+          <Total label="Owed to you" value={formatMoney(totals.owed)} tone="warn" />
+        </section>
+      )}
+
       {/* ----------------------------------------------------------- table */}
       <Panel bodyClassName="p-0">
         {error ? (
@@ -328,28 +343,8 @@ export default function ExpensesPage() {
         )}
       </Panel>
 
-      {rows && rows.length > 0 && (
+      {!!rows?.length && (totals.manualRewardCount > 0 || totals.estimatedRewardCount > 0) && (
         <div className="space-y-2.5">
-          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
-            <Total label="Gross" value={formatMoney(totals.gross)} />
-            <Total label="Net spend" value={formatMoney(totals.net)} strong />
-            <Total
-              label={
-                totals.manualRewardCount > 0
-                  ? "Automated rewards"
-                  : totals.estimatedRewardCount > 0
-                    ? "Estimated rewards"
-                    : "Earned back"
-              }
-              value={
-                totals.manualRewardCount > 0 && totals.reward === 0
-                  ? "Check statements"
-                  : formatMoney(totals.reward)
-              }
-              tone="gain"
-            />
-            <Total label="Owed to you" value={formatMoney(totals.owed)} tone="warn" />
-          </div>
           {totals.manualRewardCount > 0 && (
             <div className="flex items-start gap-2 rounded-[10px] border border-accent/20 bg-accent-soft px-3 py-2.5 text-[0.75rem] leading-relaxed text-ink-2">
               <BookOpen className="mt-0.5 size-3.5 shrink-0 text-accent" aria-hidden />
@@ -515,7 +510,7 @@ function ExpenseListRow({ row, onOpen }: { row: ExpenseRow; onOpen: () => void }
       </button>
       {tripHref && (
         <Link href={tripHref} aria-label={`View trip split for ${title}`}
-          className="mb-2.5 ml-14 inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-2.5 py-1 text-xs font-medium text-teal-800 hover:underline sm:ml-16">
+          className="mb-2.5 ml-14 inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-medium text-brand hover:underline sm:ml-16">
           <Luggage className="size-3.5" />View trip split
         </Link>
       )}
@@ -535,14 +530,14 @@ function Total({
   strong?: boolean;
 }) {
   return (
-    <div className="panel p-3">
-      <p className="text-[0.75rem] text-ink-2">{label}</p>
+    <div className={cn("panel min-w-0 px-3.5 py-3 sm:p-4", strong && "balance-summary")}>
+      <p className="text-xs font-medium text-ink-2">{label}</p>
       <p
         className={cn(
-          "figure mt-1 text-[1.125rem]",
+          "figure mt-1.5 break-words text-lg leading-tight",
           tone === "gain" && "text-gain",
           tone === "warn" && "text-warn",
-          strong && "text-[1.25rem]",
+          strong && "text-xl text-brand",
         )}
       >
         {value}
