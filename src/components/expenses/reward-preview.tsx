@@ -20,6 +20,7 @@ export function RewardPreviewPanel({
   preview,
   loading,
   cardName,
+  catalogueName,
   automated = true,
   estimated = false,
   officialUrl,
@@ -27,6 +28,7 @@ export function RewardPreviewPanel({
   preview: RewardPreview | null;
   loading: boolean;
   cardName: string;
+  catalogueName?: string;
   automated?: boolean;
   estimated?: boolean;
   officialUrl?: string;
@@ -45,13 +47,17 @@ export function RewardPreviewPanel({
           <div className="min-w-0 flex-1">
             <p className="text-[0.75rem] font-medium text-ink-2">Reward tracking</p>
             <p className="mt-0.5 text-[0.9375rem] font-semibold text-ink">
-              Not calculated by LedgerKit
+              Record the statement reward
             </p>
             <p className="mt-1 text-[0.75rem] leading-relaxed text-ink-2">
               Check {cardName ? `${cardName}'s` : "the card's"} issuer statement for
               points or cashback. This expense is excluded from automated reward
               totals.
             </p>
+            {catalogueName && <a href={`/cards/calculator?card=${encodeURIComponent(catalogueName)}`}
+              target="_blank" rel="noreferrer" className="mr-4 mt-2 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline">
+              Estimate a purchase <ExternalLink className="size-3" aria-hidden /><span className="sr-only"> (opens in a new tab)</span>
+            </a>}
             {officialUrl && (
               <a
                 href={officialUrl}

@@ -50,6 +50,8 @@ export default function CardsPage() {
             month.
           </p>
         </div>
+        <div className="flex flex-wrap gap-2">
+        <Link href="/cards/calculator" className="btn btn-primary btn-sm">Reward calculator</Link>
         <Link
           href="/settings#my-cards"
           className="btn btn-secondary btn-sm"
@@ -57,6 +59,7 @@ export default function CardsPage() {
           <SlidersHorizontal className="size-3.5" />
           Manage cards
         </Link>
+        </div>
       </header>
 
       <CardBillingDashboard compact />

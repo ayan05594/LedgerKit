@@ -1,4 +1,7 @@
 import assert from "node:assert/strict";
+import { RBL_XTRA_ID, RBL_XTRA_RULES } from "../src/data/rbl-xtra";
+import { evaluateExpense, newCapLedger, type EngineExpense } from "../src/lib/rewards/engine";
+import { estimateRblXtra } from "../src/lib/rewards/rbl-xtra-estimate";
 import { readFileSync } from "node:fs";
 import {
   CREDIT_CARD_CATALOG,
@@ -178,7 +181,7 @@ const estimatedCatalogCards = CREDIT_CARD_INSTRUMENT_SEEDS
   .sort();
 assert.deepEqual(
   estimatedCatalogCards,
-  ["card-flipkart-axis", "card-hdfc-millennia-cc", "card-slice-rupay"],
+  [RBL_XTRA_ID, "card-flipkart-axis", "card-hdfc-millennia-cc", "card-slice-rupay"].sort(),
   "only maintained partial calculators may produce estimates",
 );
 const officialHostAliases = new Map<string, Set<string>>(
@@ -248,7 +251,7 @@ for (const card of CREDIT_CARD_INSTRUMENT_SEEDS.filter(
 }
 assert.equal(
   CREDIT_CARD_CATALOG_VERSION,
-  "india-2026-09-10-v8",
+  "india-2026-12-23-v9",
   "the workbook research import must invalidate an older catalogue sync marker",
 );
 assert.equal(CREDIT_CARD_RESEARCH_VERSION, "2026-09-09-second-pass");
@@ -579,6 +582,41 @@ assert.match(
   "Flipkart Axis calculations must remain labelled as estimates",
 );
 
+{
+  const card = CREDIT_CARD_INSTRUMENT_SEEDS.find(row => row.id === RBL_XTRA_ID)!;
+  assert.equal(card.annualFeePaise, 150_000);
+  assert.equal(card.rewardUnit, "Fuel Points");
+  const ledger = newCapLedger();
+  const instrument = { ...card, statementDay: 1, overallCapUnits: null, overallCapPeriod: "none" as const, excludedCategories: [], defaultFlags: {} };
+  const purchase: EngineExpense = { id: "fixture", eligiblePaise: 10_000, occurredAt: "2026-12-23", categorySlug: "fuel",
+    merchantSlug: "rbl-listed-indianoil", paymentAppSlug: null, channel: "offline", flags: {} };
+  const earn = (change: Partial<EngineExpense>) => evaluateExpense(instrument, RBL_XTRA_RULES, { ...purchase, ...change }, ledger);
+  assert.equal(earn({ eligiblePaise: 9_999 }).unitsMilli, 0);
+  assert.equal(earn({ eligiblePaise: 1_330_000 }).unitsMilli, 1_995_000);
+  assert.equal(earn({}).valuePaise, 250);
+  assert.equal(earn({}).valuePaise, 0);
+  assert.equal(earn({ occurredAt: "2027-01-01" }).unitsMilli, 15_000);
+  assert.equal(earn({ merchantSlug: null }).unitsMilli, 0);
+  assert.equal(earn({ merchantSlug: "non-indianoil-fuel" }).unitsMilli, 2_000);
+  assert.equal(earn({ categorySlug: "dining-out", merchantSlug: null, eligiblePaise: 19_999 }).unitsMilli, 2_000);
+  assert.equal(earn({ categorySlug: "trains" }).valuePaise, 0);
+  assert.equal(earn({ categorySlug: "rent", occurredAt: "2026-11-30" }).valuePaise, 0);
+  assert.equal(earn({ categorySlug: "rent", occurredAt: "2026-12-01" }).unitsMilli, 2_000);
+  assert.equal(earn({ eligiblePaise: 199_999, flags: { rblSmallMerchantUpi: true }, channel: "upi", occurredAt: "2027-01-01" }).valuePaise, 0);
+  assert.equal(earn({ eligiblePaise: 200_000, flags: { rblSmallMerchantUpi: true }, channel: "upi", occurredAt: "2027-01-01" }).unitsMilli, 300_000);
+  assert.equal(earn({ flags: { rblExcludedSpend: true }, occurredAt: "2027-01-01" }).valuePaise, 0);
+  const scenario = { purchase: "listed" as const, amountPaise: 50_000, monthlyPointsUsed: 1_990,
+    monthlyWaiverUsedPaise: 19_600, quarterSpendBeforePaise: 7_450_000, yearSpendBeforePaise: 27_450_000,
+    welcomeEligible: true, smallOfflineUpi: false };
+  assert.deepEqual(estimateRblXtra(scenario), { purchasePoints: 10, milestonePoints: 1000, welcomePoints: 0,
+    points: 1010, fuelValuePaise: 50_500, portalValuePaise: 10_100, surchargeWaiverPaise: 400, renewalFeeWaiverPaise: 150_000 });
+  assert.equal(estimateRblXtra({ ...scenario, amountPaise: 50_001 }).welcomePoints, 3_000);
+  assert.equal(estimateRblXtra({ ...scenario, quarterSpendBeforePaise: 7_500_000 }).milestonePoints, 0);
+  assert.equal(estimateRblXtra({ ...scenario, smallOfflineUpi: true }).points, 0);
+  for (const amountPaise of [49_999, 400_001]) assert.equal(estimateRblXtra({ ...scenario, amountPaise }).surchargeWaiverPaise, 0);
+  assert.equal(estimateRblXtra({ ...scenario, amountPaise: 400_000, monthlyWaiverUsedPaise: 0 }).surchargeWaiverPaise, 4000);
+  assert.equal(estimateRblXtra({ ...scenario, purchase: "unlisted" }).purchasePoints, 0);
+}
 console.log(
   `credit-card catalogue: ${CREDIT_CARD_INSTRUMENT_SEEDS.length} unique projected cards (${CREDIT_CARD_INSTRUMENT_SEEDS.filter(({ availability }) => availability !== "discontinued").length} selectable)`,
 );

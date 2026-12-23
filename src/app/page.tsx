@@ -155,7 +155,7 @@ export default function DashboardPage() {
               Back to this month
             </Button>
           )}
-          <Button size="sm" variant="secondary" onClick={sheet.openNew}>
+          <Button className="hidden lg:inline-flex" size="sm" variant="secondary" onClick={sheet.openNew}>
             <Receipt className="size-3.5" />
             Add expense
           </Button>

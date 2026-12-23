@@ -883,6 +883,7 @@ export function ExpenseSheet({
             preview={preview}
             loading={previewing}
             cardName={selectedCard?.shortName ?? ""}
+            catalogueName={selectedCard?.isCatalogCard && selectedCard.availability !== "discontinued" ? selectedCard.name : undefined}
             automated={!selectedCard || rewardIsCalculable}
             estimated={rewardIsEstimate}
             officialUrl={selectedCard?.officialUrl || undefined}

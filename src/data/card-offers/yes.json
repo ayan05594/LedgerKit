@@ -1,0 +1,549 @@
+{
+  "YES BANK MARQUEE Credit Card": {
+    "source": "https://pri1.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/marquee-credit-card",
+    "perks": [
+      "From 15 June 2026, insurance, education, railway, toll and ferry payments are excluded, along with fuel, wallets, rent, cash advances and EMI transactions.",
+      "Eligible BookMyShow buy-one-get-one tickets receive up to ₹800 each, on up to three tickets per month."
+    ],
+    "offers": [
+      {
+        "label": "Eligible online shopping outside select categories",
+        "kind": "points",
+        "rate": 36,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "cap": 100000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible offline shopping outside select categories",
+        "kind": "points",
+        "rate": 18,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Eligible utility bill, merchant code 4900",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "cap": 1250,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible cable, pay TV or streaming, merchant code 4899",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      }
+    ]
+  },
+  "YES BANK RESERV Credit Card": {
+    "source": "https://pri1.yes.bank.in/personal-banking/cards/credit-card/reserv-credit-card",
+    "perks": [
+      "From 15 June 2026, insurance, education, railway, toll and ferry payments are excluded, along with fuel, wallets, rent, cash advances and EMI transactions.",
+      "UPI payments are excluded. The card also offers a qualifying 25% BookMyShow discount."
+    ],
+    "offers": [
+      {
+        "label": "Eligible online shopping outside select categories",
+        "kind": "points",
+        "rate": 24,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "cap": 36000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible offline shopping outside select categories",
+        "kind": "points",
+        "rate": 12,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Eligible utility bill, merchant code 4900",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "cap": 750,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible cable, pay TV or streaming, merchant code 4899",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      }
+    ]
+  },
+  "YES BANK ACE Credit Card": {
+    "source": "https://pri1.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/ace-credit-card",
+    "perks": [
+      "From 15 June 2026, insurance, education, railway, toll and ferry payments are excluded, along with fuel, wallets, rent, cash advances and EMI transactions.",
+      "UPI and jewellery purchases are excluded from earning. Select categories have a lower rate even when bought online."
+    ],
+    "offers": [
+      {
+        "label": "Eligible online shopping outside select categories",
+        "kind": "points",
+        "rate": 8,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "cap": 5000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible offline shopping outside select categories",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Eligible utility bill, merchant code 4900",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "cap": 150,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible cable, pay TV or streaming, merchant code 4899",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      }
+    ]
+  },
+  "YES ELITE+ Credit Card": {
+    "source": "https://www.yes.bank.in/sites/yesbank/personal-banking/yes-individual/cards/credit-cards/elite-plus-credit-card",
+    "perks": [
+      "From 15 June 2026, insurance, education, railway, toll and ferry payments are excluded, along with fuel, wallets, rent, cash advances and EMI transactions.",
+      "Jewellery is excluded. Eligible utilities coded 4900 have a separate 300-point statement ceiling."
+    ],
+    "offers": [
+      {
+        "label": "Eligible online shopping outside select categories",
+        "kind": "points",
+        "rate": 12,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "cap": 12000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible offline shopping outside select categories",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Eligible utility bill, merchant code 4900",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "cap": 300,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible cable, pay TV or streaming, merchant code 4899",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      }
+    ]
+  },
+  "YES SELECT Credit Card": {
+    "source": "https://www.yes.bank.in/sites/yesbank/personal-banking/yes-individual/cards/credit-cards/select-credit-card",
+    "perks": [
+      "From 15 June 2026, insurance, education, railway, toll and ferry payments are excluded, along with fuel, wallets, rent, cash advances and EMI transactions.",
+      "Jewellery is excluded. Eligible utilities coded 4900 have a separate 150-point statement ceiling."
+    ],
+    "offers": [
+      {
+        "label": "Eligible online shopping outside select categories",
+        "kind": "points",
+        "rate": 8,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "cap": 5000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible offline shopping outside select categories",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Eligible utility bill, merchant code 4900",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "cap": 150,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible cable, pay TV or streaming, merchant code 4899",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      }
+    ]
+  },
+  "YES FinBooster Credit Card": {
+    "source": "https://pri1.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/finbooster-card",
+    "perks": [
+      "Eligible online dining earns five times the ordinary rate, while eligible online apparel and grocery purchases earn three times the ordinary rate. Classification follows the merchant category recorded by the network.",
+      "Credit Strong is included with the standard FinBooster card. The companion RuPay card has a separate UPI earning schedule."
+    ],
+    "offers": [
+      {
+        "label": "Eligible online dining",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Eligible online grocery or apparel",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Other eligible retail purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      }
+    ]
+  },
+  "YES RuPay Credit Card": {
+    "source": "https://www.yes.bank.in/content/published/api/v1.1/assets/CONTF197EA325EBA47E3830C00F6089E02AE/native/ybl_rupay_credit_card_usage_guide.pdf?channelToken=21f7ccfa2fc3401091938f541a6f8f2a&download=false",
+    "perks": [
+      "Eligible merchant UPI payments must exceed ₹2,000 to earn the higher rate. The virtual RuPay card can be linked to supported UPI apps. Utilities subject to the issuer’s 4900 merchant code carry a separate 150-point allowance."
+    ],
+    "offers": [
+      {
+        "label": "Eligible merchant UPI above ₹2,000",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "min": 2000.01
+      },
+      {
+        "label": "Eligible non-UPI purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      }
+    ]
+  },
+  "YES EMI Credit Card": {
+    "source": "https://www.yes.bank.in/sites/yesbank/personal-banking/yes-individual/cards/credit-cards/emi-credit-card",
+    "perks": [
+      "Cashback applies to eligible transactions that stay outside automatic EMI conversion. The issuer lists an 18% annual EMI interest rate and a 1% processing fee for converted transactions."
+    ],
+    "offers": [
+      {
+        "label": "Eligible purchase kept outside EMI",
+        "kind": "cashback",
+        "rate": 1,
+        "cap": 500,
+        "period": "month"
+      }
+    ]
+  },
+  "YES Wellness Credit Card": {
+    "source": "https://www.yes.bank.in/sites/web/content/published/api/v1.1/assets/CONT4011EBD5BC5C4C2A8995947AF410D4BA/native/usage_guide_yes_bank_wellness_cc_pdf.pdf?download=false",
+    "perks": [
+      "The standard Wellness card includes a preventive health check and up to six eligible fitness sessions per month. Pharmacy acceleration is separate from the lower general retail rate."
+    ],
+    "offers": [
+      {
+        "label": "Eligible chemist or pharmacy",
+        "kind": "points",
+        "rate": 20,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Other eligible spending",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      }
+    ]
+  },
+  "YES Wellness Plus Credit Card": {
+    "source": "https://www.yes.bank.in/sites/yesbank/personal-banking/yes-individual/cards/credit-cards/wellness-plus-cards",
+    "perks": [
+      "Eligible pharmacy purchases must be recorded under the issuer’s pharmacy merchant code 5912. A preventive health check, digital assessment and round-the-clock doctor consultations are among the wellness benefits.",
+      "Insurance, education, jewellery, rent, fuel and EMI are among the excluded categories under the revised terms."
+    ],
+    "offers": [
+      {
+        "label": "Eligible chemist or pharmacy",
+        "kind": "points",
+        "rate": 30,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Other eligible spending",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Eligible utilities, merchant code 4900",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "cap": 300,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "YES BYOC Credit Card": {
+    "source": "https://pri1.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/byoc-credit-card",
+    "perks": [
+      "Choose the programme attached to your BYOC card. Cashback and reward points have independent subscription fees and statement limits. Fuel and rent are ineligible for either option."
+    ],
+    "offers": [
+      {
+        "label": "Cashback subscription",
+        "kind": "cashback",
+        "rate": 1,
+        "cap": 1000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Reward-points subscription",
+        "kind": "points",
+        "rate": 8,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "cap": 600,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "Paisabazaar PaisaSave YES BANK Credit Card": {
+    "source": "https://pri1.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/paisabazaar-credit-card",
+    "perks": [
+      "The accelerated band ends at 3,000 points per statement, after which qualifying purchases earn the base rate. Points redeem for statement credit at ₹1 each without a redemption fee.",
+      "Eligible dining and travel have their own rate. Utilities, insurance, fuel, rent, jewellery, hospitals and pharmacies are among the exclusions."
+    ],
+    "offers": [
+      {
+        "label": "Eligible dining or travel within accelerated allowance",
+        "kind": "points",
+        "rate": 12,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "value": 1,
+        "cap": 3000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "value": 1
+      }
+    ]
+  },
+  "Paisabazaar PaisaSave RuPay Credit Card": {
+    "source": "https://pri1.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/paisabazaar-rupay-credit-card",
+    "perks": [
+      "The accelerated band ends at 3,000 points per statement, after which qualifying purchases earn the base rate. Points redeem for statement credit at ₹1 each without a redemption fee.",
+      "UPI payments are outside the accelerated dining and travel band. Qualifying UPI purchases must exceed ₹2,000."
+    ],
+    "offers": [
+      {
+        "label": "Eligible dining or travel within accelerated allowance (non-UPI)",
+        "kind": "points",
+        "rate": 12,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "value": 1,
+        "cap": 3000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible non-UPI purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "value": 1
+      },
+      {
+        "label": "Eligible merchant UPI above ₹2,000",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "value": 1,
+        "min": 2000.01
+      }
+    ]
+  },
+  "POP-CLUB YES BANK Credit Card": {
+    "source": "https://pri1.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/pop-club-credit-card",
+    "perks": [
+      "Eligible online shopping earns the higher POPcoin rate. Qualifying lifetime-free cardholders can receive 1,500 POPcoins on crossing ₹1.5 lakh of anniversary-year spending.",
+      "Eligible fuel purchases from ₹1,000 to ₹3,500 can receive surcharge relief, limited to ₹100 per statement."
+    ],
+    "offers": [
+      {
+        "label": "Eligible online spending",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "unit": "POPcoins"
+      },
+      {
+        "label": "Other qualifying spending",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "POPcoins"
+      }
+    ]
+  },
+  "ANQ Phi YES BANK Credit Card": {
+    "source": "https://www.yes.bank.in/sites/yesbank/personal-banking/yes-individual/cards/credit-cards/anq-phi-credit-card",
+    "perks": [
+      "Merchant codes determine eligibility for each accelerator. Fuel, rent, utilities, wallet loads, education, jewellery, hospitals and EMI payments are among the excluded categories.",
+      "The fuel surcharge waiver applies to qualifying ₹500–₹3,000 transactions and is limited to ₹300 per statement."
+    ],
+    "offers": [
+      {
+        "label": "Eligible travel, hotel, dining or fast food",
+        "kind": "points",
+        "rate": 24,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Eligible groceries, supermarkets, apparel or entertainment",
+        "kind": "points",
+        "rate": 24,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Other eligible spending",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      }
+    ]
+  },
+  "UNI YES BANK Credit Card": {
+    "source": "https://sec1.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/uni-credit-card",
+    "perks": [
+      "Qualifying spending earns a return in Uni Coins. The estimate shows the advertised rupee-equivalent earn rate. Redemption is managed in Uni and may involve digital gold.",
+      "The card advertises zero foreign-currency conversion markup."
+    ],
+    "offers": [
+      {
+        "label": "Eligible spending, value returned in Uni Coins",
+        "kind": "cashback",
+        "rate": 1
+      }
+    ]
+  },
+  "Zagg YES BANK Credit Card": {
+    "source": "https://www.zagg.money/rewards-policy",
+    "perks": [
+      "Use the Zagg app and card at an eligible large merchant. Bharat QR, mandates, fuel, insurance, rent and utility payments are excluded. Four Zagg Coins redeem for ₹1.",
+      "The statement limit in coins equals 1.5% of the assigned credit limit in rupees. Subtract coins already earned in this statement and enter the remaining allowance below."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Zagg merchant UPI",
+        "kind": "points",
+        "percentOfSpend": true,
+        "rate": 3,
+        "unit": "Zagg Coins",
+        "value": 0.25,
+        "min": 50,
+        "wholeUnits": true,
+        "requiresHeadroom": true
+      }
+    ]
+  },
+  "Klick YES BANK Credit Card": {
+    "source": "https://pri1.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/klick-credit-card",
+    "perks": [
+      "The issuer lists zero joining and annual fees. This virtual RuPay card can be used for merchant UPI. Partner-app rewards use separate eligibility rules from non-UPI card rewards."
+    ],
+    "offers": [
+      {
+        "label": "Eligible non-UPI purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Eligible non-UPI utility, merchant code 4900",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "YES Rewardz points",
+        "cap": 150,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "YES PRIVATE Credit Card": {
+    "source": "https://www.yes.bank.in/sites/yesbank/personal-banking/yes-private-credit-card",
+    "perks": [
+      "The published redemption value is up to ₹0.25 per point and varies by redemption. Monthly redemptions are limited to 6 lakh points. International transactions carry a published 0.50% foreign-currency markup."
+    ],
+    "offers": [
+      {
+        "label": "Eligible domestic spending",
+        "kind": "points",
+        "rate": 20,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      },
+      {
+        "label": "Eligible international spending",
+        "kind": "points",
+        "rate": 40,
+        "block": 200,
+        "unit": "YES Rewardz points"
+      }
+    ]
+  }
+}

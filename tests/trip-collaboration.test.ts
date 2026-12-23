@@ -4,6 +4,7 @@ import Module from "node:module";
 import { beforeEach, test } from "node:test";
 import type { StoredTrip } from "../src/server/trip-store";
 import type { ExpenseInput } from "../src/server/mutations";
+import { personalTripExpenses } from "../src/lib/trip-personal-expenses";
 
 // Run production access checks and compare-and-swap updates with two sessions
 // and a local settings store. No credentials or network access are used.
@@ -132,6 +133,41 @@ function expense(payer: string, userId: string) {
   };
 }
 
+test("organizer sets direct or simplified repayment routes; direct intermediary must settle before leaving", async () => {
+  const bill = (payer: string, participant: string) => ({
+    ...expense(payer, owner), splits: [{ memberId: participant, value: 1 }], amountPaise: 15001,
+    payment: payer === organizerSeat ? expense(payer, owner).payment : undefined,
+  });
+  await trips.recordTripEntry(tripId, "expense", bill(organizerSeat, guestSeat));
+  await trips.recordTripEntry(tripId, "expense", bill(guestSeat, otherSeat));
+  await trips.setTripSimplifyDebts(tripId, false);
+  assert.equal((await trips.createTrip(initialTrip)).id, tripId);
+  actor = guest;
+  assert.equal((await trips.getTrip(tripId)).trip.simplifyDebts, false);
+  const [middleMember] = await trips.listTripSummaries();
+  assert.equal(middleMember.selfNetPaise, 0);
+  assert.equal(middleMember.selfToPayPaise, 15001);
+  assert.equal(middleMember.selfToReceivePaise, 15001);
+  await assert.rejects(trips.setTripSimplifyDebts(tripId, true), { status: 403 });
+  await assert.rejects(trips.departTripMember(tripId, guestSeat), /settle/i);
+  actor = owner;
+  const payment = { requestId: randomUUID(), fromMemberId: otherSeat, toMemberId: organizerSeat,
+    occurredAt: "2026-12-23", amountPaise: 15000, note: "" };
+  await assert.rejects(trips.recordTripEntry(tripId, "settlement", payment), /outstanding/i);
+  await trips.setTripSimplifyDebts(tripId, true);
+  await trips.recordTripEntry(tripId, "settlement", payment);
+  await trips.setTripSimplifyDebts(tripId, false);
+  await trips.recordTripEntry(tripId, "settlement", payment);
+  const direct = { ...payment, requestId: randomUUID(), toMemberId: guestSeat, amountPaise: 2 };
+  await assert.rejects(trips.recordTripEntry(tripId, "settlement", direct), /outstanding/i);
+  await trips.recordTripEntry(tripId, "settlement", { ...direct, amountPaise: 1 });
+  await trips.recordTripEntry(tripId, "settlement", { ...payment, requestId: randomUUID(), fromMemberId: guestSeat, amountPaise: 1 });
+  assert.equal((await trips.getTrip(tripId)).settlements.length, 3);
+  await trips.departTripMember(tripId, guestSeat);
+  await trips.archiveTrip(tripId, true);
+  await assert.rejects(trips.setTripSimplifyDebts(tripId, true), /restore/i);
+});
+
 test("archiving preserves shared history, pauses edits and can only be reversed by the organizer", async () => {
   const draft = expense(organizerSeat, owner);
   await trips.recordTripEntry(tripId, "expense", draft);
@@ -189,6 +225,60 @@ test("members see their own share and personal charges in one shared ledger", as
   assert.equal(ownerView.expenses[1].payment, undefined);
   assert.ok(ownerView.members.find(m => m.id === otherSeat)?.inviteExpiresAt);
   assert.equal(ownerView.role, "owner");
+});
+
+test("My expenses follows each signed-in member’s paid bills and exact shares, excluding other purchases and settlements", async () => {
+  const train = expense(organizerSeat, owner);
+  await trips.recordTripEntry(tripId, "expense", train);
+  actor = guest;
+  const solo = { ...expense(guestSeat, guest), payment: undefined, title: "Postcard", amountPaise: 1234,
+    splits: [{ memberId: guestSeat, value: 1 }] };
+  await trips.recordTripEntry(tripId, "expense", solo);
+  assert.equal(charges.size, 1);
+  const covered = { ...solo, title: "Sam’s fare", requestId: randomUUID(), amountPaise: 1001,
+    splits: [{ memberId: otherSeat, value: 1 }] };
+  await trips.recordTripEntry(tripId, "expense", covered);
+  const unrelated = { ...solo, title: "Solo coffee", requestId: randomUUID(), paidByMemberId: otherSeat,
+    splitMode: "exact", splits: [{ memberId: otherSeat, value: 1234 }, { memberId: guestSeat, value: 0 }] };
+  await trips.recordTripEntry(tripId, "expense", unrelated);
+  await trips.recordTripEntry(tripId, "settlement", { requestId: randomUUID(), occurredAt: "2026-12-16",
+    fromMemberId: guestSeat, toMemberId: organizerSeat, amountPaise: 100, note: "" });
+  const guestView = personalTripExpenses(await trips.getTrip(tripId));
+  assert.equal(guestView.self?.id, guestSeat);
+  assert.deepEqual(guestView.entries.map(row => [row.expense.title, row.selfPaid, row.sharePaise]), [
+    ["Sam’s fare", true, 0], ["Postcard", true, 1234], ["Train", false, 10000],
+  ]);
+  assert.deepEqual([guestView.paidPaise, guestView.sharePaise, guestView.coveredByOthersPaise], [2235, 11234, 10000]);
+  assert.equal(guestView.entries[2].expense.payment, undefined);
+  assert.equal(guestView.entries[2].expense.expenseId, undefined);
+  actor = owner;
+  const ownerView = personalTripExpenses(await trips.getTrip(tripId));
+  assert.equal(ownerView.self?.id, organizerSeat);
+  assert.deepEqual(ownerView.entries.map(row => row.expense.title), ["Train"]);
+  assert.deepEqual([ownerView.paidPaise, ownerView.sharePaise, ownerView.coveredByOthersPaise], [30000, 10000, 0]);
+});
+
+test("both member roles can track without a wallet, then file once without exposing their charge to companions", async () => {
+  for (const [user, seat, companion] of [[owner, organizerSeat, guest], [guest, guestSeat, owner]]) {
+    actor = user;
+    const { payment, ...draft } = expense(seat, user);
+    await trips.recordTripEntry(tripId, "expense", draft);
+    assert.equal((await trips.getTrip(tripId)).expenses.find(item => item.id === draft.requestId)?.expenseId, undefined);
+    const count = charges.size;
+    const linked = await trips.linkTripExpense(tripId, draft.requestId, { payment });
+    assert.deepEqual(await trips.linkTripExpense(tripId, draft.requestId, {}), linked);
+    assert.deepEqual(await trips.recordTripEntry(tripId, "expense", draft), { id: draft.requestId });
+    assert.equal(charges.size, count + 1);
+    assert.equal(charges.get(linked.expenseId)?.input.amountPaise, 30000);
+    assert.equal(charges.get(linked.expenseId)?.actor, user);
+    actor = companion;
+    assert.deepEqual(await trips.recordTripEntry(tripId, "expense", draft), { id: draft.requestId });
+    const publicEntry = (await trips.getTrip(tripId)).expenses.find(item => item.id === draft.requestId)!;
+    assert.equal(publicEntry.expenseId, undefined);
+    assert.equal(publicEntry.payment, undefined);
+    await assert.rejects(trips.linkTripExpense(tripId, draft.requestId, {}), /only expenses you paid/i);
+    assert.equal(charges.size, count + 1);
+  }
 });
 
 test("a discovery hint never grants read, write, or member-management permission", async () => {

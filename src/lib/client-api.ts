@@ -166,6 +166,14 @@ export function useArchiveTrip(id: string) {
   });
 }
 
+export function useTripSimplifyDebts(id: string) {
+  const cache = useQueryClient();
+  return useMutation({
+    mutationFn: (simplifyDebts: boolean) => request(`/api/trips/${encodeURIComponent(id)}`, { method: "PATCH", json: { simplifyDebts } }),
+    onSuccess: () => cache.invalidateQueries({ queryKey: ["trips"] }),
+  });
+}
+
 export function departTripMember(tripId: string, memberId: string, successorMemberId?: string) {
   return request<{ id: string }>(`/api/trips/${encodeURIComponent(tripId)}/members/${encodeURIComponent(memberId)}/departure`, {
     method: "POST", json: successorMemberId ? { successorMemberId } : undefined,

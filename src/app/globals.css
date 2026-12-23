@@ -366,9 +366,19 @@
   .btn-primary:hover:not(:disabled) {
     background: var(--color-ink);
   }
+}
+
+@media (max-width: 639px), (pointer: coarse) {
   .btn,
-  .field {
-    min-height: 42px;
+  .field,
+  .option,
+  [role="radiogroup"] > button,
+  [cmdk-item] {
+    min-height: 44px;
+  }
+  .btn-icon {
+    min-width: 44px;
+    flex-shrink: 0;
   }
   /* iOS zooms the page when a focused input is under 16px. */
   input,

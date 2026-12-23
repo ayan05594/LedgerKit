@@ -99,10 +99,13 @@ export default function ExpensesPage() {
     };
   }, [rows]);
 
-  const filtersActive =
-    !!instrumentId || !!accountId || !!categorySlug || !!flag || !!debounced;
+  const dateChanged = from !== thisMonth.start || to !== todayISO();
+  const filterCount = [instrumentId, accountId, categorySlug, flag, dateChanged].filter(Boolean).length;
+  const filtersActive = filterCount > 0 || !!search;
 
   function clearFilters() {
+    setFrom(thisMonth.start);
+    setTo(todayISO());
     setInstrumentId("");
     setAccountId("");
     setCategorySlug("");
@@ -133,7 +136,7 @@ export default function ExpensesPage() {
               : "Loading"}
           </p>
         </div>
-        <Button variant="primary" size="sm" onClick={sheet.openNew}>
+        <Button className="hidden lg:inline-flex" variant="primary" size="sm" onClick={sheet.openNew}>
           <Plus className="size-3.5" />
           Add expense
         </Button>
@@ -141,7 +144,7 @@ export default function ExpensesPage() {
 
       {/* ------------------------------------------------------- filter bar */}
       <div className="panel p-3">
-        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-ink-3" />
             <Input
@@ -150,11 +153,11 @@ export default function ExpensesPage() {
               aria-label="Search expenses"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search description, merchant or notes"
+              placeholder="Search expenses"
               className="pl-8"
             />
           </div>
-          <div className="flex items-center gap-2">
+          <div className={cn("order-last w-full items-center gap-2 sm:order-none sm:flex sm:w-auto", showFilters ? "flex" : "hidden")}>
             <Input
               id="expense-from-date"
               name="expenseFromDate"
@@ -176,21 +179,25 @@ export default function ExpensesPage() {
             />
           </div>
           <Button
-            variant={showFilters || filtersActive ? "secondary" : "ghost"}
+            variant={showFilters || filterCount ? "secondary" : "ghost"}
             size="sm"
-            className="shrink-0 self-start sm:self-auto"
+            className="shrink-0"
+            aria-expanded={showFilters}
+            aria-controls="expense-filters"
             onClick={() => setShowFilters((v) => !v)}
           >
             <Filter className="size-3.5" />
             Filters
-            {filtersActive && (
-              <span className="ml-0.5 size-1.5 rounded-full bg-accent" />
+            {filterCount > 0 && (
+              <span className="rounded bg-accent-soft px-1 text-xs text-accent">{filterCount}</span>
             )}
           </Button>
         </div>
 
-        {showFilters && (
-          <div className="anim-fade mt-3 grid gap-2 border-t border-rule pt-3 sm:grid-cols-2 lg:grid-cols-4">
+        {!showFilters && <p className="mt-2 text-xs text-ink-2 sm:hidden">{from || to
+          ? [from && `From ${formatDateShort(from)}`, to && `through ${formatDateShort(to)}`].filter(Boolean).join(" ")
+          : "All dates"}</p>}
+          <div id="expense-filters" hidden={!showFilters} className="mt-3 grid gap-2 border-t border-rule pt-3 sm:grid-cols-2 lg:grid-cols-4">
             <Select
               id="expense-card-filter"
               name="instrumentId"
@@ -255,7 +262,6 @@ export default function ExpensesPage() {
               )}
             </div>
           </div>
-        )}
       </div>
 
       {/* ----------------------------------------------------------- table */}
@@ -413,8 +419,8 @@ function ExpenseListRow({ row, onOpen }: { row: ExpenseRow; onOpen: () => void }
         </span>
 
         <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-2">
-            <span className="truncate text-[0.875rem] font-medium">{title}</span>
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 sm:flex-nowrap">
+            <span className="min-w-0 truncate text-[0.875rem] font-medium">{title}</span>
             {math.refundedPaise > 0 && (
               <Tooltip content={`${formatMoney(math.refundedPaise)} refunded`}>
                 <span className="chip chip-gain">
@@ -446,14 +452,14 @@ function ExpenseListRow({ row, onOpen }: { row: ExpenseRow; onOpen: () => void }
             </span>
             {app && (
               <>
-                <span aria-hidden>·</span>
-                <span>{app.name}</span>
+                <span className="hidden sm:inline" aria-hidden>·</span>
+                <span className="hidden sm:inline">{app.name}</span>
               </>
             )}
             {category && (
               <>
-                <span aria-hidden>·</span>
-                <span>{category.name}</span>
+                <span className="hidden sm:inline" aria-hidden>·</span>
+                <span className="hidden sm:inline">{category.name}</span>
               </>
             )}
           </span>

@@ -7,11 +7,12 @@ import { departTripMember } from "@/lib/client-api";
 import { formatMoney } from "@/lib/money";
 import type { TripMember } from "@/lib/trips";
 
-export function MemberDepartureDialog({ tripId, tripName, member, netPaise, hasPendingFiling, successors, onClose, onSettle, onActivity, onShare }: {
+export function MemberDepartureDialog({ tripId, tripName, member, netPaise, directBalances, hasPendingFiling, successors, onClose, onSettle, onActivity, onShare }: {
   tripId: string;
   tripName: string;
   member: TripMember;
   netPaise: number;
+  directBalances?: { owed: number; due: number };
   hasPendingFiling: boolean;
   successors?: TripMember[];
   onClose: () => void;
@@ -42,7 +43,10 @@ export function MemberDepartureDialog({ tripId, tripName, member, netPaise, hasP
     : `${subject} still ${member.isSelf ? "need" : "needs"} to receive ${balance}.`;
   let content;
   let action;
-  if (netPaise !== 0) {
+  if (directBalances && directBalances.owed > 0 && directBalances.due > 0) {
+    content = `${subject} ${member.isSelf ? "owe" : "owes"} ${formatMoney(directBalances.owed)} and still ${member.isSelf ? "need" : "needs"} to receive ${formatMoney(directBalances.due)}. Settle both before leaving.`;
+    action = <Button variant="primary" onClick={onSettle}>Smart settle</Button>;
+  } else if (netPaise !== 0) {
     content = `${outstanding} Settle this balance before ${member.isSelf ? "leaving" : "removing this member"}.`;
     action = <Button variant="primary" onClick={onSettle}>Smart settle</Button>;
   } else if (hasPendingFiling) {

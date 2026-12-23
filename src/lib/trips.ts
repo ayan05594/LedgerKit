@@ -1,4 +1,8 @@
+import { directTripDebts } from "./trip-direct-debts";
+
 export interface Trip {
+  /** Older trips used group-wide settlement suggestions. */
+  simplifyDebts?: boolean;
   archivedAt?: string;
   id: string;
   name: string;
@@ -80,6 +84,8 @@ export interface TripSettlementDraft {
 
 export interface TripSettlement extends TripSettlementDraft {
   id: string;
+  /** Number of bills on the ledger when this payment was recorded. */
+  expenseCountAtPayment?: number;
 }
 
 export interface TripDetail {
@@ -94,6 +100,8 @@ export interface TripSummary {
   role?: "owner" | "member";
   shared?: boolean;
   selfNetPaise?: number;
+  selfToPayPaise?: number;
+  selfToReceivePaise?: number;
   trip: Trip;
   members: TripMember[];
   memberCount: number;
@@ -164,7 +172,12 @@ export interface TripMemberBalance {
 
 export type TripSettlementSuggestion = Pick<TripSettlementDraft, "fromMemberId" | "toMemberId" | "amountPaise">;
 
-function suggestSettlements(members: TripMemberBalance[]): TripSettlementSuggestion[] {
+export function settlementLimit(from: string, to: string, net: Readonly<Record<string, number>>, direct?: TripSettlementSuggestion[]) {
+  if (direct) return direct.find(p => p.fromMemberId === from && p.toMemberId === to)?.amountPaise ?? 0;
+  return Math.max(0, Math.min(-net[from], net[to]));
+}
+
+function matchBalances(members: TripMemberBalance[]): TripSettlementSuggestion[] {
   const ordered = [...members].sort((a, b) => Math.abs(b.netPaise) - Math.abs(a.netPaise));
   const debtors = ordered.filter((m) => m.netPaise < 0).map((m) => ({ id: m.memberId, left: -m.netPaise }));
   const creditors = ordered.filter((m) => m.netPaise > 0).map((m) => ({ id: m.memberId, left: m.netPaise }));
@@ -201,6 +214,71 @@ function suggestSettlements(members: TripMemberBalance[]): TripSettlementSuggest
   return suggestions;
 }
 
+function suggestSettlements(members: TripMemberBalance[], detail?: TripDetail): TripSettlementSuggestion[] {
+  const active = members.filter(m => m.netPaise !== 0);
+  const greedy = matchBalances(active);
+  const debtors = active.filter(m => m.netPaise < 0).length;
+  if (greedy.length <= Math.max(debtors, active.length - debtors)) return greedy;
+  if (active.length > 15) {
+    if (!detail) return greedy;
+    // Preserve separate groups when combining them would create extra payments.
+    // Matching within each connected group takes at most one fewer transfers
+    // than it has members, so it cannot exceed the number of direct debts.
+    const neighbours = new Map(members.map(m => [m.memberId, new Set<string>()]));
+    for (const debt of directTripDebts(detail)) {
+      neighbours.get(debt.fromMemberId)!.add(debt.toMemberId);
+      neighbours.get(debt.toMemberId)!.add(debt.fromMemberId);
+    }
+    const unvisited = new Set(neighbours.keys());
+    const byId = new Map(members.map(m => [m.memberId, m]));
+    const separate: TripSettlementSuggestion[] = [];
+    for (const first of unvisited) {
+      unvisited.delete(first);
+      const group = [byId.get(first)!];
+      for (const current of group) {
+        for (const next of neighbours.get(current.memberId)!) {
+          if (unvisited.delete(next)) group.push(byId.get(next)!);
+        }
+      }
+      separate.push(...suggestSettlements(group));
+    }
+    return separate.length < greedy.length ? separate : greedy;
+  }
+
+  // A zero-sum group of k people can settle in k-1 payments. Find an ordering
+  // with the most zero-sum boundaries using a bounded subset DP for small trips.
+  const size = 1 << active.length;
+  const sums = new Float64Array(size);
+  const groups = new Uint8Array(size);
+  const last = new Uint8Array(size);
+  for (let mask = 1; mask < size; mask++) {
+    const low = mask & -mask;
+    sums[mask] = sums[mask ^ low] + active[31 - Math.clz32(low)].netPaise;
+    let best = -1;
+    for (let remaining = mask; remaining; remaining &= remaining - 1) {
+      const bit = remaining & -remaining;
+      if (groups[mask ^ bit] > best) {
+        best = groups[mask ^ bit];
+        last[mask] = 31 - Math.clz32(bit);
+      }
+    }
+    groups[mask] = best + Number(sums[mask] === 0);
+  }
+  if (active.length - groups[size - 1] >= greedy.length) return greedy;
+  const payments: TripSettlementSuggestion[] = [];
+  let group: TripMemberBalance[] = [];
+  for (let mask = size - 1; mask;) {
+    const index = last[mask];
+    group.push(active[index]);
+    mask ^= 1 << index;
+    if (sums[mask] === 0) {
+      payments.push(...matchBalances(group));
+      group = [];
+    }
+  }
+  return payments;
+}
+
 export function tripStats(detail: TripDetail) {
   const balances = new Map<string, TripMemberBalance>(detail.members.map(({ id }) => [
     id, { memberId: id, paidPaise: 0, sharePaise: 0, sentPaise: 0, receivedPaise: 0, netPaise: 0 },
@@ -225,21 +303,20 @@ export function tripStats(detail: TripDetail) {
     member(settlement.toMemberId).receivedPaise += settlement.amountPaise;
   }
   const members = [...balances.values()];
-  let outstandingPaise = 0;
   for (const m of members) {
     m.netPaise = m.paidPaise - m.sharePaise + m.sentPaise - m.receivedPaise;
-    outstandingPaise += Math.max(0, m.netPaise);
   }
+  const suggestions = detail.trip.simplifyDebts === false ? directTripDebts(detail) : suggestSettlements(members, detail);
   return {
     totalSpentPaise,
     totalSettledPaise,
-    outstandingPaise,
+    outstandingPaise: suggestions.reduce((sum, p) => sum + p.amountPaise, 0),
     memberCount: detail.members.filter(member => !member.departedAt).length,
     expenseCount: detail.expenses.length,
     averageExpensePaise: detail.expenses.length ? Math.round(totalSpentPaise / detail.expenses.length) : 0,
     members,
     categories: [...categoryTotals].map(([category, amountPaise]) => ({ category, amountPaise }))
       .sort((a, b) => b.amountPaise - a.amountPaise || a.category.localeCompare(b.category)),
-    suggestions: suggestSettlements(members),
+    suggestions,
   };
 }

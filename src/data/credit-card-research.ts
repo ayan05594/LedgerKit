@@ -1,4 +1,5 @@
 import rawResearch from "./credit-card-research.json";
+import { RBL_XTRA_NAME, RBL_XTRA_RESEARCH } from "./rbl-xtra";
 
 export type CreditCardResearch = {
   issuer: string;
@@ -34,7 +35,9 @@ export const CREDIT_CARD_RESEARCH_SOURCE = {
   cardCount: rawResearch.cardCount,
 } as const;
 
-export const CREDIT_CARD_RESEARCH = rawResearch.cards as CreditCardResearch[];
+export const CREDIT_CARD_RESEARCH = (rawResearch.cards as CreditCardResearch[]).map(card =>
+  card.issuer === "RBL Bank" && card.name === RBL_XTRA_NAME ? { ...card, ...RBL_XTRA_RESEARCH } : card,
+);
 
 const researchByIdentity = new Map(
   CREDIT_CARD_RESEARCH.map((card) => [identity(card.issuer, card.name), card]),

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Landmark, Pencil, Plus, Trash2, Wallet } from "lucide-react";
+import { ChevronDown, Landmark, Pencil, Plus, Trash2, Wallet } from "lucide-react";
 import type { AccountBalance } from "@/lib/client-api";
 import {
   useCreateAccount,
@@ -37,6 +37,7 @@ export default function AccountsPage() {
   const [editing, setEditing] = React.useState<AccountBalance | null>(null);
   const [dialogOpen, setDialogOpen] = React.useState(false);
   const [resetting, setResetting] = React.useState<AccountBalance | null>(null);
+  const [expandedAccount, setExpandedAccount] = React.useState<string | null>(null);
 
   const balances = reference?.accountBalances ?? [];
   const total = balances
@@ -51,8 +52,7 @@ export default function AccountsPage() {
             Accounts
           </h1>
           <p className="hint mt-0.5">
-            Set an opening balance and LedgerKit keeps the running figure from
-            spending, transfers and card repayments you log against it.
+            Balances include logged spending, transfers and card payments.
           </p>
         </div>
         <Button
@@ -75,7 +75,6 @@ export default function AccountsPage() {
         </p>
         <p className="mt-2 text-[0.75rem] text-ink-3">
           Across {balances.filter((b) => b.account.includeInTotals).length} accounts.
-          Credit card balances are not counted here.
         </p>
       </div>
 
@@ -101,9 +100,9 @@ export default function AccountsPage() {
           />
         </Panel>
       ) : (
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {balances.map((row) => (
-            <article key={row.account.id} className="panel p-4">
+            <article key={row.account.id} className="panel min-w-0 p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span
@@ -158,7 +157,21 @@ export default function AccountsPage() {
                 {formatMoney(row.balancePaise)}
               </p>
 
-              <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 border-t border-rule pt-3 text-[0.75rem]">
+              <button
+                type="button"
+                className="mt-3 flex min-h-11 w-full items-center justify-between gap-2 border-t border-rule text-left text-sm font-medium text-ink-2 sm:hidden"
+                aria-label={`Balance breakdown for ${row.account.name}`}
+                aria-expanded={expandedAccount === row.account.id}
+                aria-controls={`balance-details-${row.account.id}`}
+                onClick={() => setExpandedAccount(current => current === row.account.id ? null : row.account.id)}
+              >
+                Balance breakdown
+                <ChevronDown className={cn("size-4", expandedAccount === row.account.id && "rotate-180")} />
+              </button>
+              <dl id={`balance-details-${row.account.id}`} className={cn(
+                "grid-cols-1 gap-x-4 gap-y-1.5 text-[0.75rem] sm:mt-3 sm:grid sm:grid-cols-2 sm:border-t sm:border-rule sm:pt-3",
+                expandedAccount === row.account.id ? "grid" : "hidden",
+              )}>
                 <Row label="Opening" value={formatMoney(row.account.openingBalancePaise)} />
                 <Row label="Spent" value={`−${formatMoney(row.spentPaise)}`} />
                 <Row label="Refunds in" value={`+${formatMoney(row.refundedPaise)}`} />

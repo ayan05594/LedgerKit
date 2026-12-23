@@ -1,5 +1,6 @@
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import { eq, inArray } from "drizzle-orm";
+import { RBL_XTRA_MERCHANTS, RBL_XTRA_RULE_ROWS } from "../data/rbl-xtra";
 import {
   CREDIT_CARD_CATALOG_VERSION,
   CREDIT_CARD_INSTRUMENT_SEEDS,
@@ -733,6 +734,10 @@ export async function seedReference(db: DB) {
       });
   }
 
+  await db.insert(merchants).values(RBL_XTRA_MERCHANTS).onConflictDoNothing();
+  for (const rule of RBL_XTRA_RULE_ROWS) {
+    await db.insert(rewardRules).values(rule).onConflictDoUpdate({ target: rewardRules.id, set: rule });
+  }
   await db.insert(settings)
     .values({ key: "seeded_at", value: new Date().toISOString() })
     .onConflictDoNothing();

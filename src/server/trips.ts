@@ -13,7 +13,7 @@ import { tripPaymentContactSchema } from "@/lib/trip-payment-contact";
 import { tripLedgerExpenseId } from "@/lib/trip-ledger-link";
 import { createExpense, validateExpensePayment } from "@/server/mutations";
 import {
-  allocateTripSplits, tripStats,
+  allocateTripSplits, settlementLimit, tripStats,
   type TripDetail, type TripExpense, type TripPayment, type TripSettlement, type TripSummary,
 } from "@/lib/trips";
 
@@ -128,6 +128,16 @@ export async function archiveTrip(tripId: string, archived: boolean) {
   return { id: tripId };
 }
 
+export async function setTripSimplifyDebts(tripId: string, enabled: boolean) {
+  await changeTrip(tripId, (detail, viewer) => {
+    if (viewer.role !== "owner") throw new ApiError("Only the organizer can change how debts are settled.", 403);
+    if ((detail.trip.simplifyDebts ?? true) === enabled) return false;
+    detail.trip.simplifyDebts = enabled;
+    return true;
+  });
+  return { id: tripId };
+}
+
 async function readCollection<T>(project: (detail: TripDetail) => T): Promise<T[]> {
   const actorId = await requireUserId();
   const records = new Map<string, { createdAt: string; item: T }>();
@@ -168,6 +178,8 @@ export function listTripSummaries(): Promise<TripSummary[]> {
       members: active.slice(0, 3), memberCount: stats.memberCount,
       totalSpentPaise: stats.totalSpentPaise, expenseCount: stats.expenseCount,
       selfSharePaise: self?.sharePaise ?? 0, selfNetPaise: self?.netPaise ?? 0,
+      selfToPayPaise: stats.suggestions.reduce((sum, p) => sum + (p.fromMemberId === selfId ? p.amountPaise : 0), 0),
+      selfToReceivePaise: stats.suggestions.reduce((sum, p) => sum + (p.toMemberId === selfId ? p.amountPaise : 0), 0),
     };
   });
 }
@@ -209,7 +221,8 @@ export async function createTrip(input: unknown) {
     createdAt: new Date().toISOString(), initialMemberCount: names.length,
   };
   function checkReplay(existing: StoredTrip) {
-    if (!isDeepStrictEqual({ ...existing.trip, archivedAt: undefined }, { ...trip, id: existing.trip.id, archivedAt: undefined }) || existing.initialMemberCount !== names.length ||
+    const { archivedAt, simplifyDebts, ...originalTrip } = existing.trip;
+    if (!isDeepStrictEqual(originalTrip, { ...trip, id: existing.trip.id }) || existing.initialMemberCount !== names.length ||
         !isDeepStrictEqual(existing.members.slice(0, names.length).map(m => m.name), names)) {
       throw new ApiError("This request was already used for another trip.", 409);
     }
@@ -291,8 +304,10 @@ export async function departTripMember(tripId: string, memberId: string, success
     }
     if (!member) throw new ApiError("Member not found.", 404);
     if (member.departedAt) return false;
-    const balance = tripStats(trip).members.find(m => m.memberId === memberId)!;
-    if (balance.netPaise !== 0) throw new ApiError("Settle this member’s balance before they leave the trip.", 409);
+    const stats = tripStats(trip);
+    if (stats.suggestions.some(p => p.fromMemberId === memberId || p.toMemberId === memberId)) {
+      throw new ApiError("Settle this member’s balance before they leave the trip.", 409);
+    }
     if (trip.expenses.some(e => e.paidByMemberId === memberId && e.payment && !e.expenseId)) {
       throw new ApiError("Finish filing this member’s pending expense before they leave the trip.", 409);
     }
@@ -435,34 +450,41 @@ export async function recordTripEntry(tripId: string, kind: "expense" | "settlem
     }
     const previous = [...trip.expenses, ...trip.settlements].find(entry => entry.id === payload.id);
     if (previous) {
-      const { expenseId, ...original } = previous as TripExpense;
+      const { expenseId, expenseCountAtPayment, ...original } = previous as TripExpense & TripSettlement;
+      // A trip-only expense may since have been filed by its payer. Retrying
+      // its original shared entry must neither expose nor repeat that charge.
+      if ("splits" in payload && !payload.payment) {
+        delete original.payment;
+        delete payload.payment;
+      }
       if (!isDeepStrictEqual(original, payload)) throw new ApiError("This request was already used for another entry.", 409);
       if (receiptAccount && "toMemberId" in previous) {
         if (previous.toMemberId !== viewer.selfId) throw new ApiError("Only the recipient can choose the receiving account.", 403);
         const receipt = trip.bankReceipts?.find(r => r.settlementId === previous.id && r.userId === viewer.userId);
         if (receipt?.accountId !== receiptAccount) throw new ApiError("This request was already used with a different receiving account.", 409);
       }
-      if ("splits" in previous && previous.payment) linkedEntry = previous;
+      if ("splits" in payload && payload.payment && "splits" in previous) linkedEntry = previous;
       return false;
     }
     if ("splits" in payload) {
       requireMembers(trip, [payload.paidByMemberId, ...payload.splits.map(s => s.memberId)]);
-      const isSelf = payload.paidByMemberId === viewer.selfId;
-      if (isSelf && !payload.payment) throw new ApiError("Choose the account or card you paid with.");
       if (payload.payment) {
         await validateExpensePayment(userId, ledgerInput(payload, payload.payment));
         linkedEntry = payload;
       }
+      // Pin older payments to the bills already present. A later bill must
+      // never retroactively change the route taken by a recorded payment.
+      for (const settlement of trip.settlements) settlement.expenseCountAtPayment ??= trip.expenses.length;
       trip.expenses.push(payload);
     } else {
       const { fromMemberId, toMemberId, amountPaise } = payload;
       requireMembers(trip, [fromMemberId, toMemberId]);
-      const balances = tripStats(trip).members;
-      const debt = -balances.find(m => m.memberId === fromMemberId)!.netPaise;
-      const credit = balances.find(m => m.memberId === toMemberId)!.netPaise;
-      if (amountPaise > Math.min(debt, credit)) throw new ApiError("Payment exceeds the outstanding balance between these members.");
+      const stats = tripStats(trip);
+      const net = Object.fromEntries(stats.members.map(m => [m.memberId, m.netPaise]));
+      const limit = settlementLimit(fromMemberId, toMemberId, net, trip.trip.simplifyDebts === false ? stats.suggestions : undefined);
+      if (amountPaise > limit) throw new ApiError("Payment exceeds the outstanding balance between these members.");
       if (receiptAccount) await addBankReceipt(trip, viewer, payload, receiptAccount);
-      trip.settlements.push(payload);
+      trip.settlements.push({ ...payload, expenseCountAtPayment: trip.expenses.length });
     }
     return true;
   });

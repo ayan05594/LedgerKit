@@ -1,0 +1,714 @@
+{
+  "FIRST Millennia Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/FIRST-Millennia-Credit-Card-Communication-May-26.pdf",
+    "perks": [
+      "A qualifying movie booking gets 25% off, up to ₹100 a month.",
+      "Since June 2026, eligible dining, travel and international purchases earn the accelerated rate from the first purchase. Fuel, EMI and cash advances earn no points. The spending eligible for rewards in a cycle is limited to the assigned credit limit.",
+      "The bank identifies dining (including food delivery) and travel by merchant category. Points expire after 24 months under the July 2026 statement-cycle revision."
+    ],
+    "offers": [
+      {
+        "label": "Qualifying dining, travel or international merchant",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Other eligible purchase",
+        "kind": "points",
+        "rate": 3,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Insurance, utilities, railways or FASTag",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      }
+    ]
+  },
+  "IDFC FIRST Classic Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/FIRST-Classic-Credit-Card-Communication-May-26.pdf",
+    "perks": [
+      "No annual fee. A qualifying movie booking gets 25% off, up to ₹100 a month.",
+      "Since June 2026, eligible dining, travel and international purchases earn the accelerated rate from the first purchase. Fuel, EMI and cash advances earn no points. The spending eligible for rewards in a cycle is limited to the assigned credit limit.",
+      "The bank identifies dining (including food delivery) and travel by merchant category. Points expire after 24 months under the July 2026 statement-cycle revision."
+    ],
+    "offers": [
+      {
+        "label": "Qualifying dining, travel or international merchant",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Other eligible purchase",
+        "kind": "points",
+        "rate": 3,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Insurance, utilities, railways or FASTag",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      }
+    ]
+  },
+  "IDFC FIRST Select Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/FIRST-Select-Credit-Card-Communication-May-26.pdf",
+    "perks": [
+      "Lifetime-free card with spend-qualified lounge and movie benefits.",
+      "Since June 2026, eligible dining, travel and international purchases earn the accelerated rate from the first purchase. Fuel, EMI and cash advances earn no points. The spending eligible for rewards in a cycle is limited to the assigned credit limit.",
+      "The bank identifies dining (including food delivery) and travel by merchant category. Points expire after 24 months under the July 2026 statement-cycle revision."
+    ],
+    "offers": [
+      {
+        "label": "Qualifying dining, travel or international merchant",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Other eligible purchase",
+        "kind": "points",
+        "rate": 3,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Insurance, utilities, railways or FASTag",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      }
+    ]
+  },
+  "FIRST Wealth Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/Wealth-CC-Rewards-Structure-TnC-28-05-25-copy.pdf",
+    "perks": [
+      "Zero forex markup, plus spend-qualified lounge and golf benefits.",
+      "Since June 2026, eligible dining, travel and international purchases earn the accelerated rate from the first purchase. Fuel, EMI and cash advances earn no points. The spending eligible for rewards in a cycle is limited to the assigned credit limit.",
+      "The bank identifies dining (including food delivery) and travel by merchant category. Points expire after 24 months under the July 2026 statement-cycle revision."
+    ],
+    "offers": [
+      {
+        "label": "Qualifying dining, travel or international merchant",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Other eligible purchase",
+        "kind": "points",
+        "rate": 3,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Insurance, utilities, railways or FASTag",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      }
+    ]
+  },
+  "FIRST WOW! Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/FIRST-WOW-Credit-Card-Important-Update.pdf",
+    "perks": [
+      "Fixed deposit-backed card with zero forex markup. The January 2026 update sets a ₹200 earning block.",
+      "Insurance, utility, rail and FASTag earn at the lower rate. Fuel, EMI and cash advances are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail purchase",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Insurance, utilities, railway or FASTag",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      }
+    ]
+  },
+  "IDFC FIRST Digital RuPay Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/UPI-CC-Generic-Product-Guide.pdf",
+    "perks": [
+      "This virtual UPI companion shares the primary card’s credit limit, statement and rewards. Select the matching primary card for its earning block. Fuel, cash and EMI are excluded.",
+      "Fee-paying digital cards can earn up to ₹50 on each of the first four qualifying UPI payments within 15 days. SWYP has its own cumulative UPI milestones."
+    ],
+    "offers": [
+      {
+        "label": "Classic, Millennia, Select or Wealth · eligible UPI above ₹2,000",
+        "kind": "points",
+        "rate": 3,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25,
+        "min": 2000.01
+      },
+      {
+        "label": "Classic, Millennia, Select or Wealth · eligible UPI up to ₹2,000",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25,
+        "max": 2000
+      },
+      {
+        "label": "Classic, Millennia, Select or Wealth · utilities or insurance",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Ashva or Mayura · eligible UPI above ₹2,000",
+        "kind": "points",
+        "rate": 3,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25,
+        "min": 2000.01
+      },
+      {
+        "label": "Ashva or Mayura · eligible UPI up to ₹2,000",
+        "kind": "points",
+        "rate": 1,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25,
+        "max": 2000
+      },
+      {
+        "label": "Ashva or Mayura · utilities or insurance",
+        "kind": "points",
+        "rate": 1,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "SWYP · eligible UPI",
+        "kind": "points",
+        "rate": 1,
+        "unit": "points",
+        "value": 0.25,
+        "milestones": [
+          {
+            "spend": 5000,
+            "units": 100
+          }
+        ],
+        "milestonePeriod": "statement cycle",
+        "repeatMilestone": true
+      }
+    ]
+  },
+  "IDFC FIRST EA₹N Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/FIRST-EARN-Cashback-Structure-TnC.pdf",
+    "perks": [
+      "All regular cashback shares one ₹500 statement-cycle cap. Since June 2026, eligible spending in a cycle is limited to the assigned credit limit. EMI and cash advances are excluded.",
+      "Hotels and flights booked entirely with the card through FIRST Rewards Gallery earn separate bonus cashback, capped at ₹2,000 combined per calendar month."
+    ],
+    "offers": [
+      {
+        "label": "Eligible UPI through the IDFC FIRST mobile app",
+        "kind": "cashback",
+        "rate": 1,
+        "cap": 500,
+        "period": "statement cycle",
+        "requiresHeadroom": true
+      },
+      {
+        "label": "Other UPI, online, utilities, insurance or wallet load",
+        "kind": "cashback",
+        "rate": 0.5,
+        "cap": 500,
+        "period": "statement cycle",
+        "requiresHeadroom": true
+      },
+      {
+        "label": "FIRST Rewards Gallery hotel · bonus only",
+        "kind": "cashback",
+        "rate": 5,
+        "cap": 2000,
+        "period": "calendar month",
+        "requiresHeadroom": true
+      },
+      {
+        "label": "FIRST Rewards Gallery flight · bonus only",
+        "kind": "cashback",
+        "rate": 2,
+        "cap": 2000,
+        "period": "calendar month",
+        "requiresHeadroom": true
+      }
+    ]
+  },
+  "IDFC FIRST SWYP Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/credit-card/swyp-emi-credit-card",
+    "perks": [
+      "Rewards are based on cumulative statement-cycle spend. The calculator subtracts the entitlement already earned, including when one purchase crosses several thresholds.",
+      "Regular milestones exclude education, FASTag, railways, cash, fuel and UPI. Education, FASTag and railway purchases share a separate milestone from the July 2026 statement. The UPI milestone requires the linked FIRST Digital card."
+    ],
+    "offers": [
+      {
+        "label": "Regular eligible purchases",
+        "kind": "points",
+        "rate": 1,
+        "unit": "points",
+        "value": 0.25,
+        "milestones": [
+          {
+            "spend": 5000,
+            "units": 200
+          },
+          {
+            "spend": 10000,
+            "units": 500
+          },
+          {
+            "spend": 15000,
+            "units": 1000
+          },
+          {
+            "spend": 30000,
+            "units": 2000
+          },
+          {
+            "spend": 60000,
+            "units": 4000
+          }
+        ],
+        "milestonePeriod": "statement cycle"
+      },
+      {
+        "label": "Education, FASTag or railway",
+        "kind": "points",
+        "rate": 1,
+        "unit": "points",
+        "value": 0.25,
+        "milestones": [
+          {
+            "spend": 20000,
+            "units": 400
+          },
+          {
+            "spend": 40000,
+            "units": 800
+          }
+        ],
+        "milestonePeriod": "statement cycle"
+      },
+      {
+        "label": "FIRST Digital · eligible merchant UPI",
+        "kind": "points",
+        "rate": 1,
+        "unit": "points",
+        "value": 0.25,
+        "milestones": [
+          {
+            "spend": 5000,
+            "units": 100
+          }
+        ],
+        "milestonePeriod": "statement cycle",
+        "repeatMilestone": true
+      }
+    ]
+  },
+  "IndiGo IDFC FIRST Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/credit-card/indigo-credit-card",
+    "perks": [
+      "BluChips have a variable redemption value by itinerary. On direct IndiGo flights the airline can award additional tier-dependent points separately.",
+      "Fuel, UPI, utilities, insurance, rent, wallets, FASTag, education, railways and government earn the reduced rate. Cash and EMI earn no BluChips. The annual-fee benefits include a 5,000-BluChip voucher and a meal voucher."
+    ],
+    "offers": [
+      {
+        "label": "IndiGo flight booked directly with IndiGo · card earnings",
+        "kind": "points",
+        "rate": 6,
+        "block": 100,
+        "unit": "BluChips"
+      },
+      {
+        "label": "Other eligible domestic purchase",
+        "kind": "points",
+        "rate": 3,
+        "block": 100,
+        "unit": "BluChips"
+      },
+      {
+        "label": "Eligible international purchase",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "BluChips"
+      },
+      {
+        "label": "UPI, insurance, fuel or other reduced-rate category",
+        "kind": "points",
+        "rate": 0.5,
+        "block": 100,
+        "unit": "BluChips"
+      }
+    ]
+  },
+  "LIC Classic IDFC FIRST Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/credit-card/lic-classic-credit-card",
+    "perks": [
+      "The LIC rate applies only to premiums paid through LIC’s official website. Fuel, rental, other insurers, EMI and cash withdrawals are excluded.",
+      "Groceries, utilities, railways, FASTag, education and government share the essentials cap. Points are valid for three years. Zero forex markup and one domestic airport visit per quarter, subject to eligibility."
+    ],
+    "offers": [
+      {
+        "label": "LIC premium at licindia.in",
+        "kind": "points",
+        "rate": 6,
+        "block": 125,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Qualifying essentials",
+        "kind": "points",
+        "rate": 3,
+        "block": 125,
+        "unit": "points",
+        "value": 0.25,
+        "cap": 300,
+        "period": "month",
+        "requiresHeadroom": true
+      },
+      {
+        "label": "Other eligible purchase",
+        "kind": "points",
+        "rate": 3,
+        "block": 125,
+        "unit": "points",
+        "value": 0.25
+      }
+    ]
+  },
+  "LIC Select IDFC FIRST Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/credit-card/lic-credit-card",
+    "perks": [
+      "The LIC rate applies only to premiums paid through LIC’s official website. Fuel, rental, other insurers, EMI and cash withdrawals are excluded.",
+      "Groceries, utilities, railways, FASTag, education and government share the essentials cap. Points are valid for three years. Zero forex markup and two domestic airport visits per quarter, subject to eligibility."
+    ],
+    "offers": [
+      {
+        "label": "LIC premium at licindia.in",
+        "kind": "points",
+        "rate": 10,
+        "block": 125,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Qualifying essentials",
+        "kind": "points",
+        "rate": 5,
+        "block": 125,
+        "unit": "points",
+        "value": 0.25,
+        "cap": 600,
+        "period": "month",
+        "requiresHeadroom": true
+      },
+      {
+        "label": "Other eligible purchase",
+        "kind": "points",
+        "rate": 5,
+        "block": 125,
+        "unit": "points",
+        "value": 0.25
+      }
+    ]
+  },
+  "IDFC FIRST Private Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/FIRST-Private-Credit-Card-Communication-June-26.pdf",
+    "perks": [
+      "Zero forex markup. The July 2026 schedule awards the reduced rate on rent, education, government, utilities, insurance, FASTag, railway, jewellery, gold and gift vouchers. Cash, fuel, EMI and quasi-cash earn no points.",
+      "Estimates use ₹0.25 per point for ordinary online redemptions. Eligible travel via the bank app redeems at ₹1 per point, up to 6 lakh points annually. Only spend within the assigned credit limit earns rewards, subject to payment of the minimum due."
+    ],
+    "offers": [
+      {
+        "label": "Eligible domestic purchase",
+        "kind": "points",
+        "rate": 10,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Eligible international purchase",
+        "kind": "points",
+        "rate": 5,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Reduced-rate category",
+        "kind": "points",
+        "rate": 1,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      }
+    ]
+  },
+  "IDFC FIRST Ashva Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/Ashva-CC-Rewards-Structure-TnC-28-05-25.pdf",
+    "perks": [
+      "The 10-point rate applies only to eligible domestic spend above ₹20,000 in the statement. If a payment crosses the threshold, estimate each portion separately. Eligible international and linked FIRST Digital purchases help reach the threshold.",
+      "Estimates use ₹0.25 per point. Qualifying hotel and flight redemptions through the bank app are worth ₹0.40 per point, subject to redemption limits. Fuel, EMI, cash, fees, loan-on-card and balance transfers earn no points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible domestic spend within the first ₹20,000",
+        "kind": "points",
+        "rate": 5,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Eligible domestic portion above ₹20,000",
+        "kind": "points",
+        "rate": 10,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Eligible international purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Rent, government, wallet loads or education",
+        "kind": "points",
+        "rate": 3,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "FASTag, railway, insurance or utilities",
+        "kind": "points",
+        "rate": 1,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      }
+    ]
+  },
+  "IDFC FIRST Mayura Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/Mayura-CC-Rewards-Structure-TnC-28-05-25.pdf",
+    "perks": [
+      "The 10-point rate applies only to eligible domestic spend above ₹20,000 in the statement. If a payment crosses the threshold, estimate each portion separately. Eligible international and linked FIRST Digital purchases help reach the threshold.",
+      "Estimates use ₹0.25 per point. Qualifying hotel and flight redemptions through the bank app are worth ₹0.50 per point, subject to redemption limits. Fuel, EMI, cash, fees, loan-on-card and balance transfers earn no points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible domestic spend within the first ₹20,000",
+        "kind": "points",
+        "rate": 5,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Eligible domestic portion above ₹20,000",
+        "kind": "points",
+        "rate": 10,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Eligible international purchase",
+        "kind": "points",
+        "rate": 5,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Rent, government, wallet loads or education",
+        "kind": "points",
+        "rate": 3,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "FASTag, railway, insurance or utilities",
+        "kind": "points",
+        "rate": 1,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      }
+    ]
+  },
+  "IDFC FIRST Power Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/cards/Savings-Maximiser-FIRST-Power.pdf",
+    "perks": [
+      "Fuel points apply to authorised HPCL merchant IDs and eligible HP Pay card payments. Ordinary fuel UPI payments and other fuel pumps earn no fuel points. HP Pay Happy Coins accrue separately.",
+      "For FASTag, recharge an IDFC FIRST tag through the bank’s mobile app or FIRSTforward. The grocery and utility limit is shared. Insurance, EMI and ATM withdrawals earn no regular points. Eligible cycle spend is limited to the assigned credit limit."
+    ],
+    "offers": [
+      {
+        "label": "Eligible HPCL fuel paid by card",
+        "kind": "points",
+        "rate": 21,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25,
+        "cap": 700,
+        "period": "statement cycle",
+        "requiresHeadroom": true
+      },
+      {
+        "label": "Groceries or utilities",
+        "kind": "points",
+        "rate": 15,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25,
+        "cap": 400,
+        "period": "statement cycle",
+        "requiresHeadroom": true
+      },
+      {
+        "label": "Eligible IDFC FIRST FASTag recharge",
+        "kind": "points",
+        "rate": 15,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25,
+        "cap": 200,
+        "period": "statement cycle",
+        "requiresHeadroom": true
+      },
+      {
+        "label": "Other eligible retail or merchant UPI",
+        "kind": "points",
+        "rate": 2,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "HP Pay fuel · additional HP Pay rewards",
+        "kind": "points",
+        "rate": 6,
+        "block": 100,
+        "unit": "Happy Coins",
+        "value": 0.25,
+        "cap": 600,
+        "period": "month",
+        "requiresHeadroom": true
+      }
+    ]
+  },
+  "IDFC FIRST Power+ Credit Card": {
+    "source": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/cards/Savings-Maximiser-FIRST-Power-plus.pdf",
+    "perks": [
+      "Fuel points apply to authorised HPCL merchant IDs and eligible HP Pay card payments. Ordinary fuel UPI payments and other fuel pumps earn no fuel points. HP Pay Happy Coins accrue separately.",
+      "For FASTag, recharge an IDFC FIRST tag through the bank’s mobile app or FIRSTforward. The grocery and utility limit is shared. Insurance, EMI and ATM withdrawals earn no regular points. Eligible cycle spend is limited to the assigned credit limit."
+    ],
+    "offers": [
+      {
+        "label": "Eligible HPCL fuel paid by card",
+        "kind": "points",
+        "rate": 30,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25,
+        "cap": 2400,
+        "period": "statement cycle",
+        "requiresHeadroom": true
+      },
+      {
+        "label": "Groceries or utilities",
+        "kind": "points",
+        "rate": 30,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25,
+        "cap": 400,
+        "period": "statement cycle",
+        "requiresHeadroom": true
+      },
+      {
+        "label": "Eligible IDFC FIRST FASTag recharge",
+        "kind": "points",
+        "rate": 30,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25,
+        "cap": 200,
+        "period": "statement cycle",
+        "requiresHeadroom": true
+      },
+      {
+        "label": "Other eligible retail or merchant UPI",
+        "kind": "points",
+        "rate": 3,
+        "block": 150,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "HP Pay fuel · additional HP Pay rewards",
+        "kind": "points",
+        "rate": 6,
+        "block": 100,
+        "unit": "Happy Coins",
+        "value": 0.25,
+        "cap": 600,
+        "period": "month",
+        "requiresHeadroom": true
+      }
+    ]
+  }
+}

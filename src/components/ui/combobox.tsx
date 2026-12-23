@@ -112,7 +112,7 @@ export function Combobox({
                 className="w-full bg-transparent py-2.5 text-sm outline-none placeholder:text-ink-3"
               />
             </div>
-            <Command.List className="max-h-[264px] overflow-y-auto p-1.5">
+            <Command.List className="max-h-[min(264px,calc(var(--radix-popover-content-available-height)-3rem))] overflow-y-auto overscroll-contain p-1.5">
               <Command.Empty className="px-2 py-6 text-center text-[0.8125rem] text-ink-3">
                 {emptyLabel}
               </Command.Empty>

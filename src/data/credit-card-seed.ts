@@ -8,6 +8,7 @@ import {
   type CreditCardCatalogExtension,
 } from "./credit-card-catalog-extra-a";
 import { CREDIT_CARD_CATALOG_EXTRA_B } from "./credit-card-catalog-extra-b";
+import { RBL_XTRA_FLAGS, RBL_XTRA_ID } from "./rbl-xtra";
 import {
   firstResearchUrl,
   getCreditCardResearch,
@@ -18,7 +19,7 @@ import {
   researchSummary,
 } from "./credit-card-research";
 
-export const CREDIT_CARD_CATALOG_VERSION = "india-2026-09-10-v8";
+export const CREDIT_CARD_CATALOG_VERSION = "india-2026-12-23-v9";
 
 /**
  * This stable legacy card has executable rules, but the engine does not model
@@ -26,6 +27,7 @@ export const CREDIT_CARD_CATALOG_VERSION = "india-2026-09-10-v8";
  * never as an exact statement outcome.
  */
 export const PARTIAL_REWARD_CARD_IDS = new Set([
+  RBL_XTRA_ID,
   "card-flipkart-axis",
   "card-hdfc-millennia-cc",
   "card-slice-rupay",
@@ -77,6 +79,10 @@ const PARTIAL_REWARD_CONFIG: Record<
     options?: Record<string, unknown>;
   }
 > = {
+  [RBL_XTRA_ID]: {
+    rewardUnit: "Fuel Points", unitValuePaise: 50, rewardKind: "points",
+    options: { flags: RBL_XTRA_FLAGS },
+  },
   "card-flipkart-axis": {
     rewardUnit: "INR",
     unitValuePaise: 100,
@@ -297,8 +303,10 @@ function projectExtensionCatalog(): CreditCardInstrumentSeed[] {
         firstResearchUrl(research?.officialSourceUrl ?? null) ?? item.officialUrl;
       const termsUrl =
         firstResearchUrl(research?.rewardSourceUrl ?? null) ?? officialUrl;
+      const storageId = `card-catalog-${item.id}`;
+      const calculator = PARTIAL_REWARD_CONFIG[storageId];
       return {
-        id: `card-catalog-${item.id}`,
+        id: storageId,
         name: item.name,
         shortName: shortName(item.name),
         issuer: item.issuer,
@@ -306,9 +314,9 @@ function projectExtensionCatalog(): CreditCardInstrumentSeed[] {
         kind: "credit",
         colorFrom: colors[0],
         colorTo: colors[1],
-        rewardUnit: "Rewards (manual)",
-        unitValuePaise: 0,
-        rewardKind: "points",
+        rewardUnit: calculator?.rewardUnit ?? "Rewards (manual)",
+        unitValuePaise: calculator?.unitValuePaise ?? 0,
+        rewardKind: calculator?.rewardKind ?? "points",
         annualFeePaise: researchedAnnualFee ?? 0,
         annualFeeKnown: researchedAnnualFee != null,
         joiningFeePaise: researchedJoiningFee ?? 0,
@@ -318,11 +326,12 @@ function projectExtensionCatalog(): CreditCardInstrumentSeed[] {
           "Check the linked issuer page for the current fee on your exact variant.",
         perks: JSON.stringify(research ? researchPerks(research) : []),
         sourceNote: JSON.stringify([
-          "Card name and availability verified from the issuer catalogue. Detailed reward automation is intentionally disabled.",
+          ...(calculator ? [] : ["Card name and availability verified from the issuer catalogue. Detailed reward automation is intentionally disabled."]),
           ...(research ? researchSourceNotes(research) : []),
         ]),
         options: JSON.stringify({
           catalogExtension: true,
+          ...calculator?.options,
           researchVersion: research ? "2026-09-09-second-pass" : null,
           catalogResearch: research,
         }),
@@ -334,7 +343,7 @@ function projectExtensionCatalog(): CreditCardInstrumentSeed[] {
         termsUrl,
         verifiedAt: research?.rewardResearchDate ?? "2026-09-08",
         availability: item.availability,
-        rewardCoverage: "manual",
+        rewardCoverage: calculator ? "partial" : "manual",
         isCatalogCard: true,
         archived: false,
         sortOrder: 1_000 + index,

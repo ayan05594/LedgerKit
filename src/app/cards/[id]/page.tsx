@@ -19,6 +19,8 @@ import {
 import { useReducedMotion } from "motion/react";
 import type { RewardRule } from "@/db/schema";
 import type { CreditCardResearch } from "@/data/credit-card-research";
+import { offersForCard } from "@/data/card-offers";
+import { describePurchaseOffer } from "@/lib/rewards/purchase-estimate";
 import {
   useCreateRule,
   useInstrument,
@@ -103,6 +105,7 @@ export default function CardDetailPage() {
     {},
   );
   const research = readCardResearch(instrumentOptions.catalogResearch);
+  const reviewed = research && offersForCard(research.name);
   const rewardSourceUrl = firstUrl(research?.rewardSourceUrl);
   const sourceNote = readableSourceNote(instrument.sourceNote);
   const rewardIsCalculable = rewardAutomationEnabled(instrument);
@@ -158,6 +161,9 @@ export default function CardDetailPage() {
         </div>
       </div>
 
+      {instrument.isCatalogCard && research?.status === "Selectable" && <Link
+        href={`/cards/calculator?card=${encodeURIComponent(research.name)}`}
+        className="btn btn-secondary btn-sm">Calculate a purchase reward</Link>}
       <CardBillingDashboard instrumentId={id} />
 
       {sourceNote && (
@@ -215,7 +221,15 @@ export default function CardDetailPage() {
             )}
           </Panel>
 
-          {research && (
+          {reviewed && <Panel title="Rewards and benefits">
+            <ul className="list-disc space-y-2 pl-5 text-sm text-ink-2">{reviewed.perks.map(perk => <li key={perk}>{perk}</li>)}</ul>
+            <ul className="mt-3 divide-y divide-rule text-sm">{reviewed.offers.map((offer, index) => <li key={index} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-2">
+              <span>{offer.label}</span>
+              <span className="font-semibold">{describePurchaseOffer(offer)}</span>
+            </li>)}</ul>
+            <a href={reviewed.source} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm text-accent">Issuer terms <ExternalLink className="size-3" /></a>
+          </Panel>}
+          {research && !reviewed && (
             <Panel
               title="Reward programme"
               subtitle="Research supplied for this exact card variant. Blank fields remain unknown rather than being treated as zero."

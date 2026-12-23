@@ -1,0 +1,817 @@
+{
+  "Axis Bank SELECT Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/axis-bank-select-credit-card",
+    "perks": [
+      "Retail shopping earns the higher rate on the first ₹20,000 of eligible monthly spend. Additional eligible spend earns the base rate.",
+      "Eligible annual spend of ₹3 lakh unlocks 5,000 bonus points. The annual fee waiver threshold is ₹8 lakh."
+    ],
+    "offers": [
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "EDGE points"
+      },
+      {
+        "label": "Retail shopping within ₹20,000 monthly band",
+        "kind": "points",
+        "rate": 20,
+        "block": 200,
+        "unit": "EDGE points",
+        "cap": 2000,
+        "period": "calendar month"
+      }
+    ]
+  },
+  "IndianOil Axis Bank Credit Card": {
+    "source": "https://cugrendrer.axisbank.com/docs/default-source/default-document-library/terms-and-conditions-for-iocl-credit-card.pdf",
+    "perks": [
+      "Fuel and online shopping each have a separate ₹5,000 monthly accelerated spend allowance. Fuel beyond the allowance earns zero points.",
+      "The first qualifying fuel purchase within 30 days can earn a welcome award of up to 1,250 points."
+    ],
+    "offers": [
+      {
+        "label": "IndianOil fuel",
+        "kind": "points",
+        "rate": 20,
+        "block": 100,
+        "unit": "EDGE points",
+        "value": 0.2,
+        "cap": 1000,
+        "period": "calendar month"
+      },
+      {
+        "label": "Eligible online shopping",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "unit": "EDGE points",
+        "value": 0.2,
+        "cap": 250,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "EDGE points",
+        "value": 0.2
+      }
+    ]
+  },
+  "Airtel Axis Bank Credit Card": {
+    "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-cashback-for-airtel-axis-bank-credit-card.pdf",
+    "perks": [
+      "Airtel Thanks telecom bills earn 25%, capped at twice the same statement’s base cashback. Other eligible Thanks utilities earn 10%, capped at that base cashback. Both limits are zero without base earnings.",
+      "Eligible online purchases on Blinkit, Zomato and District Movies earn 10% in each partner’s wallet, up to ₹200 per partner per month. Zomato and Blinkit require a ₹499 order."
+    ],
+    "offers": [
+      {
+        "label": "Eligible base purchases",
+        "kind": "cashback",
+        "rate": 1,
+        "wholeUnits": true
+      },
+      {
+        "label": "Airtel Thanks telecom bill",
+        "kind": "cashback",
+        "rate": 25,
+        "wholeUnits": true,
+        "requiresHeadroom": true
+      },
+      {
+        "label": "Other eligible Airtel Thanks utility bill",
+        "kind": "cashback",
+        "rate": 10,
+        "wholeUnits": true,
+        "requiresHeadroom": true
+      }
+    ]
+  },
+  "Flipkart Axis Bank Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+    "perks": [
+      "Flipkart, Cleartrip and Myntra each have their own ₹4,000 statement-quarter limit. The preferred-partner rate depends on the merchant identifier.",
+      "Eligible petrol transactions between ₹400 and ₹4,000 qualify for surcharge relief, limited to ₹400 a statement."
+    ],
+    "offers": [
+      {
+        "label": "Flipkart",
+        "kind": "cashback",
+        "rate": 5,
+        "cap": 4000,
+        "period": "statement quarter"
+      },
+      {
+        "label": "Cleartrip",
+        "kind": "cashback",
+        "rate": 5,
+        "cap": 4000,
+        "period": "statement quarter"
+      },
+      {
+        "label": "Myntra",
+        "kind": "cashback",
+        "rate": 7.5,
+        "cap": 4000,
+        "period": "statement quarter"
+      },
+      {
+        "label": "Qualifying preferred partner",
+        "kind": "cashback",
+        "rate": 4
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "cashback",
+        "rate": 1
+      }
+    ]
+  },
+  "Axis Bank Privilege Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits",
+    "perks": [
+      "Eligible paid cards receive 12,500 points on the first transaction within 30 days after the joining fee is charged. Select domestic lounges allow up to two visits per quarter subject to eligibility."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail purchases",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "EDGE points"
+      }
+    ]
+  },
+  "Axis Bank Neo Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
+    "perks": [
+      "The first utility payment within 30 days qualifies for a one-time ₹300 cashback ceiling. BookMyShow purchases can receive a 10% discount, limited to ₹100 per month."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail purchases",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "unit": "EDGE points"
+      },
+      {
+        "label": "First eligible utility payment within 30 days",
+        "kind": "cashback",
+        "rate": 100,
+        "cap": 300,
+        "period": "once on activation"
+      }
+    ]
+  },
+  "IndiGo Axis Bank Premium Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-premium-credit-card",
+    "perks": [
+      "The annual renewal benefit includes 5,000 IndiGo BluChips and a 6E Eats voucher after the fee is paid. Domestic lounge access requires ₹50,000 in qualifying spend over the preceding three months."
+    ],
+    "offers": [
+      {
+        "label": "IndiGo channels",
+        "kind": "points",
+        "rate": 7,
+        "block": 100,
+        "unit": "BluChips"
+      },
+      {
+        "label": "Hotels and groceries",
+        "kind": "points",
+        "rate": 3,
+        "block": 100,
+        "unit": "BluChips"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "BluChips"
+      }
+    ]
+  },
+  "Axis Bank MY ZONE Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
+    "perks": [
+      "The first purchase within 30 days can unlock an annual SonyLIV subscription. Eligible anniversary-year spend of ₹1.5 lakh earns 1,000 bonus points.",
+      "Movie offers, fuel, wallets, rent, insurance and other excluded categories earn no points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail purchases",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "EDGE points"
+      }
+    ]
+  },
+  "Axis Bank ACE Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+    "perks": [
+      "The 4% and 5% offers share one ₹500 statement allowance. Eligible fuel transactions of ₹400–₹4,000 receive a surcharge waiver up to ₹500 per statement."
+    ],
+    "offers": [
+      {
+        "label": "Eligible bills and recharges via Google Pay",
+        "kind": "cashback",
+        "rate": 5,
+        "cap": 500,
+        "period": "statement cycle",
+        "nearestWhole": true
+      },
+      {
+        "label": "Swiggy, Zomato or Ola",
+        "kind": "cashback",
+        "rate": 4,
+        "cap": 500,
+        "period": "statement cycle",
+        "nearestWhole": true
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "cashback",
+        "rate": 1.5,
+        "nearestWhole": true
+      }
+    ]
+  },
+  "Axis Bank Rewards Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+    "perks": [
+      "Apparel and department stores earn the higher rate within ₹7,000 of category spend per statement. Later eligible spend earns the base rate. ₹30,000 of qualifying net spending in a statement earns 1,500 bonus points."
+    ],
+    "offers": [
+      {
+        "label": "Apparel or department stores within the accelerated band",
+        "kind": "points",
+        "rate": 20,
+        "block": 125,
+        "unit": "EDGE points",
+        "cap": 1120,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 125,
+        "unit": "EDGE points"
+      }
+    ]
+  },
+  "Google Pay Flex Axis Bank Credit Card": {
+    "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/terms-and-conditions-for-google-pay-flex-axis-bank-credit-card.pdf",
+    "perks": [
+      "Estimate on cumulative eligible cycle spend. A Star is worth ₹1 on eligible Google Pay UPI redemption. The 1,500-Star cycle allowance includes category bonuses.",
+      "With at least ₹100 spent in the previous cycle, crossing ₹15,000 increases the rate for the entire current cycle. Eligible Google One accounts get a higher rate than standard accounts."
+    ],
+    "offers": [
+      {
+        "label": "Standard active account, cycle spend up to ₹15,000",
+        "kind": "points",
+        "rate": 4,
+        "block": 500,
+        "unit": "Stars",
+        "value": 1,
+        "cap": 1500,
+        "period": "reward cycle"
+      },
+      {
+        "label": "Standard active account, cycle spend above ₹15,000",
+        "kind": "points",
+        "rate": 8,
+        "block": 500,
+        "unit": "Stars",
+        "value": 1,
+        "min": 15000.01,
+        "cap": 1500,
+        "period": "reward cycle"
+      },
+      {
+        "label": "Eligible Google One active account, cycle spend up to ₹15,000",
+        "kind": "points",
+        "rate": 8,
+        "block": 500,
+        "unit": "Stars",
+        "value": 1,
+        "cap": 1500,
+        "period": "reward cycle"
+      },
+      {
+        "label": "Eligible Google One active account, cycle spend above ₹15,000",
+        "kind": "points",
+        "rate": 16,
+        "block": 500,
+        "unit": "Stars",
+        "value": 1,
+        "min": 15000.01,
+        "cap": 1500,
+        "period": "reward cycle"
+      }
+    ]
+  },
+  "Axis Bank HORIZON Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/axis-horizon-credit-card",
+    "perks": [
+      "The eligible paid-card welcome offer gives 5,000 EDGE Miles on a purchase of at least ₹1,000 within 30 days. Domestic lounge allowances depend on the payment network."
+    ],
+    "offers": [
+      {
+        "label": "Travel EDGE or direct airline website",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "unit": "EDGE Miles"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "EDGE Miles"
+      }
+    ]
+  },
+  "Axis Bank Cashback Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/cashback-credit-card",
+    "perks": [
+      "Online rewards apply progressively across eligible statement spend. For a purchase crossing a threshold, calculate each portion in its own band. Total online cashback is limited to ₹4,000 per statement.",
+      "Qualifying anniversary-year spend of ₹4 lakh can waive the renewal fee, depending on the fee profile."
+    ],
+    "offers": [
+      {
+        "label": "First ₹5,000 of eligible online spending",
+        "kind": "cashback",
+        "rate": 2,
+        "cap": 100,
+        "period": "statement cycle",
+        "wholeUnits": true
+      },
+      {
+        "label": "Online portion above ₹5,000 through ₹40,000",
+        "kind": "cashback",
+        "rate": 5,
+        "cap": 1750,
+        "period": "statement cycle",
+        "wholeUnits": true
+      },
+      {
+        "label": "Online portion above ₹40,000",
+        "kind": "cashback",
+        "rate": 7,
+        "cap": 2150,
+        "period": "statement cycle",
+        "wholeUnits": true
+      },
+      {
+        "label": "Eligible offline or travel",
+        "kind": "cashback",
+        "rate": 0.75,
+        "wholeUnits": true
+      },
+      {
+        "label": "Eligible utility bill",
+        "kind": "cashback",
+        "rate": 0.5,
+        "cap": 100,
+        "period": "statement cycle",
+        "wholeUnits": true
+      }
+    ]
+  },
+  "Axis Bank Magnus Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/axis-bank-magnus-credit-card",
+    "perks": [
+      "Only incremental eligible spend above ₹1.5 lakh each calendar month earns 35 points per ₹200, up to the assigned credit limit plus ₹1.5 lakh. Split purchases crossing that threshold into their respective bands.",
+      "For standard Magnus, five EDGE points can transfer into two partner miles under the applicable transfer programme."
+    ],
+    "offers": [
+      {
+        "label": "Eligible spend in first ₹1.5 lakh monthly band",
+        "kind": "points",
+        "rate": 12,
+        "block": 200,
+        "unit": "EDGE points"
+      },
+      {
+        "label": "Eligible portion above ₹1.5 lakh within credit-limit band",
+        "kind": "points",
+        "rate": 35,
+        "block": 200,
+        "unit": "EDGE points"
+      }
+    ]
+  },
+  "Axis Bank Reserve Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/reserve-credit-card/beyond-expectations-always",
+    "perks": [
+      "International purchases qualify for double points on monthly spend up to the assigned credit limit. The base rate applies beyond that band.",
+      "A 1% fuel surcharge waiver applies to eligible ₹400–₹4,000 purchases, limited to ₹400 per month."
+    ],
+    "offers": [
+      {
+        "label": "Eligible domestic or above-limit international",
+        "kind": "points",
+        "rate": 15,
+        "block": 200,
+        "unit": "EDGE points"
+      },
+      {
+        "label": "Eligible international within monthly credit-limit band",
+        "kind": "points",
+        "rate": 30,
+        "block": 200,
+        "unit": "EDGE points"
+      }
+    ]
+  },
+  "Axis Bank MY ZONE Easy Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/my-zone-easy-credit-card",
+    "perks": [
+      "This card is secured against an Axis Bank fixed deposit. The cinema offer applies to merchants coded 7832 or 7922, and those purchases earn movie cashback instead of points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible domestic purchase",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "EDGE points"
+      },
+      {
+        "label": "Eligible cinema ticket",
+        "kind": "cashback",
+        "rate": 25,
+        "cap": 1000,
+        "period": "calendar year"
+      }
+    ]
+  },
+  "IndianOil Axis Bank Easy Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/credit-card-against-fixed-deposit",
+    "perks": [
+      "The fixed-deposit variant advertises 4% value on eligible IndianOil fuel and a first-fuel award of up to 1,250 points. Axis links this variant to the IndianOil product terms."
+    ],
+    "offers": [
+      {
+        "label": "Eligible IndianOil fuel",
+        "kind": "points",
+        "rate": 20,
+        "block": 100,
+        "unit": "EDGE points",
+        "value": 0.2,
+        "cap": 1000,
+        "period": "calendar month"
+      }
+    ]
+  },
+  "Axis Bank Privilege Easy Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/privilege-easy-credit-card",
+    "perks": [
+      "This fixed-deposit card offers 10,000 milestone points for ₹2.5 lakh of eligible spending in a card anniversary year. Paid cards may also earn 12,500 points after the first qualifying transaction."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail purchases",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "EDGE points"
+      }
+    ]
+  },
+  "Axis Bank Atlas Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+    "perks": [
+      "The accelerated travel rate applies to up to ₹2 lakh of eligible monthly spend. Further eligible spending earns the base rate. Booking directly with the airline or hotel matters.",
+      "Travel benefits increase with anniversary-year spending tiers at ₹7.5 lakh and ₹15 lakh."
+    ],
+    "offers": [
+      {
+        "label": "Direct airlines, hotels or Travel EDGE within ₹2 lakh monthly band",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "unit": "EDGE Miles",
+        "cap": 10000,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "EDGE Miles"
+      }
+    ]
+  },
+  "Axis Bank AURA Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/axis-bank-aura-credit-card",
+    "perks": [
+      "The insurance accelerator applies to up to ₹10,000 of eligible transaction value. Wellness benefits include up to four Practo video consultations per month."
+    ],
+    "offers": [
+      {
+        "label": "Eligible insurance spend",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "EDGE points",
+        "cap": 500,
+        "period": "transaction"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "EDGE points"
+      }
+    ]
+  },
+  "IndianOil Axis Bank Premium Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/indianoil-premium-credit-card",
+    "perks": [
+      "The fuel accelerator covers the first ₹15,000 of monthly IndianOil spend. Grocery acceleration covers the first ₹5,000. Further eligible spend earns one EDGE Mile per ₹150.",
+      "Two domestic lounge visits per quarter are available subject to eligibility."
+    ],
+    "offers": [
+      {
+        "label": "IndianOil fuel within ₹15,000 monthly band",
+        "kind": "points",
+        "rate": 6,
+        "block": 150,
+        "unit": "EDGE Miles",
+        "cap": 600,
+        "period": "calendar month"
+      },
+      {
+        "label": "Eligible groceries within ₹5,000 monthly band",
+        "kind": "points",
+        "rate": 2,
+        "block": 150,
+        "unit": "EDGE Miles",
+        "cap": 66,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 1,
+        "block": 150,
+        "unit": "EDGE Miles"
+      }
+    ]
+  },
+  "Axis Bank Pride Platinum Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/pride-platinum-credit-card",
+    "perks": [
+      "Eligible fuel purchases qualify for a surcharge waiver capped at ₹250 per statement. The Pride range is designed for defence personnel."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail purchases",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "EDGE points"
+      }
+    ]
+  },
+  "Axis Bank Pride Signature Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/pride-signature-credit-card",
+    "perks": [
+      "Eligible cardholders can access select domestic lounges twice per quarter. A partner dining offer gives 15% off qualifying orders of ₹2,500 or more, limited to ₹500 once per month."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail purchases",
+        "kind": "points",
+        "rate": 8,
+        "block": 200,
+        "unit": "EDGE points"
+      }
+    ]
+  },
+  "SpiceJet Axis Bank Voyage Black Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-black-credit-card",
+    "perks": [
+      "On a qualifying direct SpiceJet booking, the card contributes 12 points per ₹200. Separate SpiceClub Gold membership earnings can add another 16. The calculator shows the card portion.",
+      "Domestic lounge eligibility requires ₹50,000 of qualifying spending in the preceding quarter."
+    ],
+    "offers": [
+      {
+        "label": "SpiceJet app or website, card portion",
+        "kind": "points",
+        "rate": 12,
+        "block": 200,
+        "unit": "SpiceClub points"
+      },
+      {
+        "label": "Eligible online food, bills or entertainment",
+        "kind": "points",
+        "rate": 12,
+        "block": 200,
+        "unit": "SpiceClub points"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "unit": "SpiceClub points"
+      }
+    ]
+  },
+  "Fibe Axis Bank Credit Card": {
+    "source": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-cashback-on-fibe-axis-bank-credit-card.pdf",
+    "perks": [
+      "Eligible online food delivery, local transport and entertainment share the statement cashback cap with base purchases. Fuel, insurance, education, wallets and specified UPI transactions are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Eligible online food, commute or entertainment",
+        "kind": "cashback",
+        "rate": 3,
+        "cap": 1500,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "cashback",
+        "rate": 1,
+        "cap": 1500,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "Shoppers Stop Axis Bank Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/axis-bank-shoppers-stop-credit-card",
+    "perks": [
+      "First Citizen points are store loyalty rewards. The private-label rate differs from beauty and other brands sold by Shoppers Stop. Eligible cards can receive Shoppers Stop and HomeStop joining vouchers."
+    ],
+    "offers": [
+      {
+        "label": "Shoppers Stop private labels",
+        "kind": "points",
+        "rate": 20,
+        "block": 200,
+        "unit": "First Citizen points"
+      },
+      {
+        "label": "Shoppers Stop beauty and other brands",
+        "kind": "points",
+        "rate": 12,
+        "block": 200,
+        "unit": "First Citizen points"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "First Citizen points"
+      }
+    ]
+  },
+  "SpiceJet Axis Bank Voyage Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/spicejet-axis-bank-voyage-credit-card",
+    "perks": [
+      "A direct SpiceJet booking earns six card points per ₹200. Qualifying SpiceClub Silver membership can add 12 points separately. The calculator shows the card portion.",
+      "Eligible cardholders receive 1,000 SpiceClub points on renewal. Fuel, wallet loads and EMI transactions are excluded from core earnings."
+    ],
+    "offers": [
+      {
+        "label": "SpiceJet app or website, card portion",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "unit": "SpiceClub points"
+      },
+      {
+        "label": "Eligible online food, bills or entertainment",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "unit": "SpiceClub points"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 3,
+        "block": 200,
+        "unit": "SpiceClub points"
+      }
+    ]
+  },
+  "Samsung Axis Bank Signature Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/samsung-axis-bank-signature-credit-card",
+    "perks": [
+      "Samsung cashback has both a ₹2,500 monthly cap and a ₹10,000 card-year cap. Qualifying purchases include EMI on approved channels. Amazon and Flipkart purchases do not qualify.",
+      "Preferred partners include BigBasket, Tata 1mg, Urban Company, Myntra and Zomato."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Samsung channel within remaining annual cap",
+        "kind": "cashback",
+        "rate": 10,
+        "cap": 2500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Eligible preferred partner",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "unit": "EDGE points"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "unit": "EDGE points"
+      }
+    ]
+  },
+  "Miles & More Axis Bank Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/miles-more-credit-card",
+    "perks": [
+      "World and World Select have different earning and bonus rates. Following eligibility checks, the respective welcome offers are 5,000 and 15,000 award miles. Redemption follows Miles & More programme terms."
+    ],
+    "offers": [
+      {
+        "label": "World variant, eligible spend",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "Award Miles"
+      },
+      {
+        "label": "World Select variant, eligible spend",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "unit": "Award Miles"
+      }
+    ]
+  },
+  "LIC Axis Bank Signature Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-signature-credit-card",
+    "perks": [
+      "Eligible cardholders receive up to eight domestic lounge visits a year. Points can be exchanged for products or vouchers. Fuel, wallet loads and EMI conversions are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Eligible LIC premium or foreign-currency transaction",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "Plus points"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "Plus points"
+      },
+      {
+        "label": "First eligible utility bill within 30 days",
+        "kind": "cashback",
+        "rate": 100,
+        "cap": 300,
+        "period": "once on activation"
+      }
+    ]
+  },
+  "LIC Axis Bank Platinum Credit Card": {
+    "source": "https://www.axis.bank.in/cards/credit-card/lic-axis-bank-platinum-credit-card",
+    "perks": [
+      "Rewards can be redeemed for vouchers or merchandise through customer care. Fuel, wallet top-ups and conversions to EMI are excluded from earning."
+    ],
+    "offers": [
+      {
+        "label": "Eligible LIC premium or foreign-currency transaction",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "Reward points"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "Reward points"
+      }
+    ]
+  }
+}

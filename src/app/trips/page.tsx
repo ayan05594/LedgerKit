@@ -54,7 +54,8 @@ export default function TripsPage() {
             <h2 className="mb-3 text-lg font-semibold">Your trips <span className="ml-1 text-sm font-normal text-ink-2">({cards.length})</span></h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {cards.map((card) => (
-                <Link key={card.trip.id} href={`/trips/${card.trip.id}`} className="panel group min-w-0 p-5 transition-colors hover:border-teal-600">
+                <article key={card.trip.id} className="panel group min-w-0 transition-colors hover:border-teal-600">
+                  <Link href={`/trips/${encodeURIComponent(card.trip.id)}`} className="block rounded-xl px-4 pt-4 sm:px-5 sm:pt-5">
                   <div className="flex items-start justify-between gap-3"><div className="flex min-w-0 items-start gap-3">
                     <span className="rounded-xl bg-teal-50 p-2.5 text-teal-800"><Luggage className="size-5" /></span>
                     <div className="min-w-0"><h3 className="mb-1.5 break-words font-semibold">{card.trip.name}</h3><div className="text-ink-2"><TripLocation trip={card.trip} /></div></div>
@@ -62,7 +63,13 @@ export default function TripsPage() {
                   <div className="mt-5 flex flex-wrap items-end justify-between gap-2 border-t border-rule pt-3"><div><p className="text-xs text-ink-2">Group spending</p><p className="figure text-xl">{formatMoney(card.totalSpentPaise)}</p></div>
                     <div className="flex items-center gap-2"><div className="flex -space-x-2">{card.members.map((m, i) => <Avatar key={m.id} member={m} index={i} />)}</div><span className="text-xs text-ink-2">{card.memberCount} {card.memberCount === 1 ? "member" : "members"}</span></div>
                   </div>
-                </Link>
+                  </Link>
+                  <Link href={`/trips/${encodeURIComponent(card.trip.id)}#my-expenses`}
+                    aria-label={`My expenses for ${card.trip.name}, your share ${formatMoney(card.selfSharePaise)}`}
+                    className="mt-2 flex min-h-11 items-center justify-between gap-2 rounded-b-xl bg-teal-50/60 px-4 text-sm font-medium text-teal-900 hover:bg-teal-50 sm:px-5">
+                    My expenses <span className="flex items-center gap-1.5"><span className="text-xs font-normal">Your share</span><span className="tnum">{formatMoney(card.selfSharePaise)}</span><ArrowUpRight aria-hidden="true" className="size-3.5" /></span>
+                  </Link>
+                </article>
               ))}
             </div>
           </section>

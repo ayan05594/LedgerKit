@@ -4,6 +4,16 @@
 source workbook for the 295-card India catalogue. Its `Catalogue` sheet maps
 exactly to the stable card names in `src/data/credit-card-seed.ts`.
 
+The purchase calculator uses the issuer and programme terms in
+`src/data/card-offers/` for currently selectable cards. Each profile is keyed
+by the exact catalogue name and links to its source. The IndianOil RBL Bank
+XTRA calculator uses `src/data/rbl-xtra.ts` and its dedicated estimator.
+The December 2026 review takes precedence over older workbook earning notes.
+Use `npm test` to check catalogue coverage, amount boundaries and cap handling.
+
+Purchase scenarios estimate one eligible purchase. They are independent of
+the rules that automatically post rewards when someone files an expense.
+
 Blank workbook cells mean **unknown or not sufficiently verified**. They must
 never be interpreted as zero, no cap, no exclusion, or no fee.
 

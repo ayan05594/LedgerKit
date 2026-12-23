@@ -1,0 +1,816 @@
+{
+  "CASHBACK SBI Card": {
+    "source": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf",
+    "perks": [
+      "Online and offline purchases have separate ₹2,000 cashback limits each statement cycle. The issuer excludes fuel, utilities, jewellery, rent, wallets, insurance, education and railway payments, among other categories."
+    ],
+    "offers": [
+      {
+        "label": "Eligible online purchase",
+        "kind": "cashback",
+        "rate": 5,
+        "cap": 2000,
+        "period": "statement cycle",
+        "wholeUnits": true
+      },
+      {
+        "label": "Eligible offline purchase",
+        "kind": "cashback",
+        "rate": 1,
+        "cap": 2000,
+        "period": "statement cycle",
+        "wholeUnits": true
+      }
+    ]
+  },
+  "SimplyCLICK SBI Card": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/simplyclick-sbi-card.html",
+    "perks": [
+      "The partner tier covers online purchases at named partners such as Myntra, Swiggy and BookMyShow. After an accelerated monthly allowance is exhausted, eligible spend earns the base rate."
+    ],
+    "offers": [
+      {
+        "label": "Listed online partner, within accelerated allowance",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "cap": 10000,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible online purchase, within accelerated allowance",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "cap": 10000,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible retail purchases or after the accelerated allowance",
+        "kind": "points",
+        "rate": 1,
+        "block": 100
+      }
+    ]
+  },
+  "Tata Neu Infinity SBI Card": {
+    "source": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/11308526461099604449",
+    "perks": [
+      "Each NeuCoin gives ₹1 towards eligible Tata purchases. Select Tata Neu app purchases may also earn NeuPass offers. Eligible grocery, insurance, utility and telecom spending each has a 2,000-NeuCoin monthly category cap."
+    ],
+    "offers": [
+      {
+        "label": "Participating Tata brand, non-EMI, non-UPI purchase outside capped categories",
+        "kind": "points",
+        "percentOfSpend": true,
+        "rate": 5,
+        "unit": "NeuCoins",
+        "value": 1,
+        "wholeUnits": true
+      },
+      {
+        "label": "Eligible non-Tata retail outside capped categories",
+        "kind": "points",
+        "percentOfSpend": true,
+        "rate": 1.5,
+        "unit": "NeuCoins",
+        "value": 1,
+        "wholeUnits": true
+      },
+      {
+        "label": "Eligible RuPay UPI payment",
+        "kind": "points",
+        "percentOfSpend": true,
+        "rate": 1.5,
+        "unit": "NeuCoins",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month",
+        "wholeUnits": true
+      }
+    ]
+  },
+  "IndiGo SBI Card": {
+    "source": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/IndiGo-Base-E-kit_TnC-Booklet.pdf",
+    "perks": [
+      "Pay the annual fee and transact within 60 days of opening to qualify for a 2,500-BluChip welcome voucher. Airline rewards post to the linked IndiGo loyalty account."
+    ],
+    "offers": [
+      {
+        "label": "IndiGo flight on the airline website or app",
+        "kind": "points",
+        "rate": 3,
+        "block": 100,
+        "unit": "BluChips"
+      },
+      {
+        "label": "Eligible lodging or travel merchant",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "BluChips"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "BluChips"
+      }
+    ]
+  },
+  "IndiGo SBI Card ELITE": {
+    "source": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/IndiGo-Elite-TnC-Booklet.pdf",
+    "perks": [
+      "A first purchase within 60 days and payment of the annual fee qualify for the 5,000-BluChip and 6E Eats welcome vouchers."
+    ],
+    "offers": [
+      {
+        "label": "IndiGo flight on the airline website or app",
+        "kind": "points",
+        "rate": 7,
+        "block": 100,
+        "unit": "BluChips"
+      },
+      {
+        "label": "Eligible lodging or travel merchant",
+        "kind": "points",
+        "rate": 3,
+        "block": 100,
+        "unit": "BluChips"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "BluChips"
+      }
+    ]
+  },
+  "Flipkart SBI Card": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/flipkart-sbi-card.html",
+    "perks": [
+      "Eligible cashback posts to the card account after statement generation. Cleartrip discounts have separate booking terms."
+    ],
+    "offers": [
+      {
+        "label": "Myntra",
+        "kind": "cashback",
+        "rate": 7.5,
+        "cap": 4000,
+        "period": "calendar quarter",
+        "wholeUnits": true
+      },
+      {
+        "label": "Flipkart, including Shopsy",
+        "kind": "cashback",
+        "rate": 5,
+        "cap": 4000,
+        "period": "calendar quarter",
+        "wholeUnits": true
+      },
+      {
+        "label": "Listed preferred merchant",
+        "kind": "cashback",
+        "rate": 4,
+        "cap": 4000,
+        "period": "calendar quarter",
+        "wholeUnits": true
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "cashback",
+        "rate": 1,
+        "wholeUnits": true
+      }
+    ]
+  },
+  "Apollo SBI Card SELECT": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/apollo-sbi-card-select.html",
+    "perks": [
+      "Eligible points convert to Apollo Health Credits worth ₹1 each for Apollo redemptions. The annual health-check benefit requires ₹50,000 of spending within 90 days of the card anniversary."
+    ],
+    "offers": [
+      {
+        "label": "Apollo Pharmacy or Apollo 24|7",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "value": 1,
+        "cap": 5000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible dining, entertainment, cinema or travel",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "value": 1,
+        "cap": 5000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "value": 1
+      }
+    ]
+  },
+  "Tata Neu Plus SBI Card": {
+    "source": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/Tata-Neu-Plus-Booklet.pdf",
+    "perks": [
+      "Paying the joining fee qualifies for 499 welcome NeuCoins. Each NeuCoin gives ₹1 on participating Tata purchases. A separate NeuPass benefit can apply on selected Tata Neu purchases."
+    ],
+    "offers": [
+      {
+        "label": "Participating Tata brand, non-EMI, non-UPI purchase outside capped categories",
+        "kind": "points",
+        "percentOfSpend": true,
+        "rate": 2,
+        "unit": "NeuCoins",
+        "value": 1,
+        "wholeUnits": true
+      },
+      {
+        "label": "Eligible non-Tata retail outside capped categories",
+        "kind": "points",
+        "percentOfSpend": true,
+        "rate": 1,
+        "unit": "NeuCoins",
+        "value": 1,
+        "wholeUnits": true
+      },
+      {
+        "label": "Eligible RuPay UPI payment",
+        "kind": "points",
+        "percentOfSpend": true,
+        "rate": 1,
+        "unit": "NeuCoins",
+        "value": 1,
+        "cap": 500,
+        "period": "statement cycle",
+        "wholeUnits": true
+      }
+    ]
+  },
+  "KrisFlyer SBI Card": {
+    "source": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/15279656968120668107",
+    "perks": [
+      "The welcome offer awards 3,000 KrisFlyer miles subject to joining-fee payment and the issuer’s activation conditions. Earned miles go to the linked frequent-flyer account."
+    ],
+    "offers": [
+      {
+        "label": "Singapore Airlines purchase",
+        "kind": "points",
+        "rate": 5,
+        "block": 200,
+        "unit": "KrisFlyer miles"
+      },
+      {
+        "label": "Eligible international purchase",
+        "kind": "points",
+        "rate": 5,
+        "block": 200,
+        "unit": "KrisFlyer miles"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "KrisFlyer miles"
+      }
+    ]
+  },
+  "KrisFlyer SBI Card Apex": {
+    "source": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/krisFlyer-sbi-card-apex-tnc.pdf",
+    "perks": [
+      "The welcome offer awards 10,000 KrisFlyer miles subject to joining-fee payment and the issuer’s activation conditions. Earned miles go to the linked frequent-flyer account."
+    ],
+    "offers": [
+      {
+        "label": "Singapore Airlines purchase",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "KrisFlyer miles"
+      },
+      {
+        "label": "Eligible international purchase",
+        "kind": "points",
+        "rate": 8,
+        "block": 200,
+        "unit": "KrisFlyer miles"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "unit": "KrisFlyer miles"
+      }
+    ]
+  },
+  "SBI Card Miles Elite": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles-elite.html",
+    "perks": [
+      "Eligible annual spending of ₹12 lakh earns 20,000 bonus Travel Credits. Redemption choices include travel, airline or hotel transfers, and catalogue rewards."
+    ],
+    "offers": [
+      {
+        "label": "Eligible travel merchant",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "unit": "Travel Credits"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "Travel Credits"
+      }
+    ]
+  },
+  "SBI Card MILES PRIME": {
+    "source": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/sbi-card-miles-prime-tnc.pdf",
+    "perks": [
+      "Eligible annual spending of ₹8 lakh earns 10,000 bonus Travel Credits. Redemption choices include travel, airline or hotel transfers, and catalogue rewards."
+    ],
+    "offers": [
+      {
+        "label": "Eligible travel merchant",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "Travel Credits"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "Travel Credits"
+      }
+    ]
+  },
+  "SBI Card MILES": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-miles.html",
+    "perks": [
+      "Eligible annual spending of ₹5 lakh earns 5,000 bonus Travel Credits. Redemption choices include travel, airline or hotel transfers, and catalogue rewards."
+    ],
+    "offers": [
+      {
+        "label": "Eligible travel merchant",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "Travel Credits"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "unit": "Travel Credits"
+      }
+    ]
+  },
+  "Titan SBI Card": {
+    "source": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/FAQfortitan.pdf",
+    "perks": [
+      "Tanishq awards vouchers worth 3% on eligible purchases, up to ₹25,000 a quarter. The two cashback tiers have separate ₹10,000 quarterly allowances. Non-Titan reward points can go towards Titan vouchers at ₹0.25 each."
+    ],
+    "offers": [
+      {
+        "label": "World of Titan, Taneira, Titan Eye+, Helios, Fastrack, Skinn, Irth or Sonata",
+        "kind": "cashback",
+        "rate": 7.5,
+        "cap": 10000,
+        "period": "calendar quarter"
+      },
+      {
+        "label": "Mia, CaratLane or Zoya",
+        "kind": "cashback",
+        "rate": 5,
+        "cap": 10000,
+        "period": "calendar quarter"
+      },
+      {
+        "label": "Eligible non-Titan retail excluding fuel, rent, wallets and utilities",
+        "kind": "points",
+        "rate": 6,
+        "block": 100,
+        "value": 0.25,
+        "cap": 6000,
+        "period": "calendar month"
+      }
+    ]
+  },
+  "Reliance SBI Card": {
+    "source": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/reliance-sbi-card-tnc.pdf",
+    "perks": [
+      "The higher Reliance earn rates apply to eligible direct card payments at participating outlets. RuPay UPI payments at these outlets earn the base rate."
+    ],
+    "offers": [
+      {
+        "label": "AJIO or JioMart online by card",
+        "kind": "points",
+        "rate": 10,
+        "block": 100
+      },
+      {
+        "label": "Other participating Reliance retail outlet by card",
+        "kind": "points",
+        "rate": 5,
+        "block": 100
+      },
+      {
+        "label": "Eligible dining or cinema",
+        "kind": "points",
+        "rate": 5,
+        "block": 100
+      },
+      {
+        "label": "Eligible other retail or RuPay UPI at a participating Reliance outlet",
+        "kind": "points",
+        "rate": 1,
+        "block": 100
+      }
+    ]
+  },
+  "Reliance SBI Card PRIME": {
+    "source": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/tnc/reliance-prime-tnc.pdf",
+    "perks": [
+      "The higher Reliance earn rates apply to eligible direct card payments at participating outlets. RuPay UPI payments at these outlets earn the base rate."
+    ],
+    "offers": [
+      {
+        "label": "AJIO or JioMart online by card",
+        "kind": "points",
+        "rate": 20,
+        "block": 100
+      },
+      {
+        "label": "Other participating Reliance retail outlet by card",
+        "kind": "points",
+        "rate": 10,
+        "block": 100
+      },
+      {
+        "label": "Eligible dining or cinema",
+        "kind": "points",
+        "rate": 5,
+        "block": 100
+      },
+      {
+        "label": "Eligible other retail or RuPay UPI at a participating Reliance outlet",
+        "kind": "points",
+        "rate": 2,
+        "block": 100
+      }
+    ]
+  },
+  "SBI Card PULSE": {
+    "source": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/Pulse-tnc-booklet-combined.pdf",
+    "perks": [
+      "Points can be redeemed against card dues at ₹0.25 each. The joining-fee and activation conditions apply to the card’s fitness and pharmacy memberships."
+    ],
+    "offers": [
+      {
+        "label": "Eligible chemist, pharmacy, sports, dining or cinema, within accelerated allowance",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "value": 0.25,
+        "cap": 7500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible retail purchases or after the accelerated allowance",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "value": 0.25
+      }
+    ]
+  },
+  "BPCL SBI Card": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card.html",
+    "perks": [
+      "Eligible BPCL fuel points can be redeemed for fuel at participating outlets. The separate surcharge waiver applies to eligible BPCL POS fuel charges up to ₹4,000 and is limited to ₹100 per statement."
+    ],
+    "offers": [
+      {
+        "label": "Eligible BPCL fuel",
+        "kind": "points",
+        "rate": 13,
+        "block": 100,
+        "value": 0.25,
+        "cap": 1300,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible dining, cinema, department store or groceries within accelerated allowance",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "value": 0.25,
+        "cap": 5000,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible retail excluding non-BPCL fuel and wallet loads",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "value": 0.25
+      }
+    ]
+  },
+  "BPCL SBI Card OCTANE": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/bpcl-sbi-card-octane.html",
+    "perks": [
+      "Fuel and Bharat Gas have separate points allowances. Eligible BPCL POS fuel transactions up to ₹4,000 can also qualify for a surcharge waiver up to ₹100 per statement."
+    ],
+    "offers": [
+      {
+        "label": "Eligible BPCL fuel or lubricants",
+        "kind": "points",
+        "rate": 25,
+        "block": 100,
+        "value": 0.25,
+        "cap": 2500,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Bharat Gas website or app",
+        "kind": "points",
+        "rate": 25,
+        "block": 100,
+        "value": 0.25,
+        "cap": 500,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible dining, cinema, groceries or department stores within accelerated allowance",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "value": 0.25,
+        "cap": 7500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible retail excluding non-BPCL fuel and wallet loads",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "value": 0.25
+      }
+    ]
+  },
+  "SBI Card ELITE": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-elite.html",
+    "perks": [
+      "The card offers an eligible ₹5,000 welcome voucher after annual-fee payment. Additional points are available at qualifying annual spend milestones."
+    ],
+    "offers": [
+      {
+        "label": "Eligible dining, groceries or department store within accelerated allowance",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "value": 0.25,
+        "cap": 10000,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible retail purchases or after the accelerated allowance",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "value": 0.25
+      }
+    ]
+  },
+  "SBI Card PRIME": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/sbi-card-prime.html",
+    "perks": [
+      "Birthday rewards apply the day before, on and the day after the cardholder’s birthday. Eligible utility standing instructions have their own allowance."
+    ],
+    "offers": [
+      {
+        "label": "Eligible dining, groceries, department stores or movies within accelerated allowance",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "value": 0.25,
+        "cap": 7500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Eligible birthday-window purchase",
+        "kind": "points",
+        "rate": 20,
+        "block": 100,
+        "value": 0.25,
+        "cap": 2000,
+        "period": "year"
+      },
+      {
+        "label": "Utility standing instruction registered through SBI Card",
+        "kind": "points",
+        "rate": 20,
+        "block": 100,
+        "value": 0.25,
+        "cap": 3000,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible retail purchases or after the accelerated allowance",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "value": 0.25
+      }
+    ]
+  },
+  "SimplySAVE SBI Card": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/simplysave-sbi-card.html",
+    "perks": [
+      "The accelerated allowance covers eligible groceries, department stores, dining and cinema together. Spend ₹2,000 in the first 60 days to qualify for 2,000 welcome points, subject to joining-fee terms."
+    ],
+    "offers": [
+      {
+        "label": "Eligible accelerated purchase within monthly allowance",
+        "kind": "points",
+        "rate": 10,
+        "block": 150,
+        "cap": 5000,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible retail purchases or after the accelerated allowance",
+        "kind": "points",
+        "rate": 1,
+        "block": 150
+      }
+    ]
+  },
+  "IRCTC SBI Card Premier": {
+    "source": "https://www.sbicard.com/lscs/v1/rsvnlt/nodeid/1001261675660829118",
+    "perks": [
+      "The issuer advertises up to 10% on eligible AC base fares for bookings with the linked IRCTC account. Its booklet also gives a different rail calculation denominator. Check the points posted by IRCTC for rail purchases."
+    ],
+    "offers": [
+      {
+        "label": "IRCTC Air website",
+        "kind": "points",
+        "rate": 5,
+        "block": 125,
+        "cap": 750,
+        "period": "statement cycle"
+      },
+      {
+        "label": "IRCTC eCatering website",
+        "kind": "points",
+        "rate": 5,
+        "block": 125
+      },
+      {
+        "label": "Eligible dining or utility standing instruction",
+        "kind": "points",
+        "rate": 3,
+        "block": 125
+      },
+      {
+        "label": "Eligible non-fuel retail purchase",
+        "kind": "points",
+        "rate": 1,
+        "block": 125
+      }
+    ]
+  },
+  "IRCTC SBI Platinum Card": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/irctc-sbi-platinum-card.html",
+    "perks": [
+      "The travel date sets the earn rate. Book through the linked IRCTC account and include the primary cardholder as a passenger. Use eligible AC base fare and exclude reservation fees and taxes. Each point covers ₹1 of eligible rail fare at redemption."
+    ],
+    "offers": [
+      {
+        "label": "Eligible AC fare for travel 15 Jan–31 Mar or 15 Jul–15 Sep",
+        "kind": "points",
+        "rate": 10,
+        "percentOfSpend": true,
+        "value": 1,
+        "wholeUnits": true
+      },
+      {
+        "label": "Eligible AC fare for travel 1 Apr–14 Jul or 16 Sep–14 Jan",
+        "kind": "points",
+        "rate": 4,
+        "percentOfSpend": true,
+        "value": 1,
+        "wholeUnits": true
+      },
+      {
+        "label": "Eligible non-fuel retail purchase",
+        "kind": "points",
+        "rate": 1,
+        "block": 125
+      }
+    ]
+  },
+  "Landmark Rewards SBI Card": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/landmark-sbi-card.html",
+    "perks": [
+      "Paying the annual fee qualifies for 2,000 welcome points. Participating Landmark brands include Lifestyle, Home Centre, Max, Spar, Babyshop and EasyBuy. Fuel, rent, government charges, gaming, wallets and EMI are excluded from base earnings."
+    ],
+    "offers": [
+      {
+        "label": "Participating Landmark store or website",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "value": 0.25
+      },
+      {
+        "label": "Eligible dining, cinema or international purchase",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "value": 0.25
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "value": 0.25
+      }
+    ]
+  },
+  "Landmark Rewards SBI Card SELECT": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/landmark-sbi-card-select.html",
+    "perks": [
+      "Paying the annual fee qualifies for 6,000 welcome points. Participating Landmark brands include Lifestyle, Home Centre, Max, Spar, Babyshop and EasyBuy. Fuel, rent, government charges, gaming, wallets and EMI are excluded from base earnings."
+    ],
+    "offers": [
+      {
+        "label": "Participating Landmark store or website",
+        "kind": "points",
+        "rate": 15,
+        "block": 100,
+        "value": 0.25
+      },
+      {
+        "label": "Eligible dining, cinema or international purchase",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "value": 0.25
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "value": 0.25
+      }
+    ]
+  },
+  "Landmark Rewards SBI Card PRIME": {
+    "source": "https://www.sbicard.com/en/personal/credit-cards/landmark-sbi-card-prime.html",
+    "perks": [
+      "Paying the annual fee qualifies for 12,000 welcome points. Participating Landmark brands include Lifestyle, Home Centre, Max, Spar, Babyshop and EasyBuy. Fuel, rent, government charges, gaming, wallets and EMI are excluded from base earnings."
+    ],
+    "offers": [
+      {
+        "label": "Participating Landmark store or website",
+        "kind": "points",
+        "rate": 25,
+        "block": 100,
+        "value": 0.25
+      },
+      {
+        "label": "Eligible dining, cinema or international purchase",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "value": 0.25
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "value": 0.25
+      }
+    ]
+  }
+}

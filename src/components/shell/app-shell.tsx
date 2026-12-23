@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowLeftRight,
+  Calculator,
   CreditCard,
   Landmark,
   LayoutDashboard,
@@ -38,8 +39,11 @@ const NAV = [
 ];
 
 /** The most common phone destinations; secondary setup pages live under More. */
-const PHONE_TABS = [NAV[0], NAV[1], NAV[5]];
-const MORE_LINKS = NAV.filter((item) => !PHONE_TABS.includes(item));
+const PHONE_TABS = NAV.filter(item => ["/", "/expenses", "/trips"].includes(item.href));
+const MORE_LINKS = [
+  { href: "/cards/calculator", label: "Reward calculator", icon: Calculator },
+  ...NAV.filter((item) => !PHONE_TABS.includes(item)),
+];
 
 function isActive(href: string, pathname: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -110,32 +114,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (isBarePage) {
     return <>{children}</>;
   }
-
-  const currentLabel =
-    NAV.find((item) => isActive(item.href, pathname))?.label ?? "LedgerKit";
+  const activeMoreLink = MORE_LINKS.find(item => isActive(item.href, pathname));
 
   return (
     <div className="min-h-dvh lg:flex">
-      {/* --------------------------------------------------- phone top bar */}
-      <header className="sticky top-0 z-30 flex items-center gap-2.5 border-b border-rule bg-surface/95 px-4 py-2.5 backdrop-blur lg:hidden">
-        <Link href="/" aria-label="LedgerKit home">
-          <Mark />
-        </Link>
-        <span className="min-w-0 flex-1 truncate text-[0.9375rem] font-semibold tracking-[-0.015em]">
-          {currentLabel}
-        </span>
-        <Link
-          href="/settings"
-          aria-label="Settings"
-          className={cn(
-            "btn btn-ghost btn-icon",
-            pathname.startsWith("/settings") && "text-ink",
-          )}
-        >
-          <Settings className="size-4" />
-        </Link>
-      </header>
-
       {/* ------------------------------------------------ desktop left rail */}
       <aside
         className={cn(
@@ -265,26 +247,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         aria-label="Main"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-rule bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
       >
-        <div className="mx-auto grid max-w-[520px] grid-cols-5 items-end px-1 pt-1">
+        <div className="mx-auto grid max-w-[520px] grid-cols-5 items-center px-1 py-1">
           <TabLink {...PHONE_TABS[0]} pathname={pathname} />
           <TabLink {...PHONE_TABS[1]} pathname={pathname} />
 
-          <div className="flex justify-center pb-1.5">
-            <button
-              type="button"
-              onClick={() => setAddOpen(true)}
-              aria-label={expenseLabel}
-              className="flex size-12 items-center justify-center rounded-full bg-ink text-white transition-transform active:scale-95"
-            >
-              <Plus className="size-5" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setAddOpen(true)}
+            aria-label={expenseLabel}
+            className="flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-[10px] text-[0.6875rem] font-semibold"
+          >
+            <span className="flex h-7 w-10 items-center justify-center rounded-full bg-ink text-white"><Plus className="size-4" /></span>
+            Add
+          </button>
 
-          <TabLink {...PHONE_TABS[2]} shortLabel="Owed" pathname={pathname} />
+          <TabLink {...PHONE_TABS[2]} pathname={pathname} />
           <TabButton
             label="More"
             icon={MoreHorizontal}
-            active={MORE_LINKS.some((l) => isActive(l.href, pathname))}
+            active={moreOpen || !!activeMoreLink}
             onClick={() => setMoreOpen(true)}
           />
         </div>
@@ -293,28 +274,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <Sheet
         open={moreOpen}
         onOpenChange={setMoreOpen}
-        title="Everything else"
+        title="More"
         placement="bottom"
       >
-        <nav className="space-y-1">
+        <nav aria-label="More destinations" className="grid grid-cols-2 gap-2">
           {MORE_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={item === activeMoreLink ? "page" : undefined}
+              onClick={() => setMoreOpen(false)}
               className={cn(
-                "flex items-center gap-3 rounded-[10px] px-3 py-3 text-[0.9375rem] font-medium",
-                isActive(item.href, pathname)
+                "flex min-h-12 items-center gap-2 rounded-[10px] border border-rule px-3 py-2 text-sm font-medium",
+                item === activeMoreLink
                   ? "bg-sunken text-ink"
                   : "text-ink-2 active:bg-sunken",
               )}
             >
-              <item.icon className="size-4" />
+              <item.icon className="size-4 shrink-0" />
               {item.label}
             </Link>
           ))}
         </nav>
         <Link
           href="/settings#profile"
+          onClick={() => setMoreOpen(false)}
           className="mt-4 flex items-center gap-3 rounded-[10px] bg-sunken/70 px-3 py-3"
           title={profile?.email}
         >
@@ -382,13 +366,11 @@ function RailLink({
 function TabLink({
   href,
   label,
-  shortLabel,
   icon: Icon,
   pathname,
 }: {
   href: string;
   label: string;
-  shortLabel?: string;
   icon: React.ComponentType<{ className?: string }>;
   pathname: string;
 }) {
@@ -398,12 +380,12 @@ function TabLink({
       href={href}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex flex-col items-center gap-1 rounded-[10px] px-1 py-2 text-[0.6875rem] font-medium transition-colors",
-        active ? "text-ink" : "text-ink-3",
+        "flex min-h-12 flex-col items-center justify-center gap-1 rounded-[10px] px-1 text-[0.6875rem] font-medium transition-colors",
+        active ? "bg-accent-soft text-accent" : "text-ink-2",
       )}
     >
       <Icon className="size-[1.15rem]" />
-      <span className="max-w-full truncate">{shortLabel ?? label}</span>
+      <span className="max-w-full truncate">{label}</span>
     </Link>
   );
 }
@@ -423,9 +405,10 @@ function TabButton({
     <button
       type="button"
       onClick={onClick}
+      aria-haspopup="dialog"
       className={cn(
-        "flex flex-col items-center gap-1 rounded-[10px] px-1 py-2 text-[0.6875rem] font-medium transition-colors",
-        active ? "text-ink" : "text-ink-3",
+        "flex min-h-12 flex-col items-center justify-center gap-1 rounded-[10px] px-1 text-[0.6875rem] font-medium transition-colors",
+        active ? "bg-accent-soft text-accent" : "text-ink-2",
       )}
     >
       <Icon className="size-[1.15rem]" />

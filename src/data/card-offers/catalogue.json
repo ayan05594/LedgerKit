@@ -1,0 +1,2350 @@
+{
+  "Millennia Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/millennia-credit-card/Terms-and-Conditions-Millennia-Credit-Card.pdf#page=1",
+    "perks": [
+      "For a statement credit, one CashPoint is worth ₹1. SmartBuy and PayZapp use the base channel rate even at accelerated merchants."
+    ],
+    "offers": [
+      {
+        "label": "Direct eligible purchase at a listed 5% partner",
+        "kind": "points",
+        "rate": 5,
+        "percentOfSpend": true,
+        "unit": "CashPoints",
+        "value": 1,
+        "cap": 1000,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible spend or SmartBuy / PayZapp",
+        "kind": "points",
+        "rate": 1,
+        "percentOfSpend": true,
+        "unit": "CashPoints",
+        "value": 1,
+        "cap": 1000,
+        "period": "calendar month"
+      }
+    ]
+  },
+  "IndianOil HDFC Bank Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/indian-oil-hdfc-bank-credit-card/T-and-C-Indian-Oil-Credit-Card.pdf#page=1",
+    "perks": [
+      "Fuel earns at an IndianOil-authorised terminal. Groceries and eligible bills each have their own 100-point monthly limit and ₹150 purchase minimum.",
+      "The estimate values one Fuel Point at ₹0.96 when exchanged for fuel at participating IndianOil pumps. A statement credit gives ₹0.20 per point."
+    ],
+    "offers": [
+      {
+        "label": "IndianOil fuel · first six months",
+        "kind": "points",
+        "rate": 5,
+        "percentOfSpend": true,
+        "unit": "Fuel Points",
+        "cap": 250,
+        "period": "calendar month",
+        "value": 0.96
+      },
+      {
+        "label": "IndianOil fuel · from month seven",
+        "kind": "points",
+        "rate": 5,
+        "percentOfSpend": true,
+        "unit": "Fuel Points",
+        "cap": 150,
+        "period": "calendar month",
+        "value": 0.96
+      },
+      {
+        "label": "Eligible groceries",
+        "kind": "points",
+        "rate": 5,
+        "percentOfSpend": true,
+        "unit": "Fuel Points",
+        "min": 150,
+        "cap": 100,
+        "period": "calendar month",
+        "value": 0.96
+      },
+      {
+        "label": "Eligible utility or telecom bill",
+        "kind": "points",
+        "rate": 5,
+        "percentOfSpend": true,
+        "unit": "Fuel Points",
+        "min": 150,
+        "cap": 100,
+        "period": "calendar month",
+        "value": 0.96
+      },
+      {
+        "label": "Eligible other spend",
+        "kind": "points",
+        "rate": 1,
+        "block": 150,
+        "unit": "Fuel Points",
+        "value": 0.96
+      }
+    ]
+  },
+  "Tata Neu Infinity HDFC Bank Credit Card": {
+    "source": "https://www.hdfc.bank.in/credit-cards/tata-neu-infinity-hdfc-bank-credit-card",
+    "perks": [
+      "UPI rates depend on the UPI ID used. Eligible UPI purchases share one monthly allowance, including payments to Tata brands."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Tata partner · card payment",
+        "kind": "points",
+        "rate": 5,
+        "percentOfSpend": true,
+        "unit": "NeuCoins",
+        "value": 1
+      },
+      {
+        "label": "Other eligible non-UPI retail",
+        "kind": "points",
+        "rate": 1.5,
+        "percentOfSpend": true,
+        "unit": "NeuCoins",
+        "value": 1
+      },
+      {
+        "label": "Eligible UPI · Tata Neu UPI ID",
+        "kind": "points",
+        "rate": 1.5,
+        "percentOfSpend": true,
+        "unit": "NeuCoins",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Eligible UPI · another UPI ID",
+        "kind": "points",
+        "rate": 0.5,
+        "percentOfSpend": true,
+        "unit": "NeuCoins",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month"
+      }
+    ]
+  },
+  "HDFC Bank MoneyBack+ Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/moneyback-plus-credit-card/pdf/MBPlus-TnCs.pdf",
+    "perks": [
+      "The 10X rate applies at Amazon, BigBasket, Flipkart, Reliance Smart SuperStore and Swiggy. Use the UPI tier for eligible RuPay UPI purchases.",
+      "The estimate uses the SmartBuy travel redemption value of ₹0.25 per CashPoint. CashPoints can cover up to half of an eligible flight or hotel booking."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail · travel redemption",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "CashPoints",
+        "value": 0.25
+      },
+      {
+        "label": "Eligible purchase at a 10X partner",
+        "kind": "points",
+        "rate": 20,
+        "block": 200,
+        "unit": "CashPoints",
+        "value": 0.25,
+        "cap": 2500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Eligible RuPay UPI purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "CashPoints",
+        "value": 0.25,
+        "cap": 500,
+        "period": "calendar month"
+      }
+    ]
+  },
+  "HDFC Bank Freedom Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/freedom-credit-card/freedom-tncs.pdf",
+    "perks": [
+      "The accelerated rate applies at BigBasket, BookMyShow, OYO, Swiggy and Uber. Eligible payments via RuPay UPI earn one CashPoint per ₹200."
+    ],
+    "offers": [
+      {
+        "label": "Other eligible retail",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "unit": "CashPoints"
+      },
+      {
+        "label": "Eligible purchase at a 10X partner",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "CashPoints",
+        "cap": 2500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Eligible RuPay UPI purchase",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "unit": "CashPoints",
+        "cap": 500,
+        "period": "calendar month"
+      }
+    ]
+  },
+  "PhonePe HDFC Bank Uno Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/phonepe-hdfc-bank-uno-credit-card-/phonepe-hdfc-bank-uno-cc-reward-points-tncs.pdf",
+    "perks": [
+      "The three monthly earning allowances are separate. Select-online rates require an eligible merchant and transaction classification.",
+      "Regular rewards accrue on complete rupees of eligible spend. The ₹100 threshold applies to qualifying welcome-offer payments. Statement redemption requires a balance of at least 500 points."
+    ],
+    "offers": [
+      {
+        "label": "Qualifying bills or travel on PhonePe",
+        "kind": "points",
+        "rate": 0.02,
+        "unit": "reward points",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month",
+        "block": 1,
+        "min": 1
+      },
+      {
+        "label": "Eligible listed online partner",
+        "kind": "points",
+        "rate": 0.01,
+        "unit": "reward points",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month",
+        "block": 1,
+        "min": 1
+      },
+      {
+        "label": "Eligible UPI scan and pay",
+        "kind": "points",
+        "rate": 0.01,
+        "unit": "reward points",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month",
+        "block": 1,
+        "min": 1
+      }
+    ]
+  },
+  "PhonePe HDFC Bank Ultimo Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/phonepe-hdfc-bank-ultimo-credit-card/phonepe-hdfc-bank-ultimo-cc-reward-points-tncs.pdf",
+    "perks": [
+      "A participating online merchant and eligible category are required for the boosted online rate.",
+      "Regular rewards accrue on complete rupees of eligible spend. The ₹100 threshold applies to qualifying welcome-offer payments. Statement redemption requires a balance of at least 500 points."
+    ],
+    "offers": [
+      {
+        "label": "Qualifying bills or travel on PhonePe",
+        "kind": "points",
+        "rate": 0.1,
+        "unit": "reward points",
+        "value": 1,
+        "cap": 1000,
+        "period": "calendar month",
+        "block": 1,
+        "min": 1
+      },
+      {
+        "label": "Eligible listed online partner",
+        "kind": "points",
+        "rate": 0.05,
+        "unit": "reward points",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month",
+        "block": 1,
+        "min": 1
+      },
+      {
+        "label": "Eligible UPI scan and pay",
+        "kind": "points",
+        "rate": 0.01,
+        "unit": "reward points",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month",
+        "block": 1,
+        "min": 1
+      }
+    ]
+  },
+  "HDFC Bank Diners Club Black Metal Edition Credit Card": {
+    "source": "https://v.hdfc.bank.in/htdocs/amp/personal/pay/cards/credit-cards/diners-club-black-metal-edition.html",
+    "perks": [
+      "Partner reward multipliers depend on the purchase channel."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail",
+        "kind": "points",
+        "rate": 5,
+        "block": 150
+      }
+    ]
+  },
+  "HDFC Bank PIXEL Play Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/pixel-play-credit-card/terms-and-conditions-zappmax-credit-card1.pdf#page=5",
+    "perks": [
+      "The accelerated merchant categories depend on the packs you activated. RuPay UPI has its own monthly allowance."
+    ],
+    "offers": [
+      {
+        "label": "Enrolled merchant pack",
+        "kind": "points",
+        "rate": 5,
+        "percentOfSpend": true,
+        "unit": "CashPoints",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Eligible SmartBuy",
+        "kind": "points",
+        "rate": 5,
+        "percentOfSpend": true,
+        "unit": "CashPoints",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Selected e-commerce platform",
+        "kind": "points",
+        "rate": 3,
+        "percentOfSpend": true,
+        "unit": "CashPoints",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Eligible RuPay UPI",
+        "kind": "points",
+        "rate": 1,
+        "percentOfSpend": true,
+        "unit": "CashPoints",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible retail",
+        "kind": "points",
+        "rate": 1,
+        "percentOfSpend": true,
+        "unit": "CashPoints",
+        "value": 1,
+        "cap": 15000,
+        "period": "calendar month"
+      }
+    ]
+  },
+  "HDFC Bank PIXEL Go Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/pixel-go-credit-card/pdfs/terms-n-conditions-pixel-go-credit-card.pdf#page=1",
+    "perks": [
+      "Use the dedicated UPI tier for RuPay payments. SmartBuy eligibility depends on the product purchased."
+    ],
+    "offers": [
+      {
+        "label": "Eligible SmartBuy",
+        "kind": "points",
+        "rate": 5,
+        "percentOfSpend": true,
+        "unit": "CashPoints",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Eligible RuPay UPI",
+        "kind": "points",
+        "rate": 1,
+        "percentOfSpend": true,
+        "unit": "CashPoints",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible retail",
+        "kind": "points",
+        "rate": 1,
+        "percentOfSpend": true,
+        "unit": "CashPoints",
+        "value": 1,
+        "cap": 15000,
+        "period": "calendar month"
+      }
+    ]
+  },
+  "HDFC Bank UPI RuPay Credit Card": {
+    "source": "https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-credit-card",
+    "perks": [
+      "One CashPoint converts to ₹0.25 against your statement. Purchases must be at least ₹100."
+    ],
+    "offers": [
+      {
+        "label": "Eligible groceries, supermarket, dining or PayZapp",
+        "kind": "points",
+        "rate": 3,
+        "percentOfSpend": true,
+        "unit": "CashPoints",
+        "value": 0.25,
+        "min": 100,
+        "cap": 500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Eligible utility payments",
+        "kind": "points",
+        "rate": 2,
+        "percentOfSpend": true,
+        "unit": "CashPoints",
+        "value": 0.25,
+        "min": 100,
+        "cap": 500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible spend",
+        "kind": "points",
+        "rate": 1,
+        "percentOfSpend": true,
+        "unit": "CashPoints",
+        "value": 0.25,
+        "min": 100,
+        "cap": 500,
+        "period": "calendar month"
+      }
+    ]
+  },
+  "HDFC Bank Regalia Gold Credit Card": {
+    "source": "https://www.hdfc.bank.in/credit-cards/regalia-gold-credit-card",
+    "perks": [
+      "Domestic lounge entry requires ₹60,000 of eligible spending in the previous quarter.",
+      "Selected partners, including Myntra and Nykaa, can earn five times the ordinary rate."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail",
+        "kind": "points",
+        "rate": 5,
+        "block": 200
+      }
+    ]
+  },
+  "HDFC Bank Diners Club Privilege Credit Card": {
+    "source": "https://www.hdfc.bank.in/credit-cards/rewards-credit-card",
+    "perks": [
+      "The Diners Club Privilege card earns points on qualifying retail payments."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail",
+        "kind": "points",
+        "rate": 4,
+        "block": 150
+      }
+    ]
+  },
+  "Tata Neu Plus HDFC Bank Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-plus-hdfc-bank-credit-card/pdfs/tata_neu_plus_card_faq.pdf#page=1",
+    "perks": [
+      "Tata Neu UPI and other UPI IDs draw on the same monthly limit. NeuCoins are usable within the Tata programme."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Tata partner · card payment",
+        "kind": "points",
+        "rate": 2,
+        "percentOfSpend": true,
+        "unit": "NeuCoins",
+        "value": 1
+      },
+      {
+        "label": "Other eligible non-UPI retail",
+        "kind": "points",
+        "rate": 1,
+        "percentOfSpend": true,
+        "unit": "NeuCoins",
+        "value": 1
+      },
+      {
+        "label": "Eligible UPI · Tata Neu UPI ID",
+        "kind": "points",
+        "rate": 1,
+        "percentOfSpend": true,
+        "unit": "NeuCoins",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month"
+      },
+      {
+        "label": "Eligible UPI · another UPI ID",
+        "kind": "points",
+        "rate": 0.25,
+        "percentOfSpend": true,
+        "unit": "NeuCoins",
+        "value": 1,
+        "cap": 500,
+        "period": "calendar month"
+      }
+    ]
+  },
+  "Swiggy HDFC Bank Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-hdfc-bank-credit-card/pdf/terms-and-conditions-swiggy-hdfc-bank-credit-card-18092026.pdf",
+    "perks": [
+      "Cashback is credited to the card statement. Only qualifying online merchant categories earn the shopping rate.",
+      "Cashback is rounded to the nearest rupee for each eligible purchase."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Swiggy food, Instamart or Dineout",
+        "kind": "cashback",
+        "rate": 10,
+        "min": 249,
+        "cap": 1500,
+        "period": "billing cycle",
+        "nearestWhole": true
+      },
+      {
+        "label": "Eligible online shopping",
+        "kind": "cashback",
+        "rate": 5,
+        "min": 100,
+        "cap": 1500,
+        "period": "billing cycle",
+        "nearestWhole": true
+      },
+      {
+        "label": "Other eligible retail",
+        "kind": "cashback",
+        "rate": 1,
+        "min": 100,
+        "cap": 500,
+        "period": "billing cycle",
+        "nearestWhole": true
+      }
+    ]
+  },
+  "Swiggy Ornge HDFC Bank Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-ornge-hdfc-bank-credit-card/pdf/combined-tncs-ornge-and-blck-15122026.pdf#page=11",
+    "perks": [
+      "The boosted Swiggy and specified online purchases share a billing-cycle limit. Swiggy Money and liquor are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Swiggy or listed online shopping",
+        "kind": "cashback",
+        "rate": 5,
+        "min": 249,
+        "cap": 1500,
+        "period": "billing cycle"
+      },
+      {
+        "label": "Other eligible retail",
+        "kind": "cashback",
+        "rate": 1,
+        "min": 100,
+        "cap": 500,
+        "period": "billing cycle"
+      }
+    ]
+  },
+  "Swiggy BLCK HDFC Bank Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-ornge-hdfc-bank-credit-card/pdf/combined-tncs-ornge-and-blck-15122026.pdf#page=1",
+    "perks": [
+      "Online partner purchases share an allowance with selected Cleartrip and Nykaa purchases. Wallet and liquor purchases on Swiggy are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Swiggy food, Instamart or Dineout",
+        "kind": "cashback",
+        "rate": 10,
+        "min": 249,
+        "cap": 1500,
+        "period": "billing cycle"
+      },
+      {
+        "label": "Eligible online shopping",
+        "kind": "cashback",
+        "rate": 5,
+        "min": 100,
+        "cap": 1500,
+        "period": "billing cycle"
+      },
+      {
+        "label": "Other eligible retail",
+        "kind": "cashback",
+        "rate": 1,
+        "min": 100,
+        "cap": 500,
+        "period": "billing cycle"
+      }
+    ]
+  },
+  "Marriott Bonvoy HDFC Bank Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/marriott-bonvoy-credit/product-feature-related-queries.pdf#page=1",
+    "perks": [
+      "Bonvoy points redeem for hotel awards. The 4-point tier applies to eligible travel, dining and entertainment spending up to ₹5 lakh per month."
+    ],
+    "offers": [
+      {
+        "label": "Participating Marriott property",
+        "kind": "points",
+        "rate": 8,
+        "block": 150,
+        "unit": "Bonvoy points"
+      },
+      {
+        "label": "Travel, dining or entertainment within the monthly spend limit",
+        "kind": "points",
+        "rate": 4,
+        "block": 150,
+        "unit": "Bonvoy points"
+      },
+      {
+        "label": "Other eligible retail",
+        "kind": "points",
+        "rate": 2,
+        "block": 150,
+        "unit": "Bonvoy points"
+      }
+    ]
+  },
+  "IRCTC HDFC Bank Credit Card": {
+    "source": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/irctc-credit-card/irctc-tnc-09-10-25.pdf#page=2",
+    "perks": [
+      "Train bookings via SmartBuy can also earn a separate cashback payment. The accelerated programme has an annual limit of 12,000."
+    ],
+    "offers": [
+      {
+        "label": "Eligible IRCTC train booking · ticket redemption",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "value": 1,
+        "cap": 1000,
+        "period": "calendar month"
+      },
+      {
+        "label": "SmartBuy train booking · additional cashback only",
+        "kind": "cashback",
+        "rate": 5,
+        "cap": 1000,
+        "period": "calendar month"
+      },
+      {
+        "label": "Other eligible retail · ticket redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "value": 1
+      }
+    ]
+  },
+  "HDFC Bank INFINIA Metal Edition Credit Card": {
+    "source": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+    "perks": [
+      "SmartBuy redemption limits vary by reward. Check the redemption route before assigning a cash value."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail",
+        "kind": "points",
+        "rate": 5,
+        "block": 150
+      }
+    ]
+  },
+  "Amazon Pay ICICI Bank Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card/faqs",
+    "perks": [
+      "Earnings are credited to your Amazon Pay balance after billing and have no general earning cap."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Amazon India purchase · Prime",
+        "kind": "points",
+        "rate": 5,
+        "percentOfSpend": true,
+        "unit": "Amazon Pay balance",
+        "value": 1
+      },
+      {
+        "label": "Eligible Amazon India purchase · non-Prime",
+        "kind": "points",
+        "rate": 3,
+        "percentOfSpend": true,
+        "unit": "Amazon Pay balance",
+        "value": 1
+      },
+      {
+        "label": "Eligible Amazon digital item, gift card or partner checkout",
+        "kind": "points",
+        "rate": 2,
+        "percentOfSpend": true,
+        "unit": "Amazon Pay balance",
+        "value": 1
+      },
+      {
+        "label": "Other eligible payments",
+        "kind": "points",
+        "rate": 1,
+        "percentOfSpend": true,
+        "unit": "Amazon Pay balance",
+        "value": 1
+      }
+    ]
+  },
+  "ICICI Bank Coral Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/coral-credit-card",
+    "perks": [
+      "The anniversary spending bonus starts at ₹2 lakh."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail in India",
+        "kind": "points",
+        "rate": 2,
+        "block": 100
+      },
+      {
+        "label": "Eligible utilities and insurance",
+        "kind": "points",
+        "rate": 1,
+        "block": 100
+      }
+    ]
+  },
+  "ICICI Bank Sapphiro Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/sapphiro-card",
+    "perks": [
+      "Bonus points start at ₹4 lakh of anniversary-year spending."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail in India",
+        "kind": "points",
+        "rate": 2,
+        "block": 100
+      },
+      {
+        "label": "Eligible international retail",
+        "kind": "points",
+        "rate": 4,
+        "block": 100
+      },
+      {
+        "label": "Eligible utilities and insurance",
+        "kind": "points",
+        "rate": 1,
+        "block": 100
+      }
+    ]
+  },
+  "Times Black ICICI Bank Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/times-black-icici-credit-card",
+    "perks": [
+      "For a statement credit, one point is worth ₹0.40. Fuel, rent and purchases changed to EMI earn no points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible domestic retail · statement credit",
+        "kind": "points",
+        "rate": 2,
+        "unit": "points",
+        "percentOfSpend": true,
+        "value": 0.4
+      },
+      {
+        "label": "Eligible utilities, insurance, education or government · statement credit",
+        "kind": "points",
+        "rate": 2,
+        "unit": "points",
+        "percentOfSpend": true,
+        "value": 0.4,
+        "cap": 5000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible international retail · statement credit",
+        "kind": "points",
+        "rate": 2.5,
+        "percentOfSpend": true,
+        "value": 0.4
+      }
+    ]
+  },
+  "ICICI Bank Emeralde Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-credit-card",
+    "perks": [
+      "Qualifying fuel purchases up to ₹4,000 have a 1% surcharge waiver."
+    ],
+    "offers": [
+      {
+        "label": "Eligible domestic or overseas retail",
+        "kind": "points",
+        "rate": 4,
+        "block": 100
+      },
+      {
+        "label": "Utilities or insurance",
+        "kind": "points",
+        "rate": 1,
+        "block": 100
+      }
+    ]
+  },
+  "ICICI Bank Rubyx Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/rubyx-credit-card",
+    "perks": [
+      "Spend above ₹3 lakh to qualify for the following year's fee waiver."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail in India",
+        "kind": "points",
+        "rate": 2,
+        "block": 100
+      },
+      {
+        "label": "Eligible international retail",
+        "kind": "points",
+        "rate": 4,
+        "block": 100
+      },
+      {
+        "label": "Eligible utilities and insurance",
+        "kind": "points",
+        "rate": 1,
+        "block": 100
+      }
+    ]
+  },
+  "ICICI Bank Platinum Chip Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/platinum-chip-credit-card",
+    "perks": [
+      "No joining or annual fee applies."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail in India",
+        "kind": "points",
+        "rate": 2,
+        "block": 100
+      },
+      {
+        "label": "Eligible utilities and insurance",
+        "kind": "points",
+        "rate": 1,
+        "block": 100
+      }
+    ]
+  },
+  "Adani One ICICI Bank Signature Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/signature-credit-card",
+    "perks": [
+      "Rewards are credited in Adani OneApp. Airport porter services have separate spending milestones."
+    ],
+    "offers": [
+      {
+        "label": "Adani One ecosystem",
+        "kind": "points",
+        "rate": 7,
+        "block": 100,
+        "unit": "Adani OneApp Rewards"
+      },
+      {
+        "label": "Eligible international retail",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "Adani OneApp Rewards"
+      },
+      {
+        "label": "Eligible domestic retail",
+        "kind": "points",
+        "rate": 1.5,
+        "block": 100,
+        "unit": "Adani OneApp Rewards"
+      }
+    ]
+  },
+  "Adani One ICICI Bank Platinum Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/adani-icici-credit-card/platinum-card",
+    "perks": [
+      "The domestic lounge allowance requires ₹75,000 of spending in the preceding qualifying quarter."
+    ],
+    "offers": [
+      {
+        "label": "Adani One ecosystem",
+        "kind": "points",
+        "rate": 3,
+        "block": 100,
+        "unit": "Adani OneApp Rewards"
+      },
+      {
+        "label": "Eligible international retail",
+        "kind": "points",
+        "rate": 1.5,
+        "block": 100,
+        "unit": "Adani OneApp Rewards"
+      },
+      {
+        "label": "Eligible domestic retail",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "Adani OneApp Rewards"
+      }
+    ]
+  },
+  "MakeMyTrip ICICI Bank Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/makemytrip/makemytrip-icici-bank-credit-card",
+    "perks": [
+      "Rewards credit to your MakeMyTrip wallet as myCash."
+    ],
+    "offers": [
+      {
+        "label": "MakeMyTrip hotel booking",
+        "kind": "points",
+        "rate": 6,
+        "block": 100,
+        "unit": "myCash"
+      },
+      {
+        "label": "MakeMyTrip flight, bus or cab",
+        "kind": "points",
+        "rate": 3,
+        "block": 100,
+        "unit": "myCash"
+      },
+      {
+        "label": "Other eligible retail",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "myCash"
+      }
+    ]
+  },
+  "Emirates ICICI Bank Emeralde Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-skywards/emirates-emeralde",
+    "perks": [
+      "Miles post to Emirates Skywards after the billing cycle."
+    ],
+    "offers": [
+      {
+        "label": "Domestic or overseas retail",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "Skywards miles"
+      }
+    ]
+  },
+  "Emirates ICICI Bank Sapphiro Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/emirates-skywards/emirates-sapphiro",
+    "perks": [
+      "Annual renewal earns 5,000 Skywards Miles."
+    ],
+    "offers": [
+      {
+        "label": "Eligible domestic or overseas retail",
+        "kind": "points",
+        "rate": 1.5,
+        "block": 100,
+        "unit": "Skywards miles"
+      }
+    ]
+  },
+  "HPCL Super Saver ICICI Bank Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver",
+    "perks": [
+      "The advertised HPCL fuel saving includes a surcharge waiver. Everyday essentials have a separate points limit."
+    ],
+    "offers": [
+      {
+        "label": "Eligible groceries, department stores or utilities",
+        "kind": "points",
+        "rate": 20,
+        "block": 100,
+        "cap": 400,
+        "period": "month"
+      },
+      {
+        "label": "Eligible HPCL fuel · cashback only",
+        "kind": "cashback",
+        "rate": 4,
+        "cap": 200,
+        "period": "month"
+      },
+      {
+        "label": "Other eligible retail",
+        "kind": "points",
+        "block": 100,
+        "rate": 2
+      }
+    ]
+  },
+  "HPCL ICICI Bank Coral Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-coral-credit-card",
+    "perks": [
+      "Eligible HPCL fuel purchases from ₹400 to ₹4,000 qualify for a separate 1% surcharge waiver."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail",
+        "kind": "points",
+        "rate": 2,
+        "block": 100
+      },
+      {
+        "label": "Eligible utilities",
+        "kind": "points",
+        "rate": 1,
+        "block": 100
+      }
+    ]
+  },
+  "ICICI Bank Expressions Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/expressions-card",
+    "perks": [
+      "Points can be redeemed through iMobile or the ICICI rewards catalogue."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail",
+        "kind": "points",
+        "rate": 3,
+        "block": 100
+      },
+      {
+        "label": "Utilities or insurance",
+        "kind": "points",
+        "rate": 1,
+        "block": 100
+      }
+    ]
+  },
+  "ICICI Bank Emeralde Private Metal Credit Card": {
+    "source": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+    "perks": [
+      "Enter the headroom for the individual category. The renewal fee is waived after qualifying annual spends above ₹10 lakh."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail",
+        "kind": "points",
+        "rate": 6,
+        "block": 200
+      },
+      {
+        "label": "Grocery, utilities or education",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "cap": 1000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Insurance",
+        "kind": "points",
+        "rate": 6,
+        "block": 200,
+        "cap": 5000,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "Kotak Cashback+ Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-cashback-plus-credit-card.html",
+    "perks": [
+      "Minimum redemption is 100 points. The boosted categories share a 750-point allowance per cycle."
+    ],
+    "offers": [
+      {
+        "kind": "cashback",
+        "rate": 5,
+        "label": "Eligible online groceries, food delivery, movie tickets or OTT",
+        "wholeUnits": true,
+        "cap": 750,
+        "period": "billing cycle"
+      },
+      {
+        "kind": "cashback",
+        "rate": 3,
+        "label": "Eligible non-UPI fuel spend · cashback only",
+        "wholeUnits": true,
+        "cap": 750,
+        "period": "billing cycle"
+      },
+      {
+        "kind": "cashback",
+        "rate": 0.5,
+        "label": "Other eligible purchases",
+        "wholeUnits": true
+      },
+      {
+        "label": "Eligible RuPay UPI spend",
+        "kind": "cashback",
+        "rate": 0.5,
+        "wholeUnits": true
+      }
+    ]
+  },
+  "IndianOil Kotak Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indian-oil-credit-card/faqs.html",
+    "perks": [
+      "IndianOil fuel also has a separate 1% surcharge waiver for ₹100–₹5,000 purchases, up to ₹100 per statement."
+    ],
+    "offers": [
+      {
+        "label": "Eligible IndianOil fuel · card payment",
+        "kind": "points",
+        "rate": 24,
+        "block": 150,
+        "value": 0.25,
+        "cap": 1200,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible dining or groceries · card payment",
+        "kind": "points",
+        "rate": 12,
+        "block": 150,
+        "value": 0.25,
+        "cap": 800,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "Kotak UPI RuPay Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-upi-rupay-credit-card.html",
+    "perks": [
+      "Cash redemption requires at least 2,000 points. Earning on utility payments is limited to the first ₹35,000 of cycle spend."
+    ],
+    "offers": [
+      {
+        "label": "Eligible UPI purchase · cash redemption",
+        "kind": "points",
+        "rate": 3,
+        "block": 100,
+        "value": 0.07
+      }
+    ]
+  },
+  "Kotak Zen Signature Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/zen-signature-credit-card.html",
+    "perks": [
+      "The 6,500-point cycle limit is shared. Fuel, rent, wallet loads, gaming and EMI conversions are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Eligible shopping",
+        "kind": "points",
+        "rate": 10,
+        "block": 150,
+        "unit": "Zen points",
+        "value": 0.2,
+        "cap": 6500,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible retail",
+        "kind": "points",
+        "rate": 5,
+        "block": 150,
+        "unit": "Zen points",
+        "value": 0.2,
+        "cap": 6500,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "Kotak Air+ Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card/faqs.html",
+    "perks": [
+      "Kotak Unbox permits Air Miles to cover up to 80% of an eligible travel booking."
+    ],
+    "offers": [
+      {
+        "label": "Eligible standard spending",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "Air Miles"
+      }
+    ]
+  },
+  "Kotak League Platinum Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/league-platinum-card/reward-redemption.html",
+    "perks": [
+      "Cash redemption requires a balance of at least 2,000 points. Apply the higher tier only to eligible spend in that tier."
+    ],
+    "offers": [
+      {
+        "label": "Eligible spending once anniversary-year spend reaches ₹2 lakh",
+        "kind": "points",
+        "rate": 8,
+        "block": 150,
+        "value": 0.07
+      },
+      {
+        "label": "Other eligible spend below the annual threshold",
+        "kind": "points",
+        "block": 150,
+        "rate": 4,
+        "value": 0.07
+      }
+    ]
+  },
+  "Kotak PVR INOX Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-inox-kotak-credit-card.html",
+    "perks": [
+      "Each coupon covers up to ₹300 of a ticket and must be used within 60 days of claiming it."
+    ],
+    "offers": [
+      {
+        "label": "PVR INOX ticket milestone",
+        "kind": "points",
+        "rate": 0,
+        "unit": "tickets",
+        "milestonePeriod": "billing cycle",
+        "milestones": [
+          {
+            "spend": 10000,
+            "units": 1
+          }
+        ],
+        "repeatMilestone": true
+      }
+    ]
+  },
+  "Kotak White Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-credit-card.html",
+    "perks": [
+      "White rewards depend on annual spending milestones. Each point redeemed as cashback is worth ₹0.70."
+    ],
+    "offers": [
+      {
+        "kind": "points",
+        "label": "Annual milestone · cash redemption",
+        "rate": 0,
+        "unit": "reward points",
+        "value": 0.7,
+        "milestonePeriod": "anniversary year",
+        "milestones": [
+          {
+            "spend": 200000,
+            "units": 2000
+          },
+          {
+            "spend": 400000,
+            "units": 6000
+          },
+          {
+            "spend": 600000,
+            "units": 12000
+          },
+          {
+            "spend": 900000,
+            "units": 19000
+          },
+          {
+            "spend": 1200000,
+            "units": 27000
+          }
+        ]
+      }
+    ]
+  },
+  "Kotak 811 Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-811-credit-card/features.html",
+    "perks": [
+      "Online and offline transactions have separate rates."
+    ],
+    "offers": [
+      {
+        "label": "Eligible online",
+        "kind": "points",
+        "rate": 2,
+        "block": 100
+      },
+      {
+        "label": "Eligible offline",
+        "kind": "points",
+        "rate": 1,
+        "block": 100
+      }
+    ]
+  },
+  "Kotak PVR INOX Platinum Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-platinum-credit-card.html",
+    "perks": [
+      "Reaching the qualifying threshold unlocks two PVR tickets for the cycle."
+    ],
+    "offers": [
+      {
+        "label": "PVR Platinum ticket milestone",
+        "kind": "points",
+        "rate": 0,
+        "unit": "tickets",
+        "milestonePeriod": "billing cycle",
+        "milestones": [
+          {
+            "spend": 10000,
+            "units": 2
+          }
+        ]
+      }
+    ]
+  },
+  "IndiGo Kotak Credit Card XL": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-xl-credit-card.html",
+    "perks": [
+      "The XL has a separate flight earning rate and spending milestone vouchers."
+    ],
+    "offers": [
+      {
+        "label": "Eligible RuPay UPI transaction",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "BluChips"
+      }
+    ]
+  },
+  "IndiGo Kotak Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/indigo-credit-card.html",
+    "perks": [
+      "Payment of the renewal fee qualifies for a 2,500-BluChip voucher."
+    ],
+    "offers": [
+      {
+        "label": "Eligible RuPay UPI transaction",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "BluChips"
+      }
+    ]
+  },
+  "Kotak 811 #DreamDifferent Credit Card": {
+    "source": "https://www.kotak.bank.in/en/help-center/credit-card/811-dream-different-credit-card/product-features-and-limitations/q11.html?channel=netbanking",
+    "perks": [
+      "Fuel and railway spending are excluded from ordinary points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible online purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 100
+      },
+      {
+        "label": "Eligible offline purchase",
+        "kind": "points",
+        "rate": 1,
+        "block": 100
+      }
+    ]
+  },
+  "Kotak PVR INOX Gold Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-gold-credit-card/features.html",
+    "perks": [
+      "Movie coupons have a face value of up to ₹400 per ticket."
+    ],
+    "offers": [
+      {
+        "label": "PVR Gold ticket milestones",
+        "kind": "points",
+        "rate": 0,
+        "unit": "tickets",
+        "milestonePeriod": "billing cycle",
+        "milestones": [
+          {
+            "spend": 10000,
+            "units": 1
+          },
+          {
+            "spend": 15000,
+            "units": 2
+          }
+        ]
+      }
+    ]
+  },
+  "Kotak White Reserve Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/white-reserve-credit-card/whitepass.html",
+    "perks": [
+      "Annual spending milestones award White Pass. Each unit covers ₹1 in eligible non-cash catalogue redemptions."
+    ],
+    "offers": [
+      {
+        "kind": "points",
+        "label": "Annual milestone · cash redemption",
+        "rate": 0,
+        "unit": "White Pass",
+        "value": 0.7,
+        "milestonePeriod": "anniversary year",
+        "milestones": [
+          {
+            "spend": 300000,
+            "units": 5000
+          },
+          {
+            "spend": 600000,
+            "units": 11000
+          },
+          {
+            "spend": 1000000,
+            "units": 20000
+          },
+          {
+            "spend": 1500000,
+            "units": 30000
+          },
+          {
+            "spend": 2000000,
+            "units": 42000
+          },
+          {
+            "spend": 3000000,
+            "units": 66000
+          },
+          {
+            "spend": 4000000,
+            "units": 92000
+          },
+          {
+            "spend": 5000000,
+            "units": 120000
+          },
+          {
+            "spend": 7500000,
+            "units": 183000
+          },
+          {
+            "spend": 10000000,
+            "units": 250000
+          }
+        ]
+      }
+    ]
+  },
+  "Kotak Solitaire Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-solitaire-credit-card.html",
+    "perks": [
+      "Accelerated travel earnings on Kotak Unbox are capped. Standard miles continue after the accelerated tier is exhausted."
+    ],
+    "offers": [
+      {
+        "label": "Eligible standard purchase",
+        "kind": "points",
+        "rate": 3,
+        "block": 100,
+        "unit": "Air Miles"
+      },
+      {
+        "label": "Eligible Kotak Unbox flights and hotels",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "unit": "Air Miles",
+        "cap": 100000,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "Kotak Infinite Credit Card": {
+    "source": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/wealth-management-infinite-credit-card.html",
+    "perks": [
+      "Qualifying fuel purchases between ₹400 and ₹7,500 receive a surcharge waiver, up to ₹4,500 per calendar year.",
+      "Private Banking customers receive two complimentary rounds of golf a month, subject to programme rules."
+    ],
+    "offers": [
+      {
+        "kind": "points",
+        "rate": 1,
+        "percentOfSpend": true,
+        "min": 400,
+        "max": 7500,
+        "cap": 4500,
+        "period": "calendar year",
+        "unit": "rupees of surcharge waiver",
+        "value": 1,
+        "label": "Qualifying fuel payment · surcharge waiver only"
+      }
+    ]
+  },
+  "American Express SmartEarn Credit Card": {
+    "source": "https://www.americanexpress.com/in/credit-cards/smart-earn-credit-card/",
+    "perks": [
+      "Fuel, insurance, utilities and merchant EMI are excluded from ordinary retail earnings.",
+      "The ₹500 welcome credit requires the first-year fee and qualifying spending of ₹10,000 within 90 days."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail spend",
+        "kind": "points",
+        "rate": 1,
+        "block": 50,
+        "unit": "Membership Rewards points"
+      },
+      {
+        "kind": "points",
+        "label": "Eligible Flipkart, Uber, BookMyShow or other listed group partner",
+        "rate": 10,
+        "block": 50,
+        "cap": 500,
+        "period": "month"
+      },
+      {
+        "kind": "points",
+        "label": "Eligible EaseMyTrip or Zomato",
+        "rate": 10,
+        "block": 50,
+        "cap": 500,
+        "period": "month"
+      },
+      {
+        "kind": "points",
+        "label": "Eligible Amazon purchase",
+        "rate": 5,
+        "block": 50,
+        "cap": 250,
+        "period": "month"
+      }
+    ]
+  },
+  "American Express Membership Rewards Credit Card": {
+    "source": "https://www.americanexpress.com/in/credit-cards/membership-rewards-card/?linknav=in-amex-cardshop-details-browse-AmericanExpressMembershipRewards+",
+    "perks": [
+      "Fuel, insurance, utility bills and merchant EMI do not earn the normal retail rate.",
+      "Spend at least ₹1.5 lakh in the previous membership year to waive the renewal fee.",
+      "Enrolment is required for the ₹20,000 monthly spending bonus."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail spend",
+        "kind": "points",
+        "rate": 1,
+        "block": 50,
+        "unit": "Membership Rewards points"
+      },
+      {
+        "label": "Enrolled monthly spend bonus only",
+        "kind": "points",
+        "rate": 0,
+        "unit": "Membership Rewards points",
+        "milestonePeriod": "calendar month",
+        "milestones": [
+          {
+            "spend": 20000,
+            "units": 1000
+          }
+        ]
+      }
+    ]
+  },
+  "American Express Platinum Travel Credit Card": {
+    "source": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/?ieep=03AF1908",
+    "perks": [
+      "Fuel, insurance, utility bills and merchant EMI do not earn the normal retail rate.",
+      "The ₹4 lakh membership-year milestone awards an additional 10,000 points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail spend",
+        "kind": "points",
+        "rate": 1,
+        "block": 50,
+        "unit": "Membership Rewards points"
+      }
+    ]
+  },
+  "American Express Platinum Card": {
+    "source": "https://www.americanexpress.com/in/customer-service/faq.how-are-the-points-i-earn-calculated.html",
+    "perks": [
+      "Fuel earns a separate monthly allowance. Insurance, utilities and merchant EMI are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail spend",
+        "kind": "points",
+        "rate": 1,
+        "block": 40,
+        "unit": "Membership Rewards points"
+      },
+      {
+        "label": "Eligible fuel",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "cap": 5000,
+        "period": "calendar month",
+        "unit": "Membership Rewards points"
+      }
+    ]
+  },
+  "American Express Platinum Reserve Credit Card": {
+    "source": "https://www.americanexpress.com/in/credit-cards/platinum-reserve-credit-card/?cpid=100496006&linknav=in-amex-cardshop-AmericanExpressPlatinumTravel-details-learnmore-AmericanExpressPlatinumReserve-rc",
+    "perks": [
+      "Fuel, insurance, utility bills and merchant EMI do not earn the normal retail rate.",
+      "Spending ₹10 lakh in the previous membership year qualifies for a full renewal-fee waiver."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail spend",
+        "kind": "points",
+        "rate": 1,
+        "block": 50,
+        "unit": "Membership Rewards points"
+      }
+    ]
+  },
+  "American Express Gold Card": {
+    "source": "https://www.americanexpress.com/in/customer-service/faq.how-are-the-points-i-earn-calculated.html",
+    "perks": [
+      "Fuel and insurance earn no points. Utility earnings have a separate monthly limit."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail spend",
+        "kind": "points",
+        "rate": 1,
+        "block": 50,
+        "unit": "Membership Rewards points"
+      }
+    ]
+  },
+  "HSBC Live+ Credit Card": {
+    "source": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+    "perks": [
+      "The monthly limit is shared across accelerated categories. Shopping eligibility depends on the merchant category."
+    ],
+    "offers": [
+      {
+        "label": "Eligible dining, delivery, groceries, shopping or utilities",
+        "kind": "cashback",
+        "rate": 10,
+        "cap": 1200,
+        "period": "month"
+      },
+      {
+        "label": "Other eligible purchases",
+        "kind": "cashback",
+        "rate": 1.5
+      }
+    ]
+  },
+  "HSBC TravelOne Credit Card": {
+    "source": "https://www.hsbc.bank.in/credit-cards/products/travelone/",
+    "perks": [
+      "Earn 10,000 additional points when annual eligible spending exceeds ₹12 lakh."
+    ],
+    "offers": [
+      {
+        "label": "Flights, travel aggregators or foreign currency",
+        "kind": "points",
+        "rate": 4,
+        "block": 100
+      },
+      {
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "label": "Other eligible spending"
+      }
+    ]
+  },
+  "HSBC RuPay Cashback Credit Card": {
+    "source": "https://www.hsbc.bank.in/credit-cards/products/rupay-cashback-credit-card/",
+    "perks": [
+      "Fuel, insurance, wallet loads, education and utility payments are among the issuer’s exclusions."
+    ],
+    "offers": [
+      {
+        "label": "Eligible dining, food delivery or groceries",
+        "kind": "cashback",
+        "rate": 10,
+        "cap": 400,
+        "period": "month"
+      },
+      {
+        "label": "Other eligible retail spending",
+        "kind": "cashback",
+        "rate": 1
+      }
+    ]
+  },
+  "HSBC Premier Credit Card": {
+    "source": "https://www.hsbc.bank.in/credit-cards/products/premier/rewards/",
+    "perks": [
+      "Redemption options include airline and hotel rewards."
+    ],
+    "offers": [
+      {
+        "label": "Eligible purchase",
+        "kind": "points",
+        "rate": 3,
+        "block": 100
+      }
+    ]
+  },
+  "HSBC Taj Credit Card": {
+    "source": "https://www.hsbc.bank.in/credit-cards/products/taj/rewards/",
+    "perks": [
+      "Every 1.5 reward points converts to ₹1 of Taj wallet credit for participating IHCL properties."
+    ],
+    "offers": [
+      {
+        "label": "Standard purchase",
+        "kind": "points",
+        "rate": 1.5,
+        "block": 100,
+        "value": 0.6666666666666666
+      },
+      {
+        "label": "At eligible Taj, SeleQtions, Gateway, Vivanta or amã properties",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "value": 0.6666666666666666
+      }
+    ]
+  },
+  "HSBC Visa Platinum Credit Card": {
+    "source": "https://www.hsbc.bank.in/credit-cards/products/visa-platinum/rewards/",
+    "perks": [
+      "Travel redemptions have their own conversion rates."
+    ],
+    "offers": [
+      {
+        "label": "Eligible purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 150
+      }
+    ]
+  },
+  "HSBC RuPay Platinum Credit Card": {
+    "source": "https://www.hsbc.bank.in/credit-cards/products/rupay-platinum-credit-card/",
+    "perks": [
+      "Eligible credit-card UPI purchases earn points too."
+    ],
+    "offers": [
+      {
+        "label": "Eligible purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 150
+      }
+    ]
+  },
+  "Standard Chartered Rewards Credit Card": {
+    "source": "https://www.sc.bank.in/credit-cards/rewards-credit-card/",
+    "perks": [
+      "The bonus above ₹20,000 of eligible monthly spending is capped at 2,000 extra points per statement."
+    ],
+    "offers": [
+      {
+        "label": "Standard eligible retail",
+        "kind": "points",
+        "rate": 4,
+        "block": 150
+      },
+      {
+        "label": "Government or insurance",
+        "kind": "points",
+        "rate": 1,
+        "block": 150
+      },
+      {
+        "label": "Bonus only · eligible amount above ₹20,000",
+        "kind": "points",
+        "rate": 4,
+        "block": 150,
+        "cap": 2000,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "Standard Chartered Smart Credit Card": {
+    "source": "https://www.sc.bank.in/credit-cards/smart-card-faqs/",
+    "perks": [
+      "Online purchases and other eligible purchases have independent statement limits."
+    ],
+    "offers": [
+      {
+        "label": "Eligible online",
+        "kind": "cashback",
+        "rate": 2,
+        "cap": 1000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible spend",
+        "kind": "cashback",
+        "rate": 1,
+        "cap": 500,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "Standard Chartered EaseMyTrip Credit Card": {
+    "source": "https://www.sc.bank.in/credit-cards/easemytrip-credit-card/",
+    "perks": [
+      "Standalone airline and hotel bookings use a different rate from checkout discounts on EaseMyTrip."
+    ],
+    "offers": [
+      {
+        "label": "Standalone hotel or airline",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "value": 0.25
+      },
+      {
+        "label": "Other eligible retail",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "value": 0.25
+      }
+    ]
+  },
+  "Standard Chartered Ultimate Credit Card": {
+    "source": "https://av.sc.bank.in/content/docs/in-ultimate-credit-card-tnc.pdf",
+    "perks": [
+      "Catalogue redemptions can yield ₹1 per point. Duty-free cashback purchases have separate rules."
+    ],
+    "offers": [
+      {
+        "label": "Standard eligible purchase",
+        "kind": "points",
+        "rate": 5,
+        "block": 150,
+        "value": 1
+      },
+      {
+        "label": "Eligible utilities, supermarkets, insurance, property, schools or government",
+        "kind": "points",
+        "rate": 3,
+        "block": 150,
+        "value": 1
+      }
+    ]
+  },
+  "Standard Chartered Platinum Rewards Credit Card": {
+    "source": "https://www.sc.bank.in/credit-cards/platinum-rewards/",
+    "perks": [
+      "Earned points can be exchanged through the bank’s rewards catalogue."
+    ],
+    "offers": [
+      {
+        "label": "Dining or fuel",
+        "kind": "points",
+        "rate": 5,
+        "block": 150
+      },
+      {
+        "label": "Other eligible retail",
+        "kind": "points",
+        "rate": 1,
+        "block": 150
+      }
+    ]
+  },
+  "slice UPI Credit Card": {
+    "source": "https://slice.bank.in/terms/",
+    "perks": [
+      "Redemption depends on your Monies balance and offer. Fuel, rent, wallet reloads, EMI and government payments are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Standard account",
+        "kind": "points",
+        "rate": 1,
+        "block": 1,
+        "unit": "Monies",
+        "cap": 200000,
+        "period": "calendar month"
+      },
+      {
+        "label": "Subscribed account",
+        "kind": "points",
+        "rate": 1,
+        "block": 1,
+        "unit": "Monies",
+        "cap": 1000000,
+        "period": "calendar month"
+      }
+    ]
+  },
+  "BOBCARD Cashback": {
+    "source": "https://www.bobcard.co.in/credit-card-types/bobcard-cashback",
+    "perks": [
+      "Accelerated cashback requires four transactions in the statement cycle. Fuel and cash withdrawals are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Domestic online · four-transaction condition met",
+        "kind": "cashback",
+        "rate": 5,
+        "min": 100,
+        "cap": 1500,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "BOBCARD SELECT": {
+    "source": "https://www.bobcard.co.in/credit-card-types/select",
+    "perks": [
+      "Choose the standard rate for spending above the accelerated allowance. Enter the remaining allowance for this statement."
+    ],
+    "offers": [
+      {
+        "label": "Core reward on eligible spending",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "value": 0.2
+      },
+      {
+        "label": "Eligible dining · accelerated allowance",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "cap": 1000,
+        "period": "statement cycle",
+        "value": 0.2
+      }
+    ]
+  },
+  "Snapdeal BOBCARD": {
+    "source": "https://www.bobcard.co.in/credit-card-types/snapdeal-bobcard",
+    "perks": [
+      "Snapdeal purchases earn accelerated points, with a different rate for other merchants."
+    ],
+    "offers": [
+      {
+        "label": "Core reward on eligible spending",
+        "kind": "points",
+        "rate": 4,
+        "block": 100,
+        "value": 0.25
+      },
+      {
+        "label": "Eligible Snapdeal purchase",
+        "kind": "points",
+        "rate": 20,
+        "block": 100,
+        "value": 0.25
+      }
+    ]
+  },
+  "BOBCARD ETERNA Credit Card": {
+    "source": "https://www.bobcard.co.in/credit-card-types/eterna",
+    "perks": [
+      "Choose the standard rate for spending above the accelerated allowance. Enter the remaining allowance for this statement."
+    ],
+    "offers": [
+      {
+        "label": "Core reward on eligible spending",
+        "kind": "points",
+        "rate": 3,
+        "block": 100,
+        "value": 0.25
+      },
+      {
+        "label": "Eligible dining · accelerated allowance",
+        "kind": "points",
+        "rate": 15,
+        "block": 100,
+        "cap": 5000,
+        "period": "statement cycle",
+        "value": 0.25
+      }
+    ]
+  },
+  "BOBCARD PREMIER Credit Card": {
+    "source": "https://www.bobcard.co.in/credit-card-types/premier",
+    "perks": [
+      "Choose the standard rate for spending above the accelerated allowance. Enter the remaining allowance for this statement."
+    ],
+    "offers": [
+      {
+        "label": "Core reward on eligible spending",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "value": 0.25
+      },
+      {
+        "label": "Eligible travel, dining or international purchase · accelerated allowance",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "cap": 2000,
+        "period": "statement cycle",
+        "value": 0.25
+      }
+    ]
+  },
+  "BOBCARD TIARA Credit Card": {
+    "source": "https://www.bobcard.co.in/credit-card-types/TIARA",
+    "perks": [
+      "Choose the standard rate for spending above the accelerated allowance. Enter the remaining allowance for this statement."
+    ],
+    "offers": [
+      {
+        "label": "Core reward on eligible spending",
+        "kind": "points",
+        "rate": 3,
+        "block": 100
+      },
+      {
+        "label": "Eligible travel, dining or international purchase · accelerated allowance",
+        "kind": "points",
+        "rate": 15,
+        "block": 100,
+        "requiresHeadroom": true
+      }
+    ]
+  },
+  "BOBCARD EASY Credit Card": {
+    "source": "https://www.bobcard.co.in/credit-card-types/easy",
+    "perks": [
+      "Choose the standard rate for spending above the accelerated allowance. Enter the remaining allowance for this statement."
+    ],
+    "offers": [
+      {
+        "label": "Core reward on eligible spending",
+        "kind": "points",
+        "rate": 1,
+        "block": 100
+      },
+      {
+        "label": "Eligible cinema purchase · accelerated allowance",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "requiresHeadroom": true
+      }
+    ]
+  },
+  "HPCL ENERGIE BOBCARD Credit Card": {
+    "source": "https://www.bobcard.co.in/credit-card-types/fuel-credit-card-hpcl-energie",
+    "perks": [
+      "Choose the standard rate for spending above the accelerated allowance. Enter the remaining allowance for this statement."
+    ],
+    "offers": [
+      {
+        "label": "Core reward on eligible spending",
+        "kind": "points",
+        "rate": 2,
+        "block": 150,
+        "value": 0.25
+      },
+      {
+        "label": "Eligible HPCL fuel, LPG or HP Pay",
+        "kind": "points",
+        "rate": 24,
+        "block": 150,
+        "cap": 1000,
+        "period": "statement cycle",
+        "value": 0.25
+      }
+    ]
+  },
+  "IRCTC BOBCARD Credit Card": {
+    "source": "https://www.bobcard.co.in/credit-card-types/irctc-credit-card",
+    "perks": [
+      "A qualifying ₹5,000 of spending in the first 60 days earns a 500-point joining bonus."
+    ],
+    "offers": [
+      {
+        "label": "Core reward on eligible spending",
+        "kind": "points",
+        "rate": 2,
+        "block": 100
+      }
+    ]
+  },
+  "BOBCARD PRIME Credit Card": {
+    "source": "https://www.bobcard.co.in/credit-card-types/prime",
+    "perks": [
+      "Earn 500 extra points after ₹5,000 of eligible spending within 60 days of issue."
+    ],
+    "offers": [
+      {
+        "label": "Core reward on eligible spending",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "value": 0.2
+      }
+    ]
+  },
+  "BOBCARD PM SVANidhi Credit Card": {
+    "source": "https://www.bobcard.co.in/credit-card-types/pm-svanidhi",
+    "perks": [
+      "Points can be redeemed as cashback at ₹0.20 each."
+    ],
+    "offers": [
+      {
+        "label": "Eligible spending",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "value": 0.2
+      }
+    ]
+  },
+  "Federal Bank Visa Celesta Credit Card": {
+    "source": "https://www.federal.bank.in/documents/d/guest/mitc_30112026#page=18",
+    "perks": [
+      "Cash redemption credits ₹0.10 per point. Fuel, rent, cash, government payments and wallet loads are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Base retail earn · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "value": 0.1
+      },
+      {
+        "label": "Eligible insurance · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 250,
+        "period": "calendar month",
+        "value": 0.1
+      }
+    ]
+  },
+  "Federal Bank Visa Imperio Credit Card": {
+    "source": "https://www.federal.bank.in/documents/d/guest/mitc_30112026#page=18",
+    "perks": [
+      "Cash redemption credits ₹0.10 per point. Fuel, rent, cash, government payments and wallet loads are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Base retail earn · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 150,
+        "value": 0.1
+      },
+      {
+        "label": "Eligible insurance · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 150,
+        "cap": 250,
+        "period": "calendar month",
+        "value": 0.1
+      }
+    ]
+  },
+  "Federal Bank Visa Signet Credit Card": {
+    "source": "https://www.federal.bank.in/documents/d/guest/mitc_30112026#page=18",
+    "perks": [
+      "Cash redemption credits ₹0.10 per point. Fuel, rent, cash, government payments and wallet loads are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Base retail earn · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "value": 0.1
+      },
+      {
+        "label": "Eligible insurance · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "cap": 250,
+        "period": "calendar month",
+        "value": 0.1
+      }
+    ]
+  },
+  "Federal Bank Mastercard Celesta Credit Card": {
+    "source": "https://www.federal.bank.in/documents/d/guest/mitc_30112026#page=18",
+    "perks": [
+      "Cash redemption credits ₹0.10 per point. Fuel, rent, cash, government payments and wallet loads are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Base retail earn · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "value": 0.1
+      },
+      {
+        "label": "Eligible insurance · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 250,
+        "period": "calendar month",
+        "value": 0.1
+      }
+    ]
+  },
+  "Federal Bank Mastercard Imperio Credit Card": {
+    "source": "https://www.federal.bank.in/documents/d/guest/mitc_30112026#page=18",
+    "perks": [
+      "Cash redemption credits ₹0.10 per point. Fuel, rent, cash, government payments and wallet loads are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Base retail earn · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 150,
+        "value": 0.1
+      },
+      {
+        "label": "Eligible insurance · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 150,
+        "cap": 250,
+        "period": "calendar month",
+        "value": 0.1
+      }
+    ]
+  },
+  "Federal Bank Mastercard Signet Credit Card": {
+    "source": "https://www.federal.bank.in/documents/d/guest/mitc_30112026#page=18",
+    "perks": [
+      "Cash redemption credits ₹0.10 per point. Fuel, rent, cash, government payments and wallet loads are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Base retail earn · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "value": 0.1
+      },
+      {
+        "label": "Eligible insurance · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "cap": 250,
+        "period": "calendar month",
+        "value": 0.1
+      }
+    ]
+  },
+  "Federal Bank RuPay Signet Credit Card": {
+    "source": "https://www.federal.bank.in/documents/d/guest/mitc_30112026#page=18",
+    "perks": [
+      "Cash redemption credits ₹0.10 per point. Fuel, rent, cash, government payments and wallet loads are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Base retail earn · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "value": 0.1
+      },
+      {
+        "label": "Eligible insurance · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "cap": 250,
+        "period": "calendar month",
+        "value": 0.1
+      }
+    ]
+  },
+  "Federal Bank RuPay Wave Credit Card": {
+    "source": "https://www.federal.bank.in/documents/d/guest/mitc_30112026#page=18",
+    "perks": [
+      "Cash redemption credits ₹0.10 per point. Fuel, rent, cash, government payments and wallet loads are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Base retail earn · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "value": 0.1
+      },
+      {
+        "label": "Eligible insurance · statement redemption",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "cap": 250,
+        "period": "calendar month",
+        "value": 0.1
+      }
+    ]
+  },
+  "Scapia Federal Bank Credit Card": {
+    "source": "https://www.federal.bank.in/documents/d/guest/scapia-federal-credit-card-tnc-v4-21_04_25#page=8",
+    "perks": [
+      "Rewards arrive as Scapia coins. Fuel, rent, EMI, forex transactions and wallet top-ups are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Visa purchase",
+        "kind": "points",
+        "rate": 10,
+        "percentOfSpend": true,
+        "unit": "Scapia coins",
+        "min": 20,
+        "nearestWhole": true
+      },
+      {
+        "label": "Eligible RuPay purchase over ₹500",
+        "kind": "points",
+        "rate": 5,
+        "percentOfSpend": true,
+        "unit": "Scapia coins",
+        "min": 500.01,
+        "nearestWhole": true
+      },
+      {
+        "kind": "points",
+        "percentOfSpend": true,
+        "rate": 20,
+        "label": "Eligible travel booked in the Scapia app",
+        "unit": "Scapia coins",
+        "nearestWhole": true
+      }
+    ]
+  }
+}

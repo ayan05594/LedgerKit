@@ -1,0 +1,479 @@
+{
+  "RBL Bank LUMIÈRE Credit Card": {
+    "source": "https://webassets.rbl.bank.in/document/credit-cards/tnc-lumiere-credit-card.pdf",
+    "perks": [
+      "Redeem points at ₹1 each on the LUMIÈRE portal. Points have no expiry under the programme terms."
+    ],
+    "offers": [
+      {
+        "label": "Eligible LUMIÈRE portal purchase",
+        "kind": "points",
+        "rate": 20,
+        "block": 200,
+        "value": 1,
+        "unit": "points"
+      },
+      {
+        "label": "Other eligible purchase",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "value": 1,
+        "unit": "points"
+      }
+    ]
+  },
+  "IndianOil RBL Bank Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/indianoil-rbl-bank-credit-card",
+    "perks": [
+      "Fuel redemption values each Fuel Point at ₹0.50. Other portal redemptions give ₹0.10.",
+      "First fee payment and an eligible purchase above ₹500 within 30 days earn 1,000 welcome points. Eligible yearly spend of ₹1.75 lakh waives renewal.",
+      "A 1% fuel surcharge waiver applies to ₹500–₹4,000 purchases, up to ₹100 per month."
+    ],
+    "offers": [
+      {
+        "label": "RBL-listed IndianOil fuel terminal",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "unit": "points",
+        "value": 0.5,
+        "cap": 1000,
+        "period": "month"
+      },
+      {
+        "label": "Other eligible retail purchase",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "points",
+        "value": 0.5
+      }
+    ]
+  },
+  "RBL Bank NOVA Credit Card": {
+    "source": "https://webassets.rbl.bank.in/document/credit-cards/tnc-nova-credit-card.pdf",
+    "perks": [
+      "Eligible annual purchases of ₹10 lakh waive the next ₹12,500 membership fee. Points expire after 36 months.",
+      "The estimated value applies on the NOVA portal. Two points transfer to one partner mile or point."
+    ],
+    "offers": [
+      {
+        "label": "Flights, hotels or e-gift cards on NOVA",
+        "kind": "points",
+        "rate": 12,
+        "block": 200,
+        "unit": "points",
+        "value": 1
+      },
+      {
+        "label": "Other eligible purchase",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "points",
+        "value": 1
+      }
+    ]
+  },
+  "RBL Bank ShopRite Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/shoprite-credit-card",
+    "perks": [
+      "RBL quotes up to ₹0.25 per point. Grocery has a separate monthly cap.",
+      "BookMyShow offers 10% off up to ₹100 on 15 bookings a year. Eligible yearly spend of ₹1.5 lakh waives renewal."
+    ],
+    "offers": [
+      {
+        "label": "Eligible grocery",
+        "kind": "points",
+        "rate": 20,
+        "block": 100,
+        "unit": "points",
+        "value": 0.25,
+        "cap": 1000,
+        "period": "month"
+      },
+      {
+        "label": "Other eligible purchase",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "points",
+        "value": 0.25
+      }
+    ]
+  },
+  "Apex Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/apex-credit-card",
+    "perks": [
+      "Earn ₹1,000 extra at ₹2 lakh of eligible annual purchases and another ₹2,000 at ₹4 lakh.",
+      "BookMyShow offers a second ticket up to ₹100 once a month."
+    ],
+    "offers": [
+      {
+        "label": "Flights, hotels, shopping or vouchers on RBL Rewards",
+        "kind": "cashback",
+        "rate": 2
+      },
+      {
+        "label": "Other eligible purchase",
+        "kind": "cashback",
+        "rate": 1,
+        "cap": 500,
+        "period": "billing month"
+      }
+    ]
+  },
+  "RBL Bank Icon Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/icon-credit-card",
+    "perks": [
+      "International spending and weekend dining each have their own monthly cap.",
+      "BookMyShow offers a second ticket worth up to ₹200 twice a month."
+    ],
+    "offers": [
+      {
+        "label": "Eligible weekend dining",
+        "kind": "points",
+        "rate": 20,
+        "block": 100,
+        "unit": "points",
+        "cap": 2000,
+        "period": "month"
+      },
+      {
+        "label": "Eligible international purchase",
+        "kind": "points",
+        "rate": 20,
+        "block": 100,
+        "unit": "points",
+        "cap": 2000,
+        "period": "month"
+      },
+      {
+        "label": "Other eligible spending",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "points"
+      }
+    ]
+  },
+  "RBL Bank Platinum Maxima Plus Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-maxima-plus-credit-card",
+    "perks": [
+      "Eligible annual spending of ₹2 lakh and ₹3.5 lakh earns 10,000 extra points at each threshold.",
+      "Dining, entertainment, groceries and international spending share one accelerated cap."
+    ],
+    "offers": [
+      {
+        "label": "Eligible dining, entertainment, groceries or international",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "unit": "points",
+        "cap": 1000,
+        "period": "month"
+      },
+      {
+        "label": "Other eligible retail purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "points"
+      }
+    ]
+  },
+  "World Safari Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-safari-credit-card",
+    "perks": [
+      "Foreign-currency markup is zero. The base category applies to domestic retail purchases.",
+      "Eligible yearly spends of ₹2.5 lakh and ₹5 lakh earn 10,000 and 15,000 milestone points respectively."
+    ],
+    "offers": [
+      {
+        "label": "Eligible domestic travel purchase",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "unit": "points"
+      },
+      {
+        "label": "Other eligible domestic retail",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "points"
+      }
+    ]
+  },
+  "RBL Bank World Safari Lite Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/world-safari-lite-credit-card",
+    "perks": [
+      "No foreign-currency markup. Flight and hotel redemption values points at ₹0.25 each. Other redemptions are ₹0.05 per point.",
+      "One domestic lounge visit per quarter requires ₹50,000 spent in the preceding quarter."
+    ],
+    "offers": [
+      {
+        "label": "Flight or hotel booked through RBL Rewards",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "unit": "points",
+        "value": 0.25
+      },
+      {
+        "label": "Other eligible domestic travel",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "points",
+        "value": 0.25
+      }
+    ]
+  },
+  "IRCTC RBL Bank Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/irctc-rbl-bank-credit-card",
+    "perks": [
+      "IRCTC portal and app redemptions give ₹1 per point. Offline small-merchant RuPay UPI purchases below ₹2,000 are excluded.",
+      "Includes up to two railway lounge visits per quarter. An eligible purchase over ₹500 within 30 days plus the membership fee earns 500 welcome points."
+    ],
+    "offers": [
+      {
+        "label": "Train booking through IRCTC",
+        "kind": "points",
+        "rate": 5,
+        "block": 200,
+        "unit": "points",
+        "value": 1,
+        "cap": 1000,
+        "period": "month"
+      },
+      {
+        "label": "RBL digital FASTag, NCMC reload or UTS",
+        "kind": "points",
+        "rate": 3,
+        "block": 200,
+        "unit": "points",
+        "value": 1,
+        "cap": 1000,
+        "period": "month"
+      },
+      {
+        "label": "Flight or hotel booked via IRCTC",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "points",
+        "value": 1,
+        "cap": 1000,
+        "period": "month"
+      },
+      {
+        "label": "Other eligible purchase",
+        "kind": "points",
+        "rate": 1,
+        "block": 200,
+        "unit": "points",
+        "value": 1
+      }
+    ]
+  },
+  "Shoppers Stop RBL Bank Gold Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-shoppers-stop-gold-credit-card",
+    "perks": [
+      "Points redeemed at Shoppers Stop are valued at ₹0.25 each.",
+      "₹500 in vouchers at ₹1 lakh of eligible quarterly spend."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Shoppers Stop Universe purchase",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25,
+        "cap": 1500,
+        "period": "month"
+      },
+      {
+        "label": "Other select shopping",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "points",
+        "value": 0.25,
+        "cap": 500,
+        "period": "month"
+      }
+    ]
+  },
+  "Shoppers Stop RBL Bank Platinum Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-shoppers-stop-platinum-credit-card",
+    "perks": [
+      "Points redeemed at Shoppers Stop are valued at ₹0.50 each.",
+      "₹1,000 in vouchers at ₹1.5 lakh of eligible quarterly spend."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Shoppers Stop Universe purchase",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "unit": "points",
+        "value": 0.5,
+        "cap": 1500,
+        "period": "month"
+      },
+      {
+        "label": "Other select shopping",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "points",
+        "value": 0.5,
+        "cap": 500,
+        "period": "month"
+      }
+    ]
+  },
+  "Shoppers Stop RBL Bank Black Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-shoppers-stop-black-credit-card",
+    "perks": [
+      "Points redeemed at Shoppers Stop are valued at ₹1.00 each.",
+      "₹1,500 in vouchers at ₹2.5 lakh of eligible quarterly spend."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Shoppers Stop Universe purchase",
+        "kind": "points",
+        "rate": 15,
+        "block": 200,
+        "unit": "points",
+        "value": 1,
+        "cap": 1500,
+        "period": "month"
+      },
+      {
+        "label": "Other select shopping",
+        "kind": "points",
+        "rate": 4,
+        "block": 200,
+        "unit": "points",
+        "value": 1,
+        "cap": 500,
+        "period": "month"
+      }
+    ]
+  },
+  "Patanjali RBL Bank Vishisht Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-patanjali-vishisht-credit-card",
+    "perks": [
+      "The first eligible purchase of ₹500 or more within 30 days and payment of the annual fee earn 2,000 welcome points.",
+      "Eligible fuel purchases of ₹500–₹4,000 receive a 1% surcharge waiver up to ₹150 a month."
+    ],
+    "offers": [
+      {
+        "label": "Patanjali store or website cashback",
+        "kind": "cashback",
+        "rate": 10,
+        "cap": 500,
+        "period": "month",
+        "min": 500
+      },
+      {
+        "label": "Eligible retail points",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "points"
+      }
+    ]
+  },
+  "Patanjali RBL Bank Swarn Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-patanjali-swarn-credit-card",
+    "perks": [
+      "The first eligible purchase of ₹1,000 or more within 30 days and payment of the annual fee earn 6,000 welcome points.",
+      "Eligible fuel purchases of ₹500–₹4,000 receive a 1% surcharge waiver up to ₹200 a month."
+    ],
+    "offers": [
+      {
+        "label": "Patanjali store or website cashback",
+        "kind": "cashback",
+        "rate": 10,
+        "cap": 750,
+        "period": "month",
+        "min": 500
+      },
+      {
+        "label": "Eligible retail points",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "points"
+      }
+    ]
+  },
+  "Cookies Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/cookies-credit-card",
+    "perks": [
+      "Partner cashback starts above ₹100 with a separate ₹300 monthly cap for each brand and ₹900 across all three.",
+      "BookMyShow offers up to ₹300 monthly under its 10% offer. RBL quotes up to ₹0.20 per point."
+    ],
+    "offers": [
+      {
+        "label": "Myntra, Uber or Zomato cashback",
+        "kind": "cashback",
+        "rate": 10,
+        "cap": 300,
+        "period": "month per brand",
+        "min": 100.01
+      },
+      {
+        "label": "Eligible in-store purchase",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "unit": "points",
+        "value": 0.2
+      }
+    ]
+  },
+  "RBL Bank Platinum Delight Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/platinum-delight-credit-card",
+    "perks": [
+      "Five eligible purchases of ₹1,000 or more in a calendar month earn 1,000 bonus points. Utility and rent purchases receive the base rate."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Saturday or Sunday purchase",
+        "kind": "points",
+        "rate": 4,
+        "block": 100,
+        "unit": "points",
+        "cap": 1000,
+        "period": "month"
+      },
+      {
+        "label": "Eligible weekday or base-rate purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "unit": "points"
+      }
+    ]
+  },
+  "RBL Bank Play Credit Card": {
+    "source": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/rbl-bank-play-credit-card",
+    "perks": [
+      "Eligible spend of ₹5,000 in a billing month unlocks two BookMyShow tickets worth up to ₹250 each. The ₹500 welcome booking discount requires qualifying card use within 30 days.",
+      "Movie bookings can also qualify for a food and beverage discount of up to ₹100. These are booking benefits."
+    ],
+    "offers": [
+      {
+        "label": "Ordinary purchase without a booking offer",
+        "kind": "cashback",
+        "rate": 0
+      }
+    ]
+  }
+}

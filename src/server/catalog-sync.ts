@@ -1,4 +1,5 @@
 import "server-only";
+import { RBL_XTRA_MERCHANTS, RBL_XTRA_RULE_ROWS } from "@/data/rbl-xtra";
 
 import {
   CREDIT_CARD_CATALOG_VERSION,
@@ -89,6 +90,10 @@ export async function syncCreditCardCatalog() {
       .upsert(fullRows, { onConflict: "id" });
     if (result.error) throw result.error;
   }
+  const merchantResult = await admin.from("merchants").upsert(RBL_XTRA_MERCHANTS.map(toSupabaseRow), { onConflict: "id", ignoreDuplicates: true });
+  if (merchantResult.error) throw merchantResult.error;
+  const rulesResult = await admin.from("reward_rules").upsert(RBL_XTRA_RULE_ROWS.map(toSupabaseRow), { onConflict: "id" });
+  if (rulesResult.error) throw rulesResult.error;
   const markerResult = await admin.from("settings").upsert(
     {
       key: "credit_card_catalog_version",

@@ -1,0 +1,769 @@
+{
+  "AU SPONT Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=30",
+    "perks": [
+      "An eligible first AU 0101 UPI purchase within one year of issuance earns 500 welcome coins. The bank requires 10,000 coins for redemption."
+    ],
+    "offers": [
+      {
+        "label": "Eligible AU 0101 UPI purchase",
+        "kind": "points",
+        "rate": 5,
+        "fixedUnits": true,
+        "unit": "coins"
+      }
+    ]
+  },
+  "ixigo AU Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=29",
+    "perks": [
+      "The statement limit is shared across eligible purchases. Spend ₹75,000 in a calendar quarter for a separate 5,000-point milestone. The first eligible transaction within 30 days also earns 1,000 welcome points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible train ticket booked through ixigo",
+        "kind": "points",
+        "rate": 20,
+        "block": 200,
+        "cap": 10000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible online, POS, contactless or UPI purchase",
+        "kind": "points",
+        "rate": 5,
+        "block": 200,
+        "cap": 10000,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "AU Zenith+ Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=29",
+    "perks": [
+      "Eligible paid cards can choose 5,000 welcome points or a voucher upon activation. Spending ₹75,000 in an eligible statement cycle earns a separate 1,000 points. The overall cycle ceiling is 25,000 points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible domestic dining or travel",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible domestic purchase outside special categories",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "AU Bank Ananta Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=31",
+    "perks": [
+      "Activation and a first qualifying transaction within 30 days can earn 8,000 bonus points. The 5,000-point accelerated allowance sits within the total 25,000-point statement allowance."
+    ],
+    "offers": [
+      {
+        "label": "Eligible travel, shopping or dining",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "cap": 5000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Utility or telecom payment outside BBPS",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 100,
+        "period": "transaction"
+      }
+    ]
+  },
+  "AU Bank Laksya Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=32",
+    "perks": [
+      "The grocery and department-store rate has a shared 1,000-point statement allowance. The card has a 25,000-point overall statement limit."
+    ],
+    "offers": [
+      {
+        "label": "Eligible contactless retail purchase outside special categories",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible groceries or department store by non-contactless card payment",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "cap": 1000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible online or chip-and-PIN purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Utility or telecom payment outside BBPS",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 100,
+        "period": "transaction"
+      }
+    ]
+  },
+  "AU Bank Tejas Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=32",
+    "perks": [
+      "Five eligible purchases of at least ₹500 each in a calendar month earn 500 bonus points. AU Rewardz purchases have a higher earn rate."
+    ],
+    "offers": [
+      {
+        "label": "Purchase through the AU Rewardz portal",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "AU Bank Prathama Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=32",
+    "perks": [
+      "Setting up an eligible recurring payment can earn a one-time 500-point bonus per merchant. The enhanced earn after ₹5,000 of spending applies only to the portion above that threshold."
+    ],
+    "offers": [
+      {
+        "label": "Purchase through the AU Rewardz portal",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible contactless purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible POS or online amount before ₹5,000 statement spend",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible incremental amount above ₹5,000 statement spend",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "AU Bank LIT Credit Card": {
+    "source": "https://www.au.bank.in/lit-terms-and-conditions",
+    "perks": [
+      "Optional paid reward packs apply to their selected payment channel. The selected rate already includes base points. Utility, insurance and other excluded categories do not qualify for the pack multiplier."
+    ],
+    "offers": [
+      {
+        "label": "Purchase on the eligible channel with 10× pack active",
+        "kind": "points",
+        "rate": 10,
+        "block": 100,
+        "cap": 10000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Purchase on the eligible channel with 5× pack active",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "cap": 10000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible retail without an active pack",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 10000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Utility or telecom payment outside BBPS",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 100,
+        "period": "transaction"
+      }
+    ]
+  },
+  "AU Bank CA Metal Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=31",
+    "perks": [
+      "Eligible spending of ₹5,000 within 30 days of activation earns 2,000 welcome points. Reaching ₹10,000 in that period can qualify for a quarterly Swiggy One dining membership."
+    ],
+    "offers": [
+      {
+        "label": "Eligible professional software, tax, travel or dining purchase",
+        "kind": "points",
+        "rate": 8,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Utility or telecom payment outside BBPS",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 100,
+        "period": "transaction"
+      }
+    ]
+  },
+  "AU Bank CS Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=31",
+    "perks": [
+      "Eligible spending of ₹5,000 within 30 days of activation earns 2,000 welcome points. Reaching ₹10,000 in that period can qualify for a quarterly Swiggy One dining membership."
+    ],
+    "offers": [
+      {
+        "label": "Eligible professional software, tax, travel or dining purchase",
+        "kind": "points",
+        "rate": 8,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Utility or telecom payment outside BBPS",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 100,
+        "period": "transaction"
+      }
+    ]
+  },
+  "AU Bank Vetta Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=27",
+    "perks": [
+      "The card’s quarterly spending bonuses are 500 points at ₹50,000 and a further 1,000 at ₹1 lakh. Its published birthday benefit is 1,000 points."
+    ],
+    "offers": [
+      {
+        "label": "Groceries or department store",
+        "kind": "points",
+        "rate": 4,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible utility, telecom or insurance payment outside BBPS",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 100,
+        "period": "transaction"
+      }
+    ]
+  },
+  "AU Bank NOMO Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=27",
+    "perks": [
+      "A first successful transaction earns 500 points. Quarterly eligible spending of ₹25,000 earns 500 points and ₹50,000 earns a further 500."
+    ],
+    "offers": [
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "cap": 5000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible utility, telecom or insurance payment outside BBPS",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 100,
+        "period": "transaction"
+      }
+    ]
+  },
+  "AU Bank Xcite Ultra Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=28",
+    "perks": [
+      "Eligible purchases of at least ₹5,000 from the first through fifth day of the month can earn a separate 500-point bonus. Eligible lifetime-free cards also have a 5,000-point annual spend milestone at ₹2.5 lakh."
+    ],
+    "offers": [
+      {
+        "label": "Eligible international purchase",
+        "kind": "points",
+        "rate": 12,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible domestic online purchase",
+        "kind": "points",
+        "rate": 8,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible domestic in-store or contactless purchase",
+        "kind": "points",
+        "rate": 4,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible utility, telecom or insurance payment outside BBPS",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 100,
+        "period": "transaction"
+      }
+    ]
+  },
+  "AU Bank Xcite Ace Credit Card": {
+    "source": "https://www.au.bank.in/personal-banking/credit-cards/swipeup-program/xcite-ace-credit-card",
+    "perks": [
+      "Cashback depends on the monthly spending milestone. Use the 3% estimate only after confirming that tier and the remaining cashback allowance for your statement. Domestic lounge eligibility requires ₹50,000 spent in the preceding quarter, for up to two visits."
+    ],
+    "offers": [
+      {
+        "label": "Eligible purchase with the 3% monthly milestone confirmed",
+        "kind": "cashback",
+        "rate": 3,
+        "requiresHeadroom": true,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "AU Bank Xcite Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=26",
+    "perks": [
+      "Eligible purchases during the first five calendar days of the month can earn double the base rate under the bonus terms. Wallet loads are excluded."
+    ],
+    "offers": [
+      {
+        "label": "Eligible groceries, department store, dining or entertainment",
+        "kind": "points",
+        "rate": 15,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible ordinary retail at the base rate",
+        "kind": "points",
+        "rate": 3,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible utility, telecom or insurance payment outside BBPS",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 100,
+        "period": "transaction"
+      }
+    ]
+  },
+  "AU Bank Traverse NRI Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=30",
+    "perks": [
+      "The same 25,000-point statement allowance covers domestic and international purchases. Special utility and telecom transactions have a 100-point per-purchase ceiling."
+    ],
+    "offers": [
+      {
+        "label": "Eligible international purchase",
+        "kind": "points",
+        "rate": 4,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible domestic purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Utility or telecom payment outside BBPS",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 100,
+        "period": "transaction"
+      }
+    ]
+  },
+  "AU Bank InstaPay RuPay Credit Card": {
+    "source": "https://www.au.bank.in/personal-banking/credit-cards/instapay-credit-card",
+    "perks": [
+      "This RuPay card earns cashback for merchant UPI payments at qualifying grocery stores, supermarkets, department stores, restaurants and pharmacies. A qualifying purchase must reach ₹200."
+    ],
+    "offers": [
+      {
+        "label": "Qualifying merchant UPI purchase",
+        "kind": "cashback",
+        "rate": 1,
+        "cap": 100,
+        "period": "statement cycle",
+        "min": 200
+      }
+    ]
+  },
+  "AU Bank Kosmo Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=30",
+    "perks": [
+      "Eligible payments through Kiwi earn rewards. Other UPI apps and international UPI payments are excluded. Enter the remaining statement allowance in points, starting at 1% of the card’s rupee credit limit."
+    ],
+    "offers": [
+      {
+        "label": "Domestic merchant UPI through Kiwi",
+        "kind": "points",
+        "rate": 6,
+        "block": 100,
+        "requiresHeadroom": true,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible online or in-store card purchase",
+        "kind": "points",
+        "rate": 1,
+        "block": 50,
+        "requiresHeadroom": true,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "AU Bank Zaggle Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=33",
+    "perks": [
+      "Eligible purchases start at ₹500. Visa earns different rates for chip, online and tap payments. For Zaggle UPI, the partner schedule and the December card agreement describe the ₹10,000 threshold differently. Confirm that tier with your statement."
+    ],
+    "offers": [
+      {
+        "label": "RuPay eligible non-Zaggle UPI, in-store, online or contactless",
+        "kind": "points",
+        "percentOfSpend": true,
+        "rate": 2,
+        "min": 500,
+        "unit": "Zagg Coins",
+        "cap": 2000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Visa in-store chip purchase",
+        "kind": "points",
+        "percentOfSpend": true,
+        "rate": 2,
+        "min": 500,
+        "unit": "Zagg Coins",
+        "cap": 2000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Visa online purchase",
+        "kind": "points",
+        "percentOfSpend": true,
+        "rate": 4,
+        "min": 500,
+        "unit": "Zagg Coins",
+        "cap": 2000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Visa contactless purchase",
+        "kind": "points",
+        "percentOfSpend": true,
+        "rate": 8,
+        "min": 500,
+        "unit": "Zagg Coins",
+        "cap": 2000,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "CheQ AU Bank Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=33",
+    "perks": [
+      "Use the CheQ app to earn the RuPay UPI reward. The two card networks share the 12,000-point accelerated allowance. Redemption values vary with how CheQ points are used."
+    ],
+    "offers": [
+      {
+        "label": "Eligible CheQ partner purchase on Visa or through CheQ UPI",
+        "kind": "points",
+        "rate": 24,
+        "block": 200,
+        "cap": 12000,
+        "period": "statement cycle",
+        "unit": "CheQ points"
+      },
+      {
+        "label": "Eligible lifestyle, travel, dining, fashion or shopping",
+        "kind": "points",
+        "rate": 10,
+        "block": 200,
+        "cap": 12000,
+        "period": "statement cycle",
+        "unit": "CheQ points"
+      },
+      {
+        "label": "Other eligible CheQ UPI purchase",
+        "kind": "points",
+        "rate": 5,
+        "block": 200,
+        "unit": "CheQ points"
+      },
+      {
+        "label": "Other eligible non-UPI retail",
+        "kind": "points",
+        "rate": 2,
+        "block": 200,
+        "unit": "CheQ points"
+      }
+    ]
+  },
+  "Paytm AU Bank Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=34",
+    "perks": [
+      "Paytm Gold redemption values each point at ₹1. The total statement limit is 3,000 points. Utility and telecom purchases have a separate limit of 100 points per transaction."
+    ],
+    "offers": [
+      {
+        "label": "Eligible Paytm UPI purchase under ₹2,000",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "cap": 3000,
+        "period": "statement cycle",
+        "value": 1,
+        "unit": "Paytm reward points",
+        "max": 1999.99
+      },
+      {
+        "label": "Eligible Paytm UPI purchase of ₹2,000 or more",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 3000,
+        "period": "statement cycle",
+        "value": 1,
+        "unit": "Paytm reward points",
+        "min": 2000
+      },
+      {
+        "label": "Paytm Travel or Paytm Gold purchase",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "cap": 3000,
+        "period": "statement cycle",
+        "value": 1,
+        "unit": "Paytm reward points"
+      },
+      {
+        "label": "Eligible UPI purchase through another app",
+        "kind": "points",
+        "rate": 1,
+        "block": 400,
+        "cap": 3000,
+        "period": "statement cycle",
+        "value": 1,
+        "unit": "Paytm reward points"
+      },
+      {
+        "label": "Other eligible online or POS purchase",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 3000,
+        "period": "statement cycle",
+        "value": 1,
+        "unit": "Paytm reward points"
+      }
+    ]
+  },
+  "AU Bank Zenith Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=28",
+    "perks": [
+      "Eligible spending of ₹50,000 in a statement cycle earns a separate 1,000 points. Dining has a 5,000-point limit within the overall statement limit of 25,000 points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible dining",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "cap": 5000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible groceries, department store or international spend",
+        "kind": "points",
+        "rate": 5,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "points",
+        "rate": 3,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible utility, telecom or insurance payment outside BBPS",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 100,
+        "period": "transaction"
+      }
+    ]
+  },
+  "AU Bank Altura Plus Credit Card": {
+    "source": "https://www.au.bank.in/pa/pa/pdf/credit-card/credit-card-member-agreement.pdf#page=26",
+    "perks": [
+      "Offline cashback is limited to ₹100 per statement. Eligible offline purchases after that earn points. ₹20,000 of eligible retail spending in a calendar month can also earn 500 bonus points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible offline POS or contactless purchase",
+        "kind": "cashback",
+        "rate": 1.5,
+        "cap": 100,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible offline spend after cashback allowance",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible online purchase",
+        "kind": "points",
+        "rate": 2,
+        "block": 100,
+        "cap": 25000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Eligible utility, telecom or insurance payment outside BBPS",
+        "kind": "points",
+        "rate": 1,
+        "block": 100,
+        "cap": 100,
+        "period": "transaction"
+      }
+    ]
+  },
+  "AU Bank Altura Credit Card": {
+    "source": "https://www.au.bank.in/personal-banking/credit-cards/altura-credit-card",
+    "perks": [
+      "Spending ₹10,000 in eligible retail purchases during a statement cycle can add ₹50 cashback. Exclusions apply to categories such as rent, fuel and BBPS."
+    ],
+    "offers": [
+      {
+        "label": "Eligible groceries, department stores or direct utility payments",
+        "kind": "cashback",
+        "rate": 2,
+        "cap": 50,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Other eligible retail purchases",
+        "kind": "cashback",
+        "rate": 1,
+        "cap": 50,
+        "period": "statement cycle"
+      }
+    ]
+  }
+}

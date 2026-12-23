@@ -4,6 +4,7 @@ import { formatMoney } from "@/lib/money";
 import { Button } from "@/components/ui/primitives";
 
 interface PlanProps {
+  simplified: boolean;
   suggestions: TripSettlementSuggestion[];
   names: Map<string, string>;
   selfId?: string;
@@ -12,12 +13,12 @@ interface PlanProps {
   onPay: (suggestion: TripSettlementSuggestion) => void;
 }
 
-export function SettlementPlan({ suggestions, names, selfId, organizer, onSelect, onPay }: PlanProps) {
+export function SettlementPlan({ suggestions, names, selfId, organizer, simplified, onSelect, onPay }: PlanProps) {
   if (!suggestions.length) return <p className="hint flex items-center gap-2 py-3"><Check className="size-4 text-gain" />Everyone is settled up.</p>;
   const involvesViewer = (p: TripSettlementSuggestion) => p.fromMemberId === selfId || p.toMemberId === selfId;
   const sorted = [...suggestions].sort((a, b) => Number(involvesViewer(b)) - Number(involvesViewer(a)));
   return <div>
-    <p className="hint mb-2">These payments settle the group’s net balances. Record a payment after money changes hands.</p>
+    <p className="hint mb-2">{simplified ? "Balances are combined across the group to reduce payments." : "Each unpaid share goes to the member who covered it."} Record a payment after money changes hands.</p>
     {sorted.map(p => {
       const sent = p.fromMemberId === selfId;
       const received = p.toMemberId === selfId;

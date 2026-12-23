@@ -1,0 +1,678 @@
+{
+  "IndusInd Bank Platinum RuPay Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/platinum-rupay-credit-card.html",
+    "perks": [
+      "Fuel is excluded. Earning stops at the assigned credit limit per statement cycle.",
+      "The displayed value uses non-cash redemption excluding miles. Up to 2,500 points can be redeemed as cash each calendar month."
+    ],
+    "offers": [
+      {
+        "label": "Eligible RuPay UPI",
+        "rate": 2,
+        "kind": "points",
+        "block": 100,
+        "value": 0.6,
+        "unit": "points"
+      },
+      {
+        "label": "Eligible non-UPI",
+        "rate": 1,
+        "kind": "points",
+        "block": 100,
+        "value": 0.6,
+        "unit": "points"
+      },
+      {
+        "label": "Issuer’s reduced-rate merchant categories",
+        "rate": 0.7,
+        "kind": "points",
+        "block": 100,
+        "value": 0.6,
+        "unit": "points"
+      }
+    ]
+  },
+  "IndusInd Bank Legend Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/legend-credit-card.html",
+    "perks": [
+      "Fuel is excluded. Medical, automobile and telecom purchases earn the weekday rate on weekends.",
+      "Eligible anniversary-year spend of ₹5 lakh earns 3,000 bonus points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible weekday purchase",
+        "rate": 1,
+        "kind": "points",
+        "block": 100,
+        "value": 0.5,
+        "unit": "points"
+      },
+      {
+        "label": "Eligible weekend purchase",
+        "rate": 2,
+        "kind": "points",
+        "block": 100,
+        "value": 0.5,
+        "unit": "points"
+      },
+      {
+        "label": "Medical, automobile or telecom",
+        "rate": 1,
+        "kind": "points",
+        "block": 100,
+        "value": 0.5,
+        "unit": "points"
+      }
+    ]
+  },
+  "EazyDiner IndusInd Bank Platinum Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/eazydiner-platinum-credit-card.html",
+    "perks": [
+      "PayEazy gives an extra 20% off up to ₹500 at participating restaurants, three times per calendar month. Only spend within the assigned statement-cycle credit limit earns points.",
+      "Fuel earns zero. Each point redeemed through PayEazy gives ₹0.20."
+    ],
+    "offers": [
+      {
+        "label": "Eligible purchase",
+        "rate": 2,
+        "kind": "points",
+        "block": 100,
+        "value": 0.2,
+        "unit": "points"
+      },
+      {
+        "label": "Insurance, rent, utility or government",
+        "rate": 0.7,
+        "kind": "points",
+        "block": 100,
+        "value": 0.2,
+        "unit": "points"
+      }
+    ]
+  },
+  "IndusInd Bank EazyDiner Signature Credit Card": {
+    "source": "https://bank.indusind.bank.in/content/dam/indusind-corporate/Other/welcomekit/credit-card-benefits/EazyDiner-Signature-Benefit-Guide.pdf",
+    "perks": [
+      "Bank points and EazyDiner loyalty points are separate. Fuel and dining purchases are excluded from bank points.",
+      "PayEazy gives an extra 25% up to ₹1,000 per eligible transaction. The basic monthly discount cap is ₹2,000. ₹30,000 of non-dining purchases in the preceding month unlocks ₹3,000 more."
+    ],
+    "offers": [
+      {
+        "label": "Eligible travel, hotels, shopping or entertainment",
+        "rate": 10,
+        "kind": "points",
+        "block": 100,
+        "unit": "points",
+        "value": 0.1
+      },
+      {
+        "label": "Other eligible retail spend",
+        "rate": 4,
+        "kind": "points",
+        "block": 100,
+        "unit": "points",
+        "value": 0.1
+      }
+    ]
+  },
+  "IndusInd Bank Platinum Aura Edge Credit Card": {
+    "source": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/welcomekit/credit-card-benefits/Platinum-Aura-Edge-Benefit-Guide-14-01-2026.pdf",
+    "perks": [
+      "Choose the savings plan enrolled on your card. Preferred-category rates only apply to purchases in that plan."
+    ],
+    "offers": [
+      {
+        "label": "Outside enrolled plan categories",
+        "rate": 0.5,
+        "kind": "points",
+        "block": 100,
+        "unit": "points"
+      },
+      {
+        "label": "Shop plan • department stores",
+        "rate": 4,
+        "kind": "points",
+        "block": 100,
+        "unit": "points"
+      },
+      {
+        "label": "Shop plan • electronics and durable goods",
+        "rate": 2,
+        "kind": "points",
+        "block": 100,
+        "unit": "points"
+      },
+      {
+        "label": "Shop plan • restaurants and books",
+        "rate": 1.5,
+        "kind": "points",
+        "block": 100,
+        "unit": "points"
+      },
+      {
+        "label": "Home plan • groceries",
+        "rate": 4,
+        "kind": "points",
+        "block": 100,
+        "unit": "points"
+      },
+      {
+        "label": "Home plan • medical purchases",
+        "rate": 1.5,
+        "kind": "points",
+        "block": 100,
+        "unit": "points"
+      },
+      {
+        "label": "Travel plan • hotels",
+        "rate": 4,
+        "kind": "points",
+        "block": 100,
+        "unit": "points"
+      },
+      {
+        "label": "Travel plan • airline tickets",
+        "rate": 2.5,
+        "kind": "points",
+        "block": 100,
+        "unit": "points"
+      },
+      {
+        "label": "Travel plan • car rentals and IRCTC",
+        "rate": 1.5,
+        "kind": "points",
+        "block": 100,
+        "unit": "points"
+      },
+      {
+        "label": "Party plan • restaurants",
+        "rate": 4,
+        "kind": "points",
+        "block": 100,
+        "unit": "points"
+      },
+      {
+        "label": "Party plan • department stores, bars and pubs",
+        "rate": 2,
+        "kind": "points",
+        "block": 100,
+        "unit": "points"
+      },
+      {
+        "label": "Party plan • movie tickets",
+        "rate": 1.5,
+        "kind": "points",
+        "block": 100,
+        "unit": "points"
+      }
+    ]
+  },
+  "IndusInd Bank Platinum Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/platinum-visa-credit-card.html",
+    "perks": [
+      "Cash redemption is ₹0.40 per point, up to 2,500 points per calendar month. Fuel purchases earn zero."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail purchase",
+        "rate": 1.5,
+        "kind": "points",
+        "block": 150,
+        "value": 0.4,
+        "unit": "points"
+      }
+    ]
+  },
+  "IndusInd Bank Pinnacle Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/pinnacle-world-credit-card.html",
+    "perks": [
+      "Online travel and airline purchases have a different rate from other online retail. The displayed value uses cash credit.",
+      "Third-party rental payments have a 500-point statement-cycle cap. Fuel purchases earn zero."
+    ],
+    "offers": [
+      {
+        "label": "Eligible online shopping",
+        "rate": 2.5,
+        "kind": "points",
+        "block": 100,
+        "value": 0.75,
+        "unit": "points"
+      },
+      {
+        "label": "Online travel and airlines",
+        "rate": 1.5,
+        "kind": "points",
+        "block": 100,
+        "value": 0.75,
+        "unit": "points"
+      },
+      {
+        "label": "Eligible POS, MOTO, IVR or standing instruction",
+        "rate": 1,
+        "kind": "points",
+        "block": 100,
+        "value": 0.75,
+        "unit": "points"
+      },
+      {
+        "label": "Third-party rent",
+        "rate": 0.7,
+        "kind": "points",
+        "block": 100,
+        "value": 0.75,
+        "unit": "points",
+        "cap": 500,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "IndusInd Bank Avios Visa Infinite Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/avios-visa-infinite-credit-card.html",
+    "perks": [
+      "The preferred destination rate requires an in-person payment. Online spend there ordinarily earns 3 Avios per ₹200.",
+      "Fuel earns zero. Earning is limited to spending within the assigned credit limit per statement cycle."
+    ],
+    "offers": [
+      {
+        "label": "Preferred international destination • POS",
+        "rate": 6,
+        "kind": "points",
+        "block": 200,
+        "unit": "Avios"
+      },
+      {
+        "label": "Eligible British Airways or Qatar Airways app/site",
+        "rate": 5,
+        "kind": "points",
+        "block": 200,
+        "unit": "Avios"
+      },
+      {
+        "label": "Other eligible domestic or international",
+        "rate": 3,
+        "kind": "points",
+        "block": 200,
+        "unit": "Avios"
+      },
+      {
+        "label": "Utility, government, education or insurance",
+        "rate": 1,
+        "kind": "points",
+        "block": 200,
+        "unit": "Avios"
+      }
+    ]
+  },
+  "IndusInd Bank Nexxt Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/nexxt-credit-card.html",
+    "perks": [
+      "Cash credit redemptions have a 2,500-point calendar-month limit. The pay-with-points function requires at least 500 points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible purchase",
+        "rate": 1,
+        "kind": "points",
+        "block": 150,
+        "value": 0.75,
+        "unit": "points"
+      }
+    ]
+  },
+  "IndusInd Bank Tiger Credit Card": {
+    "source": "https://indie.indusind.bank.in/content/dam/indusind-corporate/Other/welcomekit/credit-card-benefits/Bajaj-Tiger-CC-Benefit-Guide.pdf",
+    "perks": [
+      "Slabs apply progressively within each card anniversary year. Split a purchase that crosses a threshold into the eligible amount in each slab.",
+      "Points are worth ₹0.40 each for cash credit and are normally valid for 24 months."
+    ],
+    "offers": [
+      {
+        "label": "First ₹1 lakh of anniversary-year spend",
+        "rate": 1,
+        "kind": "points",
+        "block": 100,
+        "value": 0.4,
+        "unit": "points"
+      },
+      {
+        "label": "Spend above ₹1 lakh up to ₹2.5 lakh",
+        "rate": 2,
+        "kind": "points",
+        "block": 100,
+        "value": 0.4,
+        "unit": "points"
+      },
+      {
+        "label": "Spend above ₹2.5 lakh up to ₹5 lakh",
+        "rate": 4,
+        "kind": "points",
+        "block": 100,
+        "value": 0.4,
+        "unit": "points"
+      },
+      {
+        "label": "Spend above ₹5 lakh",
+        "rate": 6,
+        "kind": "points",
+        "block": 100,
+        "value": 0.4,
+        "unit": "points"
+      }
+    ]
+  },
+  "IndusInd Bank Samman Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/samman-credit-card.html",
+    "perks": [
+      "Cashback applies on up to ₹20,000 of eligible spending per statement. Enter the remaining cashback allowance if part of that limit is used.",
+      "The RuPay card supports merchant UPI payments."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail purchase",
+        "rate": 1,
+        "kind": "cashback",
+        "cap": 200,
+        "period": "statement cycle"
+      }
+    ]
+  },
+  "IndusInd Bank Jio-bp Mobility+ Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/jio-bp-mobility-credit-card.html",
+    "perks": [
+      "Redeem a Smile for ₹0.25 in the Jio-bp ecosystem. Non-Jio-bp fuel, insurance, government, utilities and rent earn zero.",
+      "₹4,000 of Jio-bp spending in one statement earns 200 bonus Smiles. Eligible annual spending of ₹1 lakh and ₹2 lakh each unlocks a 2,000-Smile bonus."
+    ],
+    "offers": [
+      {
+        "label": "Participating Jio-bp fuel, EV charging, café or shop",
+        "rate": 12,
+        "kind": "points",
+        "block": 100,
+        "value": 0.25,
+        "unit": "Smiles",
+        "cap": 1200,
+        "period": "statement cycle"
+      },
+      {
+        "label": "Dining, grocery and supermarkets",
+        "rate": 5,
+        "kind": "points",
+        "block": 100,
+        "value": 0.25,
+        "unit": "Smiles"
+      },
+      {
+        "label": "Other eligible retail",
+        "rate": 2,
+        "kind": "points",
+        "block": 100,
+        "value": 0.25,
+        "unit": "Smiles"
+      }
+    ]
+  },
+  "IndusInd Bank CRED RuPay Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/CRED-IndusInd-Bank-ruPay-credit-card.html",
+    "perks": [
+      "CRED points can be used in the CRED app at ₹1 each. Fuel, wallet loading, rent, jewellery and several other merchant categories are excluded.",
+      "The 5% channels share one 5,000-point statement cap. Travel and gift cards outside CRED earn the 1% rate. Utilities and insurance only earn via CRED."
+    ],
+    "offers": [
+      {
+        "label": "Eligible e-commerce, CRED Pay, store, travel, gift cards or online UPI",
+        "rate": 0.05,
+        "kind": "points",
+        "block": 1,
+        "value": 1,
+        "unit": "CRED points",
+        "min": 100,
+        "cap": 5000,
+        "period": "statement cycle"
+      },
+      {
+        "label": "CRED scan-and-pay, eligible bills, international or other eligible",
+        "rate": 0.01,
+        "kind": "points",
+        "block": 1,
+        "value": 1,
+        "unit": "CRED points",
+        "min": 100
+      }
+    ]
+  },
+  "IndusInd Bank ePay Amex Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/epay-amex-card.html",
+    "perks": [
+      "Each qualifying purchase of at least ₹500 earns a fixed number of points based on its order in the statement cycle. Cash credit values a point at ₹0.35.",
+      "Qualifying activity in each of the prior 11 months can double points in the twelfth month."
+    ],
+    "offers": [
+      {
+        "label": "Qualifying purchase 1–4",
+        "rate": 4,
+        "kind": "points",
+        "block": 500,
+        "value": 0.35,
+        "unit": "points",
+        "cap": 4,
+        "min": 500,
+        "period": "purchase"
+      },
+      {
+        "label": "Qualifying purchase 5–10",
+        "rate": 8,
+        "kind": "points",
+        "block": 500,
+        "value": 0.35,
+        "unit": "points",
+        "cap": 8,
+        "min": 500,
+        "period": "purchase"
+      },
+      {
+        "label": "Qualifying purchase after the tenth",
+        "rate": 10,
+        "kind": "points",
+        "block": 500,
+        "value": 0.35,
+        "unit": "points",
+        "cap": 10,
+        "min": 500,
+        "period": "purchase"
+      }
+    ]
+  },
+  "IndusInd Bank Solitaire Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/solitaire-credit-card.html",
+    "perks": [
+      "The issuer’s reduced rate covers specified utilities, insurance, government, educational institutions and real-estate/rental merchant codes. The estimate uses cash credit."
+    ],
+    "offers": [
+      {
+        "label": "Eligible ordinary purchase",
+        "rate": 1,
+        "kind": "points",
+        "block": 100,
+        "value": 0.5,
+        "unit": "points"
+      },
+      {
+        "label": "Reduced-rate merchant category",
+        "rate": 0.7,
+        "kind": "points",
+        "block": 100,
+        "value": 0.5,
+        "unit": "points"
+      }
+    ]
+  },
+  "IndusInd Bank Pioneer Private Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/pioneer-private.html",
+    "perks": [
+      "Welcome points worth ₹6,000 require ₹1 lakh of purchases posted within 30 days. The card offers airport meet-and-greet, airport transfers and lounge benefits subject to the programme terms."
+    ],
+    "offers": [
+      {
+        "label": "Eligible ordinary purchase",
+        "rate": 3,
+        "kind": "points",
+        "block": 100,
+        "value": 1,
+        "unit": "points"
+      },
+      {
+        "label": "Reduced-rate utilities, government or education",
+        "rate": 0.7,
+        "kind": "points",
+        "block": 100,
+        "value": 1,
+        "unit": "points"
+      }
+    ]
+  },
+  "IndusInd Bank Indulge Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/microsites/indulge/freedom-rewards-know-more.html",
+    "perks": [
+      "Statement credit and airline-mile redemptions have separate conversion terms and minimums."
+    ],
+    "offers": [
+      {
+        "label": "Eligible retail purchase",
+        "rate": 1.5,
+        "kind": "points",
+        "block": 100,
+        "unit": "points",
+        "value": 1
+      },
+      {
+        "label": "Issuer's reduced-rate merchant categories",
+        "rate": 0.7,
+        "kind": "points",
+        "block": 100,
+        "unit": "points",
+        "value": 1
+      }
+    ]
+  },
+  "IndusInd Bank Pioneer Heritage Credit Card": {
+    "source": "https://www.indusind.bank.in/pioneer/personal-banking/cards/pioneer-heritage-credit-card.html",
+    "perks": [
+      "Points redeemed as cash credit give ₹1 each. A minimum of 500 points applies for cash and airline-mile redemptions.",
+      "The maximum redemption across eligible options is 50,000 points per calendar month."
+    ],
+    "offers": [
+      {
+        "label": "Eligible international purchase",
+        "rate": 2.5,
+        "kind": "points",
+        "block": 100,
+        "value": 1,
+        "unit": "points"
+      },
+      {
+        "label": "Eligible domestic purchase",
+        "rate": 1,
+        "kind": "points",
+        "block": 100,
+        "value": 1,
+        "unit": "points"
+      },
+      {
+        "label": "Issuer's reduced-rate merchant categories",
+        "rate": 0.7,
+        "kind": "points",
+        "block": 100,
+        "value": 1,
+        "unit": "points"
+      }
+    ]
+  },
+  "IndusInd Bank Pioneer Legacy Credit Card": {
+    "source": "https://www.indusind.bank.in/pioneer/personal-banking/cards/pioneer-legacy-credit-card.html",
+    "perks": [
+      "Select the rate using the transaction date. Spend ₹6 lakh in the first year from issue to qualify for a 6,000-point bonus."
+    ],
+    "offers": [
+      {
+        "label": "Eligible weekend purchase",
+        "rate": 2,
+        "kind": "points",
+        "block": 100,
+        "value": 1,
+        "unit": "points"
+      },
+      {
+        "label": "Eligible weekday purchase",
+        "rate": 1,
+        "kind": "points",
+        "block": 100,
+        "value": 1,
+        "unit": "points"
+      },
+      {
+        "label": "Issuer's reduced-rate merchant categories",
+        "rate": 0.7,
+        "kind": "points",
+        "block": 100,
+        "value": 1,
+        "unit": "points"
+      }
+    ]
+  },
+  "IndusInd Bank Crest Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/microsites/crest/crest-rewards-and-redemption.html",
+    "perks": [
+      "Cash credit values a point at ₹0.75. Cash redemption and airline-mile transfer each require a minimum of 500 points."
+    ],
+    "offers": [
+      {
+        "label": "Eligible international purchase",
+        "rate": 2.5,
+        "kind": "points",
+        "block": 100,
+        "value": 0.75,
+        "unit": "points"
+      },
+      {
+        "label": "Eligible domestic purchase",
+        "rate": 1,
+        "kind": "points",
+        "block": 100,
+        "value": 0.75,
+        "unit": "points"
+      },
+      {
+        "label": "Issuer's reduced-rate merchant categories",
+        "rate": 0.7,
+        "kind": "points",
+        "block": 100,
+        "value": 0.75,
+        "unit": "points"
+      }
+    ]
+  },
+  "IndusInd Bank Celesta Credit Card": {
+    "source": "https://www.indusind.bank.in/in/en/microsites/celesta/celesta-rewards.html",
+    "perks": [
+      "Cash conversion gives ₹0.75 per point. Cash redemption requires at least 500 points and has a 10,000-point monthly limit."
+    ],
+    "offers": [
+      {
+        "label": "Eligible international purchase",
+        "rate": 3,
+        "kind": "points",
+        "block": 100,
+        "value": 0.75,
+        "unit": "points"
+      },
+      {
+        "label": "Eligible domestic purchase",
+        "rate": 1,
+        "kind": "points",
+        "block": 100,
+        "value": 0.75,
+        "unit": "points"
+      }
+    ]
+  }
+}

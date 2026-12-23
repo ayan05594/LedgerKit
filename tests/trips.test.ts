@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { allocateTripSplits, tripStats, type TripDetail, type TripExpense } from "../src/lib/trips";
-import { upiPaymentQuery } from "../src/lib/upi-payment";
+import { upiAppHomes, upiDevice, upiHandoff, upiPaymentQuery } from "../src/lib/upi-payment";
 
 test("UPI handoff encodes the saved address, recipient and exact amount", () => {
   const query = upiPaymentQuery(" TRAVELLER@BANK ", "Neel & Co +1", 216001);
@@ -18,7 +18,82 @@ test("UPI handoff encodes the saved address, recipient and exact amount", () => 
   }
 });
 
+test("trip Pay opens an unbound Android intent or standard UPI link with manual alternatives", () => {
+  const chromium = upiDevice("Android 16; Pixel) Chrome/145 Mobile", "Linux", 5);
+  assert.equal(chromium, "android-chromium");
+  assert.equal(upiDevice("Android 15; wv) Chrome/142", "Linux", 5), "android");
+  assert.equal(upiDevice("Android 16; Mobile; Firefox/145", "Linux", 5), "android");
+  assert.equal(upiDevice("Mozilla/5.0 (Macintosh)", "MacIntel", 5), "ios");
+  const payee = "A & B #Intent;package=untrusted;end";
+  const android = upiHandoff("trip@bank", payee, 705, chromium)!;
+  assert.match(android.primary, /^intent:\/\/pay\?/);
+  assert.equal(new URL(android.primary).hash, "#Intent;scheme=upi;action=android.intent.action.VIEW;end");
+  for (const device of [chromium, "ios", "other", "android"] as const) {
+    const handoff = upiHandoff("trip@bank", payee, 705, device)!;
+    if (device !== chromium) assert.equal(handoff.standard, handoff.primary);
+    for (const href of [handoff.primary, handoff.standard, ...handoff.shortcuts.map(app => app.href)]) {
+      assert.deepEqual(Object.fromEntries(new URL(href).searchParams), {
+        pa: "trip@bank", pn: payee, am: "7.05", cu: "INR",
+      });
+    }
+    assert.equal(upiHandoff("9999999999", payee, 705, device), null);
+    assert.equal(upiHandoff("trip@bank", payee, 0, device), null);
+    assert.ok(upiAppHomes(device).every(app => !new URL(app.href).search));
+  }
+});
+
 const equal = ["ada", "bea", "cam"].map(memberId => ({ memberId, value: 1 }));
+
+function debtTrip(edges: Array<[string, string, number]>): TripDetail {
+  return {
+    trip: { id: "trip", name: "Trip", startDate: null, endDate: null, destination: "" },
+    members: [...new Set(edges.flatMap(([from, to]) => [from, to]))].map(id => ({ id, name: id, isSelf: false })),
+    expenses: edges.map(([from, to, amountPaise], i) => ({
+      id: String(i), title: "Bill", category: "Travel", occurredAt: "2026-12-22", amountPaise,
+      paidByMemberId: to, splitMode: "equal", splits: [{ memberId: from, value: 1, amountPaise }],
+    })), settlements: [],
+  };
+}
+
+test("direct mode preserves a cycle and bypasses former intermediaries; net mode cancels it", () => {
+  const trip = debtTrip([["a", "b", 410], ["b", "c", 410], ["c", "a", 410]]);
+  assert.equal(tripStats(trip).suggestions.length, 0);
+  trip.trip.simplifyDebts = false;
+  assert.equal(tripStats(trip).outstandingPaise, 1230);
+  assert.equal(tripStats(trip).suggestions.length, 3);
+  trip.members[0].departedAt = "2026-12-23";
+  assert.equal(tripStats(trip).suggestions.length, 0);
+});
+
+test("a simplified payment between separate pairs preserves other bills and future expenses", () => {
+  const trip = debtTrip([["a", "b", 200], ["c", "d", 200], ["x", "y", 70], ["b", "a", 20]]);
+  trip.settlements.push({ id: "p", fromMemberId: "a", toMemberId: "d", amountPaise: 200,
+    occurredAt: "2026-12-22", note: "", expenseCountAtPayment: 3 });
+  trip.trip.simplifyDebts = false;
+  assert.deepEqual(tripStats(trip).suggestions.sort((a,b) => a.fromMemberId.localeCompare(b.fromMemberId)), [
+    { fromMemberId: "b", toMemberId: "a", amountPaise: 20 },
+    { fromMemberId: "c", toMemberId: "b", amountPaise: 200 },
+    { fromMemberId: "x", toMemberId: "y", amountPaise: 70 },
+  ]);
+});
+
+test("smart settle finds the four-payment partition that largest-first matching misses", () => {
+  const trip = debtTrip([["a","x",8], ["b","x",3], ["c","y",7], ["d","y",5]]);
+  assert.equal(tripStats(trip).suggestions.length, 4);
+  assert.equal(tripStats(trip).outstandingPaise, 23);
+});
+
+test("group-wide planning never adds transfers across independent parties on a large trip", () => {
+  const edges: [string, string, number][] = [];
+  for (let i = 0; i < 8; i++) {
+    edges.push([`a${i}`, `c${i}`, 20 + i], [`b${i}`, `c${i}`, 41 - i * 2]);
+  }
+  const trip = debtTrip(edges);
+  const plan = tripStats(trip).suggestions;
+  assert.equal(plan.length, 16);
+  trip.settlements = plan.map((p, i) => ({ ...p, id: String(i), occurredAt: "2026-12-23", note: "" }));
+  assert.equal(tripStats(trip).outstandingPaise, 0);
+});
 
 test("equal splits assign indivisible paise consistently regardless of form order", () => {
   const expected = [
